@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowRight, Filter, Search, Users } from 'lucide-react';
-import type { Participant, ParticipantCategory, ScreenId } from '../../data/coutureData';
+import { ArrowRight, Filter, Heart, Search, Users, X } from 'lucide-react';
+import { formatVotes, type Participant, type ParticipantCategory, type ScreenId } from '../../data/coutureData';
 import { BottomNav, SafeImage, ScreenHeader } from '../CoutureChrome';
 
 interface ParticipantsScreenProps {
@@ -100,6 +100,16 @@ export function ParticipantsScreen({
               placeholder="Search Participants..."
               className="w-full bg-transparent text-[13.5px] text-[#fff6df] placeholder:text-[#cab580] focus:outline-none"
             />
+            {search && (
+              <button
+                type="button"
+                onClick={() => setSearch('')}
+                aria-label="Clear search"
+                className="w-6 h-6 rounded-full bg-[#f3c861]/20 text-[#fce597] flex items-center justify-center shrink-0 cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
           </div>
           <button
             type="button"
@@ -153,18 +163,23 @@ export function ParticipantsScreen({
             </button>
           </div>
         ) : (
-          filtered.map((p) => (
+          filtered.map((p, idx) => (
             <div
               key={p.id}
               onClick={() => onSelectParticipant(p.id)}
-              className="gold-card rounded-[18px] overflow-hidden grid grid-cols-12 items-stretch hover:border-[#fff0ba] transition-all cursor-pointer group"
+              style={{ animationDelay: `${Math.min(idx, 6) * 45}ms` }}
+              className="stagger-in gold-card rounded-[20px] overflow-hidden grid grid-cols-12 items-stretch hover:border-[#fff0ba] hover:-translate-y-0.5 active:scale-[0.99] transition-all cursor-pointer group"
             >
-              <div className="col-span-5 relative min-h-[142px]">
+              <div className="col-span-5 relative min-h-[152px]">
                 <SafeImage
                   src={p.image}
                   alt={p.name}
-                  className="w-full h-full object-cover object-top group-hover:scale-[1.04] transition-transform duration-300"
+                  className="w-full h-full object-cover object-top group-hover:scale-[1.05] transition-transform duration-300"
                 />
+                <span className="absolute top-2 left-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/70 border border-[#f5cf6e]/50 text-[10px] font-bold text-[#ffe99e] tabular-nums backdrop-blur-sm">
+                  <Heart className="w-2.5 h-2.5 fill-[#f7cf6a] text-[#f7cf6a]" />
+                  {formatVotes(p.votes)}
+                </span>
                 <div className="absolute inset-y-0 right-0 w-10 bg-gradient-to-r from-transparent to-[#0d0904]" />
               </div>
 
@@ -172,7 +187,7 @@ export function ParticipantsScreen({
                 <h3 className="text-[17px] font-bold text-white leading-tight font-serif">
                   {p.name}
                 </h3>
-                <span className="mt-2 inline-block px-3.5 py-0.5 rounded-full border border-[#f3c861] text-[#fff0c4] text-[11px] font-medium">
+                <span className="mt-1.5 inline-block px-3.5 py-0.5 rounded-full border border-[#f3c861] text-[#fff0c4] text-[11px] font-medium">
                   {p.category}
                 </span>
                 <button
@@ -181,7 +196,7 @@ export function ParticipantsScreen({
                     e.stopPropagation();
                     onSelectParticipant(p.id);
                   }}
-                  className="mt-2.5 gold-btn rounded-full px-3.5 py-1.5 text-[11.5px] font-bold inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
+                  className="mt-2.5 min-h-[40px] gold-btn gold-shimmer-cta rounded-full px-4 py-1.5 text-[11.5px] font-extrabold inline-flex items-center gap-1 whitespace-nowrap cursor-pointer active:scale-95"
                 >
                   View Profile
                   <ArrowRight className="w-3.5 h-3.5" />

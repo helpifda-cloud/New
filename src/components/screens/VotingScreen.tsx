@@ -69,6 +69,11 @@ export function VotingScreen({
   const currentPage = Math.min(page, totalPages - 1);
   const visible = filtered.slice(currentPage * pageSize, currentPage * pageSize + pageSize);
 
+  const totalVotesAll = useMemo(
+    () => ranked.reduce((sum, p) => sum + p.votes, 0) || 1,
+    [ranked],
+  );
+
   return (
     <div className="min-h-full flex flex-col luxury-stage-bg gold-ribbon-wave screen-enter">
       <ScreenHeader
@@ -99,7 +104,7 @@ export function VotingScreen({
         <SafeImage
           src="/assets/extracted/hero-voting-trophy.jpg"
           alt="Golden Voting Trophy"
-          className="hidden sm:block w-24 h-24 object-contain mask-fade-edges shrink-0"
+          className="hidden sm:block w-24 h-24 object-contain mask-fade-edges gold-float shrink-0"
         />
       </div>
 
@@ -128,8 +133,8 @@ export function VotingScreen({
       </div>
 
       {/* Live Countdown Strip */}
-      <div className="px-3.5 pb-4">
-        <div className="gold-card-glow rounded-[22px] sm:rounded-full px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div className="px-3.5 pb-2.5">
+        <div className="gold-card-glow gold-border-aura rounded-[22px] sm:rounded-full px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
             <Clock className="w-5 h-5 text-[#f5cf6e] shrink-0" />
             <span className="text-[13px] font-semibold text-[#fff5da] whitespace-nowrap">
@@ -157,27 +162,41 @@ export function VotingScreen({
         </div>
       </div>
 
+      {/* Total Votes & Your Votes Pill Summary */}
+      <div className="px-3.5 pb-3.5 flex items-center justify-center gap-2 flex-wrap">
+        <span className="gold-card rounded-full px-3.5 py-1 text-[11px] font-semibold text-[#fce597] tabular-nums">
+          Total Votes: <strong className="text-white">{formatVotes(totalVotesAll)}</strong>
+        </span>
+        <span className="gold-card rounded-full px-3.5 py-1 text-[11px] font-semibold text-[#fce597] tabular-nums">
+          Your Votes: <strong className="text-white">{votedIds.length}</strong>
+        </span>
+      </div>
+
       {/* 2x2 Contestant Vote Grid */}
       <div className="px-3 grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1 content-start">
-        {visible.map((p) => {
+        {visible.map((p, idx) => {
           const hasVoted = votedIds.includes(p.id);
+          const sharePct = Math.round((p.votes / totalVotesAll) * 100);
           return (
             <div
               key={p.id}
-              className="gold-card rounded-[18px] overflow-hidden grid grid-cols-12 items-stretch relative"
+              style={{ animationDelay: `${idx * 55}ms` }}
+              className={`stagger-in rounded-[20px] overflow-hidden grid grid-cols-12 items-stretch relative ${
+                p.rank === 1 ? 'gold-card-glow' : 'gold-card'
+              }`}
             >
               <button
                 type="button"
                 onClick={() => onSelectParticipant(p.id)}
-                className="col-span-6 relative min-h-[168px] cursor-pointer group overflow-hidden"
+                className="col-span-6 relative min-h-[176px] cursor-pointer group overflow-hidden"
               >
                 <SafeImage
                   src={p.image}
                   alt={p.name}
                   className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
                 />
-                <span className="absolute top-0 left-0 gold-btn px-2.5 py-1 rounded-br-xl text-[13px] font-extrabold tabular-nums">
-                  #{p.rank}
+                <span className="absolute top-0 left-0 gold-btn px-2.5 py-1 rounded-br-xl text-[12.5px] font-extrabold tabular-nums">
+                  {p.rank === 1 ? '👑 #1' : `#${p.rank}`}
                 </span>
                 <div className="absolute inset-y-0 right-0 w-10 bg-gradient-to-r from-transparent to-[#0d0904]" />
               </button>
@@ -190,29 +209,41 @@ export function VotingScreen({
                 >
                   {p.name}
                 </button>
+                <span className="text-[10px] font-semibold text-[#e7d4a2] mt-0.5">
+                  {p.category}
+                </span>
 
-                <div className="mt-2.5 flex items-center gap-1.5 text-[15px] font-bold text-[#fff3d2] tabular-nums">
-                  <Heart className="w-4.5 h-4.5 text-[#f7cf6a] fill-[#f7cf6a]" />
+                <div className="mt-2 flex items-center gap-1.5 text-[15px] font-bold text-[#fff3d2] tabular-nums">
+                  <Heart className="w-4 h-4 text-[#f7cf6a] fill-[#f7cf6a]" />
                   <span>{formatVotes(p.votes)}</span>
+                  <span className="text-[10.5px] text-[#e7d4a2]">({sharePct}%)</span>
+                </div>
+
+                {/* Live Vote Share Progress Bar */}
+                <div className="w-full h-1.5 rounded-full bg-[#241b0c] overflow-hidden mt-1.5 border border-[#f3c861]/25">
+                  <div
+                    className="h-full rounded-full gold-shimmer-bar transition-all duration-500"
+                    style={{ width: `${Math.min(100, sharePct * 2.5)}%` }}
+                  />
                 </div>
 
                 <button
                   type="button"
                   onClick={() => onVote(p.id)}
-                  className={`mt-3 w-full rounded-full py-2 px-3 text-[12px] font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
+                  className={`mt-3 w-full min-h-[44px] rounded-full py-2 px-3 text-[12.5px] font-extrabold inline-flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition-all ${
                     hasVoted
                       ? 'bg-[#2a210c] border border-[#f5cf6e] text-[#ffe99e]'
-                      : 'gold-btn'
+                      : 'gold-btn gold-shimmer-cta'
                   }`}
                 >
                   {hasVoted ? (
                     <>
-                      <Check className="w-3.5 h-3.5" strokeWidth={3} />
+                      <Check className="w-4 h-4" strokeWidth={3} />
                       Voted
                     </>
                   ) : (
                     <>
-                      <Vote className="w-3.5 h-3.5" />
+                      <Vote className="w-4 h-4" />
                       Vote Now
                     </>
                   )}

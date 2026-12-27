@@ -12,9 +12,24 @@ export type ScreenId =
   | 'sponsors'
   | 'gallery'
   | 'videos'
-  | 'support';
+  | 'support'
+  | 'admin';
 
 export type ParticipantCategory = 'Fashion' | 'Model' | 'Designer';
+
+export type ProfileFrameId =
+  | 'royal-baroque'
+  | 'diamond-arch'
+  | 'laurel-crest'
+  | 'classic-gold'
+  | 'custom-png';
+
+export interface AdminMusicTrack {
+  id: string;
+  name: string;
+  url: string;
+  addedAt: string;
+}
 
 export interface Participant {
   id: string;
@@ -26,12 +41,17 @@ export interface Participant {
   height: string;
   city: string;
   email: string;
+  phone?: string;
   quote: string;
   about: string;
   votes: number;
   likes: number;
   gallery: string[];
   certId: string;
+  certificateIssued?: boolean;
+  certificateLocation?: string;
+  certificatePhoto?: string;
+  isUserRegistered?: boolean;
 }
 
 export interface JuryMember {
@@ -119,6 +139,9 @@ export const INITIAL_PARTICIPANTS: Participant[] = [
       '/assets/extracted/profile-gal-3.jpg',
     ],
     certId: 'CD-2026-001',
+    certificateIssued: true,
+    certificateLocation: 'New Delhi, India',
+    certificatePhoto: '/assets/extracted/cert-portrait.jpg',
   },
   {
     id: 'aahana',

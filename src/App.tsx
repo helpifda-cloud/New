@@ -13,7 +13,9 @@ import {
   PlaySquare,
   Scale,
   Send,
+  ShieldCheck,
   Smartphone,
+  Sparkles,
   Star,
   Trophy,
   User,
@@ -24,11 +26,15 @@ import {
 import {
   INITIAL_NOTIFICATIONS,
   INITIAL_PARTICIPANTS,
+  type AdminMusicTrack,
   type NotificationItem,
   type Participant,
+  type ParticipantCategory,
+  type ProfileFrameId,
   type ScreenId,
 } from './data/coutureData';
 import { SafeImage } from './components/CoutureChrome';
+import { GoldConfettiBurst, GoldStardust } from './components/LuxuryEffects';
 import { OfflineIndicator, PWAInstallButton } from './components/PWAInstallButton';
 import { initNativeShell, nativeShare, triggerHaptic } from './utils/nativeBridge';
 import { HomeScreen } from './components/screens/HomeScreen';
@@ -45,6 +51,7 @@ import { SponsorsScreen } from './components/screens/SponsorsScreen';
 import { GalleryScreen } from './components/screens/GalleryScreen';
 import { VideosScreen } from './components/screens/VideosScreen';
 import { SupportScreen } from './components/screens/SupportScreen';
+import { AdminPanelScreen } from './components/screens/AdminPanelScreen';
 
 interface NavEntry {
   id: ScreenId;
@@ -67,17 +74,20 @@ const ALL_NAV_ITEMS: NavEntry[] = [
   { id: 'gallery', label: 'Gallery', icon: ImageIcon },
   { id: 'videos', label: 'Videos', icon: PlaySquare },
   { id: 'support', label: 'Support', icon: Headphones },
+  { id: 'admin', label: 'Admin Studio', icon: ShieldCheck },
 ];
 
-const STORAGE_KEY = 'couture_dor_prototype_v1';
+const STORAGE_KEY = 'couture_dor_prototype_v2';
 
 interface StoredState {
   votesById: Record<string, number>;
   votedIds: string[];
   likedIds: string[];
-  certName: string;
-  certCategory: string;
-  certId: string;
+  activeFrameId: ProfileFrameId;
+  customFramePng: string | null;
+  currentUserParticipantId: string;
+  participantPatches: Record<string, Partial<Participant>>;
+  registeredParticipants: Participant[];
 }
 
 export default function App() {
@@ -91,9 +101,10 @@ export default function App() {
   const [likedIds, setLikedIds] = useState<string[]>([]);
   const [notifications, setNotifications] = useState<NotificationItem[]>(INITIAL_NOTIFICATIONS);
 
-  const [certName, setCertName] = useState('Selina Siddiqui');
-  const [certCategory, setCertCategory] = useState('Model');
-  const [certId, setCertId] = useState('CD-2026-001');
+  const [currentUserParticipantId, setCurrentUserParticipantId] = useState<string>('selina');
+  const [activeFrameId, setActiveFrameId] = useState<ProfileFrameId>('royal-baroque');
+  const [customFramePng, setCustomFramePng] = useState<string | null>(null);
+  const [adminTracks, setAdminTracks] = useState<AdminMusicTrack[]>([]);
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
@@ -102,6 +113,7 @@ export default function App() {
   const [lightbox, setLightbox] = useState<{ image: string; title: string; subtitle?: string } | null>(null);
   const [registrationSuccess, setRegistrationSuccess] = useState<RegistrationPayload | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+  const [burstKey, setBurstKey] = useState(0);
 
   const [chatInput, setChatInput] = useState('');
   const [chatMessages, setChatMessages] = useState<{ from: 'team' | 'user'; text: string }[]>([
@@ -117,20 +129,32 @@ export default function App() {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return;
       const saved = JSON.parse(raw) as Partial<StoredState>;
-      if (saved.votesById) {
-        setParticipants((prev) =>
-          prev.map((p) =>
-            saved.votesById && typeof saved.votesById[p.id] === 'number'
-              ? { ...p, votes: saved.votesById[p.id] }
-              : p,
-          ),
-        );
-      }
+      const extras = Array.isArray(saved.registeredParticipants) ? saved.registeredParticipants : [];
+      const patches = saved.participantPatches || {};
+      const votesById = saved.votesById || {};
+
+      setParticipants(() => {
+        const base = [...INITIAL_PARTICIPANTS, ...extras];
+        return base.map((p) => {
+          const patch = patches[p.id];
+          const v = votesById[p.id];
+          return {
+            ...p,
+            ...(patch || {}),
+            votes: typeof v === 'number' ? v : (patch?.votes ?? p.votes),
+          };
+        });
+      });
+
       if (Array.isArray(saved.votedIds)) setVotedIds(saved.votedIds);
       if (Array.isArray(saved.likedIds)) setLikedIds(saved.likedIds);
-      if (saved.certName) setCertName(saved.certName);
-      if (saved.certCategory) setCertCategory(saved.certCategory);
-      if (saved.certId) setCertId(saved.certId);
+      if (saved.activeFrameId) setActiveFrameId(saved.activeFrameId);
+      if (typeof saved.customFramePng === 'string' || saved.customFramePng === null) {
+        setCustomFramePng(saved.customFramePng);
+      }
+      if (saved.currentUserParticipantId) {
+        setCurrentUserParticipantId(saved.currentUserParticipantId);
+      }
     } catch {
       // Ignore storage errors
     }
@@ -140,20 +164,48 @@ export default function App() {
   useEffect(() => {
     try {
       const votesById: Record<string, number> = {};
-      for (const p of participants) votesById[p.id] = p.votes;
+      const participantPatches: Record<string, Partial<Participant>> = {};
+      const initialIds = new Set(INITIAL_PARTICIPANTS.map((p) => p.id));
+      const registeredParticipants: Participant[] = [];
+
+      for (const p of participants) {
+        votesById[p.id] = p.votes;
+        if (!initialIds.has(p.id)) {
+          registeredParticipants.push(p);
+        } else {
+          participantPatches[p.id] = {
+            name: p.name,
+            category: p.category,
+            certId: p.certId,
+            certificateIssued: p.certificateIssued,
+            certificateLocation: p.certificateLocation,
+            certificatePhoto: p.certificatePhoto,
+          };
+        }
+      }
+
       const payload: StoredState = {
         votesById,
         votedIds,
         likedIds,
-        certName,
-        certCategory,
-        certId,
+        activeFrameId,
+        customFramePng,
+        currentUserParticipantId,
+        participantPatches,
+        registeredParticipants,
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
     } catch {
-      // Ignore storage errors
+      // Ignore storage errors (e.g. quota exceeded with very large uploaded images)
     }
-  }, [participants, votedIds, likedIds, certName, certCategory, certId]);
+  }, [
+    participants,
+    votedIds,
+    likedIds,
+    activeFrameId,
+    customFramePng,
+    currentUserParticipantId,
+  ]);
 
   // Wire native Android StatusBar, SplashScreen, and hardware Back Button
   useEffect(() => {
@@ -250,6 +302,7 @@ export default function App() {
       showToast(`Vote removed for ${target.name}.`);
     } else {
       void triggerHaptic('success');
+      setBurstKey((k) => k + 1);
       setVotedIds((prev) => [...prev, id]);
       setParticipants((prev) =>
         prev.map((p) => (p.id === id ? { ...p, votes: p.votes + 1 } : p)),
@@ -280,20 +333,72 @@ export default function App() {
     }
   };
 
+  const handleUpdateParticipant = (id: string, patch: Partial<Participant>) => {
+    setParticipants((prev) => prev.map((p) => (p.id === id ? { ...p, ...patch } : p)));
+  };
+
+  const handleAddAdminTrack = (track: AdminMusicTrack) => {
+    setAdminTracks((prev) => [track, ...prev]);
+  };
+
+  const handleDeleteAdminTrack = (id: string) => {
+    setAdminTracks((prev) => {
+      const found = prev.find((t) => t.id === id);
+      if (found) URL.revokeObjectURL(found.url);
+      return prev.filter((t) => t.id !== id);
+    });
+  };
+
   const handleRegistrationComplete = (payload: RegistrationPayload) => {
     void triggerHaptic('success');
+    setBurstKey((k) => k + 1);
     setRegistrationSuccess(payload);
-    setCertName(payload.fullName);
-    setCertCategory(payload.category);
-    setCertId(payload.certId);
+
+    const normalizedCategory: ParticipantCategory =
+      payload.category === 'Fashion Designer'
+        ? 'Designer'
+        : payload.category === 'Fashion'
+          ? 'Fashion'
+          : 'Model';
+
+    const newId = `reg-${Date.now()}`;
+    const uploadedImg = payload.photoUrl || '/assets/extracted/p-selina.jpg';
+    const newParticipant: Participant = {
+      id: newId,
+      name: payload.fullName,
+      category: normalizedCategory,
+      image: uploadedImg,
+      certificatePhoto: uploadedImg,
+      certificateLocation: payload.city,
+      certificateIssued: false,
+      isUserRegistered: true,
+      age: Number(payload.age.split('–')[0]) || 22,
+      height: payload.height || '5.7 ft',
+      city: payload.city,
+      email: payload.email,
+      phone: payload.phone,
+      quote: payload.message || 'Proud participant of COUTURE D\'OR 2026.',
+      about:
+        payload.message ||
+        `${payload.fullName} is a registered ${payload.category} participant for COUTURE D'OR 2026 from ${payload.city}.`,
+      votes: 1,
+      likes: 0,
+      gallery: [uploadedImg],
+      certId: payload.certId,
+    };
+
+    setParticipants((prev) => [newParticipant, ...prev]);
+    setCurrentUserParticipantId(newId);
+    setSelectedParticipantId(newId);
+
     setNotifications((prev) => [
       {
         id: `reg-${Date.now()}`,
         title: 'Registration Confirmed!',
-        message: `Welcome ${payload.fullName}! Pass ID ${payload.certId} is active for 25–26 April 2026.`,
+        message: `Welcome ${payload.fullName}! ID ${payload.certId} registered. Certificate awaits Admin issuance.`,
         time: 'Just now',
         read: false,
-        targetScreen: 'certificate',
+        targetScreen: 'profile',
       },
       ...prev,
     ]);
@@ -325,16 +430,21 @@ export default function App() {
   const unreadCount = notifications.filter((n) => !n.read).length;
   const activeParticipant =
     participants.find((p) => p.id === selectedParticipantId) || participants[0];
+  const ownParticipant =
+    participants.find((p) => p.id === currentUserParticipantId) || participants[0];
 
   const renderScreen = () => {
     switch (screen) {
       case 'home':
         return (
           <HomeScreen
+            participants={participants}
             unreadCount={unreadCount}
             onNavigate={navigate}
+            onSelectParticipant={handleSelectParticipant}
             onOpenMenu={() => setMenuOpen(true)}
             onOpenNotifications={() => setNotifOpen(true)}
+            onOpenSplash={() => setSplashOpen(true)}
           />
         );
       case 'participants':
@@ -352,6 +462,9 @@ export default function App() {
         return (
           <ProfileScreen
             participant={activeParticipant}
+            isOwnProfile={activeParticipant.id === ownParticipant.id}
+            activeFrameId={activeFrameId}
+            customFramePng={customFramePng}
             liked={likedIds.includes(activeParticipant.id)}
             voted={votedIds.includes(activeParticipant.id)}
             unreadCount={unreadCount}
@@ -359,12 +472,7 @@ export default function App() {
             onToggleLike={handleToggleLike}
             onVote={handleVote}
             onShare={handleShareParticipant}
-            onOpenCertificate={(p) => {
-              setCertName(p.name);
-              setCertCategory(p.category);
-              setCertId(p.certId);
-              navigate('certificate');
-            }}
+            onOpenCertificate={() => navigate('certificate')}
             onOpenPhoto={(image, title) => setLightbox({ image, title })}
             onNavigate={navigate}
             onOpenNotifications={() => setNotifOpen(true)}
@@ -415,6 +523,8 @@ export default function App() {
       case 'register':
         return (
           <RegisterScreen
+            activeFrameId={activeFrameId}
+            customFramePng={customFramePng}
             onBack={goBack}
             onComplete={handleRegistrationComplete}
             onNavigate={navigate}
@@ -423,9 +533,7 @@ export default function App() {
       case 'certificate':
         return (
           <CertificateScreen
-            defaultName={certName}
-            defaultCategory={certCategory}
-            defaultCertId={certId}
+            ownParticipant={ownParticipant}
             unreadCount={unreadCount}
             onOpenMenu={() => setMenuOpen(true)}
             onNavigate={navigate}
@@ -465,6 +573,7 @@ export default function App() {
         return (
           <VideosScreen
             unreadCount={unreadCount}
+            adminTracks={adminTracks}
             onOpenMenu={() => setMenuOpen(true)}
             onNavigate={navigate}
             onOpenNotifications={() => setNotifOpen(true)}
@@ -481,15 +590,38 @@ export default function App() {
             onToast={showToast}
           />
         );
+      case 'admin':
+        return (
+          <AdminPanelScreen
+            participants={participants}
+            currentUserParticipantId={currentUserParticipantId}
+            activeFrameId={activeFrameId}
+            customFramePng={customFramePng}
+            adminTracks={adminTracks}
+            unreadCount={unreadCount}
+            onOpenMenu={() => setMenuOpen(true)}
+            onNavigate={navigate}
+            onOpenNotifications={() => setNotifOpen(true)}
+            onUpdateParticipant={handleUpdateParticipant}
+            onSetCurrentUser={setCurrentUserParticipantId}
+            onSelectFrame={setActiveFrameId}
+            onUploadCustomFrame={setCustomFramePng}
+            onAddAdminTrack={handleAddAdminTrack}
+            onDeleteAdminTrack={handleDeleteAdminTrack}
+            onToast={showToast}
+          />
+        );
       default:
         return null;
     }
   };
 
   return (
-    <div className="min-h-screen w-full luxury-stage-bg flex">
+    <div className="min-h-screen w-full luxury-stage-bg flex relative">
+      <GoldStardust count={16} />
+      <GoldConfettiBurst burstKey={burstKey} />
       {/* Desktop Navigation Sidebar */}
-      <aside className="hidden lg:flex w-[264px] shrink-0 flex-col border-r border-[#f3c861]/25 bg-[#080603]/95 backdrop-blur-md sticky top-0 h-screen">
+      <aside className="hidden lg:flex w-[264px] shrink-0 flex-col border-r border-[#f3c861]/25 bg-[#080603]/95 backdrop-blur-md sticky top-0 h-screen z-10">
         <button
           type="button"
           onClick={() => setSplashOpen(true)}
@@ -574,7 +706,7 @@ export default function App() {
       </aside>
 
       {/* Main Content Stage */}
-      <main className="flex-1 min-w-0 w-full flex items-start justify-center lg:py-4 lg:px-5">
+      <main className="flex-1 min-w-0 w-full flex items-start justify-center lg:py-4 lg:px-5 relative z-10">
         <div
           id="couture-screen-scroll"
           className={
@@ -702,22 +834,35 @@ export default function App() {
       {/* Brand Emblem Splash Modal (WA0019) */}
       {splashOpen && (
         <div
-          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-6"
+          className="fixed inset-0 z-50 bg-black/92 backdrop-blur-md flex items-center justify-center p-6"
           onClick={() => setSplashOpen(false)}
         >
-          <div className="max-w-sm w-full text-center" onClick={(e) => e.stopPropagation()}>
-            <SafeImage
-              src="/assets/extracted/brand-logo.jpg"
-              alt="COUTURE D'OR Official Emblem"
-              className="w-72 h-72 mx-auto rounded-[48px] border-2 border-[#f5cf6e] shadow-[0_0_55px_rgba(243,200,97,0.45)] object-cover"
-            />
-            <p className="text-[12px] tracking-[0.26em] text-[#fce597] mt-5 font-semibold">
+          <div className="max-w-sm w-full text-center relative" onClick={(e) => e.stopPropagation()}>
+            <div className="relative w-72 h-72 mx-auto flex items-center justify-center">
+              <div
+                aria-hidden="true"
+                className="absolute -inset-4 rounded-full border border-dashed border-[#f5cf6e]/55 gold-spin-slow"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute -inset-1 rounded-[54px] bg-gradient-to-tr from-[#f5cf6e]/40 via-transparent to-[#fff4c4]/40 blur-xl"
+              />
+              <SafeImage
+                src="/assets/extracted/brand-logo.jpg"
+                alt="COUTURE D'OR Official Emblem"
+                className="relative w-72 h-72 rounded-[48px] border-2 border-[#f5cf6e] shadow-[0_0_55px_rgba(243,200,97,0.5)] object-cover"
+              />
+            </div>
+            <p
+              className="gold-text text-[13px] tracking-[0.28em] mt-6 font-bold"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
               FASHION · TALENT · EXCELLENCE
             </p>
             <button
               type="button"
               onClick={() => setSplashOpen(false)}
-              className="mt-5 gold-btn rounded-full px-8 py-2.5 text-[13.5px] font-extrabold cursor-pointer"
+              className="mt-5 gold-btn gold-shimmer-cta rounded-full px-8 py-3 min-h-[46px] text-[13.5px] font-extrabold cursor-pointer active:scale-95"
             >
               Enter User Panel
             </button>
@@ -778,29 +923,32 @@ export default function App() {
               {registrationSuccess.paymentMethod} (₹1,000/-) is complete.
             </p>
             <div className="mt-3 gold-card rounded-xl py-2 px-3 text-[12px] tabular-nums">
-              <span className="text-[#e7d4a2]">Official Certificate ID: </span>
+              <span className="text-[#e7d4a2]">Participant Pass ID: </span>
               <strong className="text-[#ffe599]">{registrationSuccess.certId}</strong>
             </div>
-            <div className="mt-5 flex flex-col gap-2">
+            <p className="text-[11.5px] text-[#e7d4a2] mt-2 leading-snug">
+              Your certificate will appear privately in your profile once issued by the COUTURE D&apos;OR Admin.
+            </p>
+            <div className="mt-4 flex flex-col gap-2">
               <button
                 type="button"
                 onClick={() => {
                   setRegistrationSuccess(null);
-                  navigate('certificate');
+                  navigate('profile');
                 }}
-                className="w-full gold-btn rounded-full py-2.5 text-[13.5px] font-extrabold cursor-pointer"
+                className="w-full gold-btn rounded-full py-2.5 min-h-[44px] text-[13.5px] font-extrabold cursor-pointer"
               >
-                View My Certificate →
+                View My Profile →
               </button>
               <button
                 type="button"
                 onClick={() => {
                   setRegistrationSuccess(null);
-                  navigate('home');
+                  navigate('admin');
                 }}
-                className="w-full gold-outline-btn rounded-full py-2 text-[12.5px] font-semibold cursor-pointer"
+                className="w-full gold-outline-btn rounded-full py-2 min-h-[42px] text-[12.5px] font-semibold cursor-pointer"
               >
-                Back to Home
+                Open Admin Studio (Issue Cert)
               </button>
             </div>
           </div>
@@ -888,8 +1036,9 @@ export default function App() {
 
       {/* Toast Feedback */}
       {toast && (
-        <div className="fixed bottom-20 left-1/2 -translate-x-1/2 z-[60] gold-btn rounded-full px-5 py-2.5 text-[12.5px] font-extrabold shadow-[0_6px_30px_rgba(243,200,97,0.5)] max-w-[90vw] text-center">
-          {toast}
+        <div className="toast-pop fixed bottom-24 left-1/2 z-[60] gold-btn rounded-full px-5 py-2.5 text-[12.5px] font-extrabold shadow-[0_10px_34px_rgba(243,200,97,0.55)] max-w-[92vw] flex items-center gap-2 text-center">
+          <Sparkles className="w-4 h-4 shrink-0" />
+          <span>{toast}</span>
         </div>
       )}
 

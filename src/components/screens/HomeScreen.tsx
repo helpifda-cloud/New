@@ -1,30 +1,127 @@
-import React from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Award,
   CalendarDays,
   ChevronRight,
+  Crown,
+  Flame,
   Handshake,
   Headphones,
   Image as ImageIcon,
   MapPin,
   Play,
   Scale,
+  Sparkles,
   Star,
   Trophy,
   Users,
   Vote,
 } from 'lucide-react';
-import type { ScreenId } from '../../data/coutureData';
+import { formatVotes, type Participant, type ScreenId } from '../../data/coutureData';
 import { BottomNav, SafeImage, ScreenHeader, TaglineBar } from '../CoutureChrome';
+import { RoyalMarquee } from '../LuxuryEffects';
 
 interface HomeScreenProps {
+  participants: Participant[];
   unreadCount: number;
   onNavigate: (screen: ScreenId) => void;
+  onSelectParticipant: (id: string) => void;
   onOpenMenu: () => void;
   onOpenNotifications: () => void;
+  onOpenSplash: () => void;
 }
 
-export function HomeScreen({ unreadCount, onNavigate, onOpenMenu, onOpenNotifications }: HomeScreenProps) {
+interface SpotlightSlide {
+  id: string;
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  badge: string;
+  location: string;
+  ctaLabel: string;
+  target: ScreenId;
+  image: string;
+}
+
+const SPOTLIGHT_SLIDES: SpotlightSlide[] = [
+  {
+    id: 'finale',
+    eyebrow: 'INTERNATIONAL FASHION EVENT',
+    title: "COUTURE D'OR 2026",
+    subtitle: 'Grand Runway Finale • Red Carpet & Global Press Coverage',
+    badge: '25–26 APRIL 2026',
+    location: 'NEW DELHI, INDIA',
+    ctaLabel: 'Register Now →',
+    target: 'register',
+    image: '/assets/extracted/home-event-banner.jpg',
+  },
+  {
+    id: 'voting',
+    eyebrow: 'PUBLIC CHOICE AWARD',
+    title: 'LIVE VOTING OPEN',
+    subtitle: 'Support your favourite Model, Designer & Fashion Icon live.',
+    badge: 'REAL-TIME RANKING',
+    location: 'GLOBAL AUDIENCE',
+    ctaLabel: 'Vote Now →',
+    target: 'voting',
+    image: '/assets/extracted/hero-queen-home.jpg',
+  },
+  {
+    id: 'awards',
+    eyebrow: 'PRESTIGIOUS HONOURS',
+    title: '₹5 LAKH+ IN PRIZES',
+    subtitle: 'Royal crowns, golden trophies, international shoots & QR certificates.',
+    badge: '5 AWARD CATEGORIES',
+    location: 'OFFICIAL JURY',
+    ctaLabel: 'View Awards →',
+    target: 'awards',
+    image: '/assets/extracted/hero-trophy-home.jpg',
+  },
+];
+
+export function HomeScreen({
+  participants,
+  unreadCount,
+  onNavigate,
+  onSelectParticipant,
+  onOpenMenu,
+  onOpenNotifications,
+  onOpenSplash,
+}: HomeScreenProps) {
+  const [slideIdx, setSlideIdx] = useState(0);
+  const [secondsLeft, setSecondsLeft] = useState(2 * 86400 + 14 * 3600 + 32 * 60 + 18);
+
+  useEffect(() => {
+    const t = window.setInterval(() => {
+      setSecondsLeft((prev) => (prev > 0 ? prev - 1 : 0));
+    }, 1000);
+    return () => window.clearInterval(t);
+  }, []);
+
+  useEffect(() => {
+    const rotator = window.setInterval(() => {
+      setSlideIdx((prev) => (prev + 1) % SPOTLIGHT_SLIDES.length);
+    }, 5200);
+    return () => window.clearInterval(rotator);
+  }, []);
+
+  const days = Math.floor(secondsLeft / 86400);
+  const hours = Math.floor((secondsLeft % 86400) / 3600);
+  const mins = Math.floor((secondsLeft % 3600) / 60);
+  const secs = secondsLeft % 60;
+
+  const totalVotes = useMemo(
+    () => participants.reduce((sum, p) => sum + p.votes, 0),
+    [participants],
+  );
+
+  const topThree = useMemo(
+    () => [...participants].sort((a, b) => b.votes - a.votes).slice(0, 3),
+    [participants],
+  );
+
+  const activeSlide = SPOTLIGHT_SLIDES[slideIdx];
+
   const primaryCards: { id: ScreenId; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
     { id: 'participants', label: 'Participants', icon: Users },
     { id: 'voting', label: 'Voting', icon: Vote },
@@ -50,69 +147,130 @@ export function HomeScreen({ unreadCount, onNavigate, onOpenMenu, onOpenNotifica
         onMenu={onOpenMenu}
         onBack={() => {}}
         onOpenNotifications={onOpenNotifications}
+        onBrandClick={onOpenSplash}
       />
 
-      {/* Responsive Full-Bleed Hero Section */}
-      <section className="relative px-4 pt-5 pb-6 overflow-hidden min-h-[250px] sm:min-h-[290px] flex items-center">
+      {/* Responsive Full-Bleed Haute-Couture Hero */}
+      <section className="relative px-4 pt-5 pb-6 overflow-hidden min-h-[268px] sm:min-h-[310px] flex items-center">
+        {/* Diagonal spotlight beam */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 gold-spotlight-beam pointer-events-none"
+        />
+
         {/* Background Queen image positioned gracefully on right */}
-        <div className="absolute inset-y-0 right-0 w-[62%] sm:w-[54%] pointer-events-none">
+        <div className="absolute inset-y-0 right-0 w-[64%] sm:w-[56%] pointer-events-none">
           <SafeImage
             src="/assets/extracted/hero-queen-home.jpg"
             alt="Couture D'Or Royal Queen"
             className="w-full h-full object-cover object-top"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#050402] via-[#050402]/55 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#050402] via-transparent to-[#050402]/40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#050402] via-transparent to-[#050402]/35" />
         </div>
 
         <SafeImage
           src="/assets/extracted/hero-trophy-home.jpg"
           alt="Couture D'Or Golden Trophy"
-          className="hidden sm:block absolute right-3 bottom-0 h-[86%] w-auto object-contain mask-fade-edges pointer-events-none drop-shadow-[0_0_25px_rgba(243,200,97,0.45)]"
+          className="hidden sm:block absolute right-3 bottom-0 h-[86%] w-auto object-contain mask-fade-edges pointer-events-none gold-float drop-shadow-[0_0_28px_rgba(243,200,97,0.52)]"
         />
 
-        <div className="relative z-10 max-w-[66%] sm:max-w-[54%]">
-          <p className="gold-text-script text-[36px] sm:text-[44px] leading-[0.85] -mb-1">
+        <div className="relative z-10 max-w-[68%] sm:max-w-[54%] stagger-in">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#f5cf6e]/45 bg-[#120d05]/85 backdrop-blur-sm mb-2">
+            <Sparkles className="w-3 h-3 text-[#ffe599]" />
+            <span className="text-[9.5px] font-bold tracking-[0.2em] text-[#fce597] uppercase">
+              Season 2026
+            </span>
+          </div>
+
+          <p className="gold-text-script text-[36px] sm:text-[46px] leading-[0.82] -mb-1">
             Welcome to
           </p>
           <h1
-            className="gold-text text-[32px] sm:text-[40px] font-bold leading-[0.98] tracking-[0.04em]"
+            className="gold-text text-[34px] sm:text-[44px] font-bold leading-[0.96] tracking-[0.04em] drop-shadow-[0_4px_20px_rgba(0,0,0,0.65)]"
             style={{ fontFamily: 'var(--font-display)' }}
           >
             COUTURE
             <br />
             D&apos;OR
           </h1>
-          <div className="flex items-center gap-1.5 my-2.5 max-w-[165px]">
+          <div className="flex items-center gap-1.5 my-2.5 max-w-[175px]">
             <div className="flex-1 h-[1px] bg-gradient-to-r from-transparent to-[#f3c861]" />
-            <div className="w-2 h-2 rotate-45 bg-[#fff2c2] border border-[#c88d24]" />
+            <div className="w-2.5 h-2.5 rotate-45 bg-[#fff2c2] border border-[#c88d24] shadow-[0_0_10px_rgba(245,207,110,0.8)]" />
             <div className="flex-1 h-[1px] bg-gradient-to-l from-transparent to-[#f3c861]" />
           </div>
-          <p className="text-[15px] sm:text-[18px] italic text-[#fff4d6] leading-snug font-serif">
+          <p className="text-[14.5px] sm:text-[18px] italic text-[#fff4d6] leading-snug font-serif">
             Where Fashion Meets Excellence
           </p>
-          <button
-            type="button"
-            onClick={() => onNavigate('participants')}
-            className="mt-4 gold-btn rounded-full px-5 py-2.5 min-h-[44px] text-[13px] font-extrabold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer active:scale-95"
-          >
-            Explore More
-            <ChevronRight className="w-4 h-4" />
-          </button>
+
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => onNavigate('register')}
+              className="gold-btn gold-shimmer-cta rounded-full px-5 py-2.5 min-h-[44px] text-[13px] font-extrabold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer active:scale-95"
+            >
+              Register Now
+              <ChevronRight className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('voting')}
+              className="gold-outline-btn rounded-full px-4 py-2.5 min-h-[44px] text-[12.5px] font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer active:scale-95"
+            >
+              <Vote className="w-3.5 h-3.5 text-[#f5cf6e]" />
+              Live Vote
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Luxury Moving Runway Marquee */}
+      <RoyalMarquee />
+
+      {/* Live Stats Ribbon */}
+      <section className="px-3.5 pt-3.5 pb-2">
+        <div className="grid grid-cols-3 gap-2">
+          <div className="gold-card rounded-2xl py-2.5 px-2 text-center">
+            <div className="gold-text text-[18px] sm:text-[21px] font-extrabold tabular-nums leading-none">
+              {participants.length}
+            </div>
+            <div className="text-[9.5px] sm:text-[10.5px] font-semibold tracking-[0.08em] text-[#e7d4a2] uppercase mt-1">
+              Contestants
+            </div>
+          </div>
+          <div className="gold-card-glow rounded-2xl py-2.5 px-2 text-center">
+            <div className="gold-text text-[18px] sm:text-[21px] font-extrabold tabular-nums leading-none">
+              {formatVotes(totalVotes)}
+            </div>
+            <div className="text-[9.5px] sm:text-[10.5px] font-semibold tracking-[0.08em] text-[#ffe9a8] uppercase mt-1">
+              Live Votes
+            </div>
+          </div>
+          <div className="gold-card rounded-2xl py-2.5 px-2 text-center">
+            <div className="gold-text text-[18px] sm:text-[21px] font-extrabold tabular-nums leading-none">
+              ₹5L+
+            </div>
+            <div className="text-[9.5px] sm:text-[10.5px] font-semibold tracking-[0.08em] text-[#e7d4a2] uppercase mt-1">
+              Prize Pool
+            </div>
+          </div>
         </div>
       </section>
 
       {/* Primary Action Cards — Swipeable on mobile so zero text truncates */}
-      <section className="px-3.5 pb-3.5">
+      <section className="px-3.5 py-2.5">
         <div className="flex sm:grid sm:grid-cols-5 gap-2.5 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-1">
-          {primaryCards.map(({ id, label, icon: Icon }) => (
+          {primaryCards.map(({ id, label, icon: Icon }, i) => (
             <button
               key={id}
               type="button"
               onClick={() => onNavigate(id)}
-              className="snap-start shrink-0 min-w-[92px] sm:min-w-0 gold-card rounded-[18px] px-2.5 py-3.5 min-h-[78px] flex flex-col items-center justify-center gap-1.5 hover:border-[#fff0ba] active:scale-95 transition-all cursor-pointer"
+              style={{ animationDelay: `${i * 45}ms` }}
+              className="stagger-in snap-start shrink-0 min-w-[92px] sm:min-w-0 gold-card rounded-[18px] px-2.5 py-3.5 min-h-[80px] flex flex-col items-center justify-center gap-1.5 hover:border-[#fff0ba] hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer"
             >
-              <Icon className="w-6 h-6 text-[#f9d87b] drop-shadow-[0_0_8px_rgba(243,200,97,0.5)]" />
+              <div className="w-10 h-10 rounded-full bg-gradient-to-b from-[#f5cf6e]/25 to-[#9b6a15]/10 border border-[#f5cf6e]/40 flex items-center justify-center">
+                <Icon className="w-5 h-5 text-[#ffe394] drop-shadow-[0_0_8px_rgba(243,200,97,0.5)]" />
+              </div>
               <span className="text-[12px] font-semibold text-[#fff5da] leading-tight whitespace-nowrap">
                 {label}
               </span>
@@ -121,48 +279,173 @@ export function HomeScreen({ unreadCount, onNavigate, onOpenMenu, onOpenNotifica
         </div>
       </section>
 
-      {/* Featured Event Banner — Clean Stacked on Mobile, Split on Tablet/Desktop */}
+      {/* Interactive Rotating Spotlight Banner with Live Countdown */}
       <section className="px-3.5 py-1.5">
-        <div className="gold-card-glow rounded-[24px] overflow-hidden grid grid-cols-1 sm:grid-cols-12 items-stretch">
-          <div className="sm:col-span-5 relative h-[180px] sm:h-auto sm:min-h-[175px]">
+        <div className="gold-card-glow gold-border-aura rounded-[24px] overflow-hidden grid grid-cols-1 sm:grid-cols-12 items-stretch">
+          <div className="sm:col-span-5 relative h-[185px] sm:h-auto sm:min-h-[210px] overflow-hidden">
             <SafeImage
-              src="/assets/extracted/home-event-banner.jpg"
-              alt="International Fashion Event Models"
-              className="w-full h-full object-cover object-top"
+              key={activeSlide.id}
+              src={activeSlide.image}
+              alt={activeSlide.title}
+              className="w-full h-full object-cover object-top transition-all duration-500"
             />
-            <div className="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-[#0d0904] via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-[#0d0904] via-[#0d0904]/25 to-transparent" />
+            <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/75 border border-[#f5cf6e]/70 text-[10px] font-bold tracking-[0.12em] text-[#ffe89e] backdrop-blur-sm">
+              <Crown className="w-3 h-3 text-[#f5cf6e]" />
+              {activeSlide.badge}
+            </span>
           </div>
 
-          <div className="sm:col-span-7 p-4 sm:p-5 flex flex-col justify-center bg-gradient-to-b sm:bg-gradient-to-r from-[#0d0904] to-[#1a1105]">
-            <p className="text-[10.5px] font-semibold tracking-[0.16em] text-[#fce597]">
-              INTERNATIONAL FASHION EVENT
+          <div className="sm:col-span-7 p-4 sm:p-5 flex flex-col justify-center bg-gradient-to-b sm:bg-gradient-to-r from-[#0d0904] to-[#1d1305]">
+            <p className="text-[10.5px] font-semibold tracking-[0.18em] text-[#fce597]">
+              {activeSlide.eyebrow}
             </p>
             <h2
               className="gold-text text-[24px] sm:text-[28px] font-bold tracking-[0.04em] mt-0.5 leading-tight"
               style={{ fontFamily: 'var(--font-display)' }}
             >
-              COUTURE D&apos;OR
+              {activeSlide.title}
             </h2>
+            <p className="text-[12.5px] text-[#f2dfb0] mt-1 leading-snug">
+              {activeSlide.subtitle}
+            </p>
 
-            <div className="mt-2.5 flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 gold-btn rounded-full px-3.5 py-1 text-[11.5px] font-bold tabular-nums">
-                <CalendarDays className="w-3.5 h-3.5 shrink-0" />
-                25–26 APRIL 2026
-              </span>
-              <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#fff1c9]">
-                <MapPin className="w-3.5 h-3.5 text-[#f3c861] shrink-0" />
-                NEW DELHI, INDIA
-              </span>
+            {/* Compact Live Countdown Strip */}
+            <div className="mt-3 grid grid-cols-4 gap-1.5 max-w-[290px] tabular-nums">
+              {[
+                { val: days, label: 'DAYS' },
+                { val: hours, label: 'HRS' },
+                { val: mins, label: 'MIN' },
+                { val: secs, label: 'SEC' },
+              ].map((u) => (
+                <div
+                  key={u.label}
+                  className="rounded-xl bg-[#080603]/90 border border-[#f3c861]/40 py-1.5 px-1 text-center"
+                >
+                  <div className="text-[15px] font-extrabold text-[#ffe99e] leading-none">
+                    {String(u.val).padStart(2, '0')}
+                  </div>
+                  <div className="text-[8.5px] font-semibold text-[#cbb47d] tracking-[0.12em] mt-0.5">
+                    {u.label}
+                  </div>
+                </div>
+              ))}
             </div>
 
-            <button
-              type="button"
-              onClick={() => onNavigate('register')}
-              className="mt-4 w-full sm:w-fit gold-outline-btn rounded-full px-6 py-3 min-h-[46px] text-[13.5px] font-bold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer active:scale-95"
-            >
-              Register Now →
-            </button>
+            <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2.5">
+              <div className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[#fff1c9]">
+                <MapPin className="w-3.5 h-3.5 text-[#f3c861] shrink-0" />
+                <span>{activeSlide.location}</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => onNavigate(activeSlide.target)}
+                className="w-full sm:w-auto gold-btn gold-shimmer-cta rounded-full px-5 py-2.5 min-h-[44px] text-[13px] font-extrabold inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer active:scale-95"
+              >
+                {activeSlide.ctaLabel}
+              </button>
+            </div>
+
+            {/* Carousel Dots */}
+            <div className="mt-3.5 flex items-center gap-2">
+              {SPOTLIGHT_SLIDES.map((s, idx) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => setSlideIdx(idx)}
+                  aria-label={`Spotlight ${s.title}`}
+                  className={`h-2 rounded-full transition-all cursor-pointer ${
+                    idx === slideIdx
+                      ? 'w-7 gold-btn'
+                      : 'w-2 bg-[#f3c861]/35 hover:bg-[#f3c861]/65'
+                  }`}
+                />
+              ))}
+            </div>
           </div>
+        </div>
+      </section>
+
+      {/* Trending Top 3 Live Leaderboard Preview */}
+      <section className="px-3.5 pt-4 pb-2">
+        <div className="flex items-center justify-between mb-2.5 px-0.5">
+          <div className="flex items-center gap-2">
+            <Flame className="w-4.5 h-4.5 text-[#f7cf6a]" />
+            <h2
+              className="gold-text text-[16px] sm:text-[18px] font-bold tracking-[0.05em]"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
+              Trending Top 3
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('results')}
+            className="text-[11.5px] font-bold text-[#fce597] hover:text-white inline-flex items-center gap-0.5 min-h-[36px] px-2 cursor-pointer"
+          >
+            All Results
+            <ChevronRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+
+        <div className="space-y-2">
+          {topThree.map((p, idx) => {
+            const share = totalVotes > 0 ? Math.round((p.votes / totalVotes) * 100) : 0;
+            const rankLabels = ['1st', '2nd', '3rd'];
+            return (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => onSelectParticipant(p.id)}
+                className={`w-full rounded-2xl p-2.5 flex items-center gap-3 text-left transition-all active:scale-[0.985] cursor-pointer ${
+                  idx === 0 ? 'gold-card-glow' : 'gold-card hover:border-[#fff0ba]'
+                }`}
+              >
+                <div className="relative shrink-0">
+                  <SafeImage
+                    src={p.image}
+                    alt={p.name}
+                    className={`w-12 h-12 rounded-full object-cover object-top ${
+                      idx === 0
+                        ? 'border-2 border-[#ffe799] shadow-[0_0_16px_rgba(243,200,97,0.55)]'
+                        : 'border border-[#f5cf6e]/80'
+                    }`}
+                  />
+                  <span
+                    className={`absolute -bottom-1 -right-1 px-1.5 py-0.5 rounded-full text-[9px] font-extrabold leading-none ${
+                      idx === 0 ? 'gold-btn' : 'bg-[#2a1d08] border border-[#f5cf6e] text-[#fce597]'
+                    }`}
+                  >
+                    {rankLabels[idx]}
+                  </span>
+                </div>
+
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[13.5px] font-bold text-white truncate font-serif">
+                      {p.name}
+                    </span>
+                    <span className="text-[12px] font-extrabold text-[#ffe599] tabular-nums shrink-0">
+                      {formatVotes(p.votes)}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2 mt-1.5">
+                    <div className="flex-1 h-1.5 rounded-full bg-[#241b0c] overflow-hidden border border-[#f3c861]/25">
+                      <div
+                        className="h-full rounded-full gold-shimmer-bar transition-all duration-500"
+                        style={{ width: `${Math.min(100, share * 2.5)}%` }}
+                      />
+                    </div>
+                    <span className="text-[10.5px] font-semibold text-[#e7d4a2] tabular-nums shrink-0">
+                      {share}%
+                    </span>
+                  </div>
+                </div>
+
+                <ChevronRight className="w-4 h-4 text-[#f5cf6e]/80 shrink-0" />
+              </button>
+            );
+          })}
         </div>
       </section>
 
@@ -176,8 +459,8 @@ export function HomeScreen({ unreadCount, onNavigate, onOpenMenu, onOpenNotifica
               onClick={() => onNavigate(id)}
               className="shrink-0 min-w-[74px] sm:min-w-0 flex flex-col items-center gap-2 group cursor-pointer active:scale-95 transition-transform"
             >
-              <div className="w-[60px] h-[60px] sm:w-[66px] sm:h-[66px] rounded-full gold-card-glow flex items-center justify-center group-hover:scale-105 transition-transform">
-                <Icon className="w-6 h-6 text-[#ffe7a1]" />
+              <div className="w-[62px] h-[62px] sm:w-[68px] sm:h-[68px] rounded-full gold-card-glow flex items-center justify-center group-hover:scale-105 transition-transform">
+                <Icon className="w-6 h-6 text-[#ffe7a1] drop-shadow-[0_0_8px_rgba(243,200,97,0.45)]" />
               </div>
               <span className="text-[12px] font-semibold text-[#fff4d4] whitespace-nowrap">
                 {label}
@@ -185,6 +468,28 @@ export function HomeScreen({ unreadCount, onNavigate, onOpenMenu, onOpenNotifica
             </button>
           ))}
         </div>
+      </section>
+
+      {/* Luxury Quick Pass Card */}
+      <section className="px-3.5 pt-3 pb-1">
+        <button
+          type="button"
+          onClick={() => onNavigate('certificate')}
+          className="w-full gold-card rounded-2xl p-3.5 flex items-center gap-3 text-left hover:border-[#fff0ba] active:scale-[0.985] transition-all cursor-pointer"
+        >
+          <div className="w-11 h-11 rounded-xl gold-btn flex items-center justify-center shrink-0">
+            <CalendarDays className="w-5 h-5 text-[#160e02]" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="text-[13.5px] font-bold text-[#fff4d4] truncate">
+              Official Participation Certificate
+            </div>
+            <div className="text-[11.5px] text-[#d8c18a] truncate">
+              Personalize, verify with QR & download your gold pass
+            </div>
+          </div>
+          <ChevronRight className="w-4.5 h-4.5 text-[#f5cf6e] shrink-0" />
+        </button>
       </section>
 
       <TaglineBar />

@@ -1,10 +1,14 @@
 import React, { useState } from 'react';
-import { Award, Check, Heart, Mail, MapPin, Ruler, Share2, Star, User } from 'lucide-react';
-import type { Participant, ScreenId } from '../../data/coutureData';
+import { Award, Check, Heart, Lock, Mail, MapPin, Ruler, Share2, Star, User } from 'lucide-react';
+import type { Participant, ProfileFrameId, ScreenId } from '../../data/coutureData';
 import { SafeImage, ScreenHeader } from '../CoutureChrome';
+import { ProfilePhotoFrame } from '../ProfilePhotoFrame';
 
 interface ProfileScreenProps {
   participant: Participant;
+  isOwnProfile: boolean;
+  activeFrameId: ProfileFrameId;
+  customFramePng?: string | null;
   liked: boolean;
   voted: boolean;
   unreadCount: number;
@@ -20,6 +24,9 @@ interface ProfileScreenProps {
 
 export function ProfileScreen({
   participant,
+  isOwnProfile,
+  activeFrameId,
+  customFramePng,
   liked,
   voted,
   unreadCount,
@@ -54,7 +61,7 @@ export function ProfileScreen({
       />
 
       {/* Section Title */}
-      <div className="flex items-center justify-center gap-2.5 px-4 pt-2 pb-3">
+      <div className="flex items-center justify-center gap-2.5 px-4 pt-2 pb-5">
         <div className="h-[1px] w-8 sm:w-10 bg-gradient-to-r from-transparent to-[#f3c861]" />
         <div className="w-1.5 h-1.5 rotate-45 bg-[#f5cf6e]" />
         <h1
@@ -67,16 +74,22 @@ export function ProfileScreen({
         <div className="h-[1px] w-8 sm:w-10 bg-gradient-to-l from-transparent to-[#f3c861]" />
       </div>
 
-      {/* Main Arched Portrait + Details (stacked cleanly on mobile) */}
-      <div className="px-4 grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-3 items-center">
-        <div className="sm:col-span-6 flex justify-center">
-          <div className="relative w-full max-w-[240px] sm:max-w-none rounded-tl-[26px] rounded-tr-[110px] rounded-br-[110px] rounded-bl-[26px] p-[2.5px] bg-gradient-to-b from-[#fff2bd] via-[#e2aa3d] to-[#9b6a15] shadow-[0_0_26px_rgba(243,200,97,0.3)] overflow-hidden">
-            <SafeImage
+      {/* Main Framed Portrait + Details */}
+      <div className="px-4 grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-4 items-center">
+        <div className="sm:col-span-6 flex justify-center pt-2">
+          <button
+            type="button"
+            onClick={() => onOpenPhoto(heroImage, participant.name)}
+            className="w-full max-w-[238px] sm:max-w-[260px] h-[278px] sm:h-[305px] cursor-pointer active:scale-[0.98] transition-transform"
+          >
+            <ProfilePhotoFrame
               src={heroImage}
               alt={participant.name}
-              className="w-full h-[270px] sm:h-[310px] object-cover object-top rounded-tl-[24px] rounded-tr-[108px] rounded-br-[108px] rounded-bl-[24px]"
+              frameId={activeFrameId}
+              customFramePng={customFramePng}
+              className="w-full h-full"
             />
-          </div>
+          </button>
         </div>
 
         <div className="sm:col-span-6 flex flex-col items-center sm:items-start text-center sm:text-left">
@@ -123,21 +136,33 @@ export function ProfileScreen({
         </p>
       </div>
 
-      {/* About Me Card */}
+      {/* About Me Card — Certificate button is ONLY visible to the owning participant if Admin issued it! */}
       <div className="px-4 relative mt-2">
         <div className="relative gold-card rounded-[24px] pt-7 pb-4 px-4 sm:px-5 text-center">
           <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-6 py-1 rounded-full gold-outline-btn text-[14px] font-bold text-[#fce597] font-serif whitespace-nowrap">
             About Me
           </span>
-          <p className="text-[13.5px] sm:text-[14px] text-[#fff6df] leading-relaxed">{participant.about}</p>
-          <button
-            type="button"
-            onClick={() => onOpenCertificate(participant)}
-            className="mt-3.5 min-h-[42px] px-4 rounded-full border border-[#f3c861]/40 bg-[#f3c861]/10 inline-flex items-center justify-center gap-2 text-[12.5px] font-semibold text-[#f5cf6e] hover:text-[#fff2be] active:scale-[0.98] cursor-pointer"
-          >
-            <Award className="w-4 h-4 shrink-0" />
-            <span>View Certificate ({participant.certId})</span>
-          </button>
+          <p className="text-[13.5px] sm:text-[14px] text-[#fff6df] leading-relaxed">
+            {participant.about}
+          </p>
+
+          {isOwnProfile && participant.certificateIssued && (
+            <button
+              type="button"
+              onClick={() => onOpenCertificate(participant)}
+              className="mt-3.5 min-h-[42px] px-4 rounded-full border border-[#f3c861]/55 bg-[#f3c861]/12 inline-flex items-center justify-center gap-2 text-[12.5px] font-semibold text-[#ffe99e] hover:text-white active:scale-[0.98] cursor-pointer"
+            >
+              <Award className="w-4 h-4 shrink-0" />
+              <span>View My Certificate ({participant.certId})</span>
+            </button>
+          )}
+
+          {isOwnProfile && !participant.certificateIssued && (
+            <div className="mt-3.5 inline-flex items-center justify-center gap-1.5 rounded-full border border-[#f3c861]/30 bg-[#140e06] px-4 py-2 text-[11.5px] font-medium text-[#d8c18a]">
+              <Lock className="w-3.5 h-3.5 text-[#f5cf6e] shrink-0" />
+              <span>Your certificate is pending Admin issue</span>
+            </div>
+          )}
         </div>
       </div>
 
@@ -169,7 +194,7 @@ export function ProfileScreen({
       {/* Spacer for fixed bottom action bar on mobile */}
       <div className="h-[84px] lg:h-0 shrink-0" aria-hidden="true" />
 
-      {/* Bottom 3 Action Pills: Like · Vote · Share (fixed on mobile for easy thumb reach) */}
+      {/* Bottom 3 Action Pills: Like · Vote · Share */}
       <div className="fixed lg:sticky bottom-0 left-0 right-0 z-30 bg-[#080502]/95 backdrop-blur-xl border-t border-[#f3c861]/35 px-3.5 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:mt-auto">
         <div className="max-w-[540px] mx-auto grid grid-cols-3 gap-2.5">
           <button
@@ -179,7 +204,9 @@ export function ProfileScreen({
               liked ? 'gold-btn' : 'gold-outline-btn'
             }`}
           >
-            <Heart className={`w-4.5 h-4.5 ${liked ? 'fill-[#160e02]' : 'fill-[#fce597] text-[#fce597]'}`} />
+            <Heart
+              className={`w-4.5 h-4.5 ${liked ? 'fill-[#160e02]' : 'fill-[#fce597] text-[#fce597]'}`}
+            />
             <span>{liked ? 'Liked' : 'Like'}</span>
           </button>
 
@@ -187,7 +214,7 @@ export function ProfileScreen({
             type="button"
             onClick={handleVote}
             className={`min-h-[46px] rounded-full px-3 flex items-center justify-center gap-1.5 text-[13.5px] font-bold cursor-pointer active:scale-[0.97] transition-all ${
-              voted ? 'gold-btn' : 'gold-outline-btn'
+              voted ? 'gold-btn gold-shimmer-cta' : 'gold-outline-btn'
             } ${pulseVote ? 'scale-105' : ''}`}
           >
             {voted ? (

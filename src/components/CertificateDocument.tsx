@@ -1,0 +1,355 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { MapPin, Star } from 'lucide-react';
+import { CrownMark, LaurelSide, QrCodeSvg, SafeImage } from './CoutureChrome';
+
+export interface CertificateDocumentProps {
+  name: string;
+  category: string;
+  location: string;
+  certId: string;
+  photoUrl: string;
+  id?: string;
+}
+
+const BASE_W = 800;
+const BASE_H = 520;
+
+/**
+ * Pixel-faithful responsive replica of the COUTURE D'OR horizontal gold-and-black
+ * Certificate of Participation (IMG-20261227-WA0023_1).
+ * Scales proportionally to fit 360px phones and wide desktops identically with zero clipping.
+ */
+export function CertificateDocument({
+  name,
+  category,
+  location,
+  certId,
+  photoUrl,
+  id,
+}: CertificateDocumentProps) {
+  const wrapperRef = useRef<HTMLDivElement | null>(null);
+  const [scale, setScale] = useState(1);
+
+  useEffect(() => {
+    const el = wrapperRef.current;
+    if (!el) return;
+    const update = () => {
+      const w = el.clientWidth;
+      if (w > 0) setScale(Math.min(1.15, w / BASE_W));
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={wrapperRef}
+      className="relative w-full overflow-hidden rounded-[16px] shadow-[0_0_34px_rgba(243,200,97,0.34)]"
+      style={{ height: `${Math.round(BASE_H * scale)}px` }}
+    >
+      <div
+        id={id}
+        style={{
+          width: `${BASE_W}px`,
+          height: `${BASE_H}px`,
+          transform: `scale(${scale})`,
+          transformOrigin: 'top left',
+        }}
+        className="relative overflow-hidden bg-[#0a0703] border-[4px] border-[#e6b34b] select-none"
+      >
+        {/* Warm golden cream parchment radial core fading into rich obsidian corners */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(ellipse 68% 76% at 54% 55%, #fffdf7 0%, #f8edd5 48%, #e4c785 76%, #181004 96%, #050402 100%)',
+          }}
+        />
+
+        {/* Decorative obsidian corner ribbons matching original certificate */}
+        <svg
+          viewBox="0 0 800 520"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full pointer-events-none"
+        >
+          <defs>
+            <linearGradient id="cdRibbonGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#fff3bd" />
+              <stop offset="42%" stopColor="#f0bd50" />
+              <stop offset="100%" stopColor="#9c6b14" />
+            </linearGradient>
+            <linearGradient id="cdRibbonDark" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#1b1205" />
+              <stop offset="100%" stopColor="#050402" />
+            </linearGradient>
+          </defs>
+          {/* Top obsidian sweeping band */}
+          <path d="M0,0 L800,0 L800,118 Q640,42 400,66 Q160,90 0,185 Z" fill="url(#cdRibbonDark)" />
+          <path
+            d="M0,185 Q160,90 400,66 Q640,42 800,118 L800,104 Q640,28 400,52 Q160,76 0,168 Z"
+            fill="url(#cdRibbonGold)"
+          />
+          {/* Top-left gold swoosh */}
+          <path d="M0,0 L215,0 Q115,65 0,128 Z" fill="#120c04" />
+          <path d="M0,120 Q115,60 225,0" fill="none" stroke="url(#cdRibbonGold)" strokeWidth="5" />
+          {/* Bottom-left sweeping obsidian ribbon */}
+          <path d="M0,368 Q170,455 390,520 L0,520 Z" fill="url(#cdRibbonDark)" />
+          <path
+            d="M0,358 Q175,445 415,520 L385,520 Q168,452 0,372 Z"
+            fill="url(#cdRibbonGold)"
+          />
+          {/* Bottom-right golden silk arc */}
+          <path d="M510,520 Q670,465 800,390 L800,520 Z" fill="url(#cdRibbonGold)" fillOpacity="0.22" />
+          <path
+            d="M525,520 Q675,468 800,400"
+            fill="none"
+            stroke="url(#cdRibbonGold)"
+            strokeWidth="4"
+          />
+          {/* Gold sparkle dots in top dark sky */}
+          <circle cx="95" cy="70" r="2.2" fill="#fff2c2" opacity="0.8" />
+          <circle cx="245" cy="36" r="1.8" fill="#f5cf6e" opacity="0.7" />
+          <circle cx="570" cy="40" r="2.2" fill="#fff2c2" opacity="0.85" />
+          <circle cx="670" cy="24" r="1.6" fill="#f5cf6e" opacity="0.7" />
+          <circle cx="725" cy="72" r="2.4" fill="#fff2c2" opacity="0.9" />
+          <circle cx="640" cy="84" r="1.5" fill="#f5cf6e" opacity="0.7" />
+          {/* Inner crisp gold double frame */}
+          <rect
+            x="10"
+            y="10"
+            width="780"
+            height="500"
+            rx="12"
+            fill="none"
+            stroke="url(#cdRibbonGold)"
+            strokeWidth="2.2"
+          />
+        </svg>
+
+        {/* Top-left Script Tagline */}
+        <p
+          className="absolute top-[22px] left-[28px] text-[24px] text-[#ffe9a8] leading-none drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]"
+          style={{ fontFamily: 'var(--font-script)' }}
+        >
+          Dream · Design · Shine
+        </p>
+
+        {/* Left Octagonal Gold-Framed Participant Portrait */}
+        <div className="absolute top-[86px] left-[26px] w-[224px] h-[304px]">
+          <div
+            className="w-full h-full p-[5px] shadow-[0_10px_28px_rgba(0,0,0,0.55)]"
+            style={{
+              background: 'linear-gradient(180deg, #fff5cc 0%, #e5ad3c 48%, #8f5f10 100%)',
+              clipPath:
+                'polygon(24% 0%, 76% 0%, 100% 18%, 100% 82%, 76% 100%, 24% 100%, 0% 82%, 0% 18%)',
+            }}
+          >
+            <div
+              className="w-full h-full overflow-hidden bg-[#160f05]"
+              style={{
+                clipPath:
+                  'polygon(24% 0%, 76% 0%, 100% 18%, 100% 82%, 76% 100%, 24% 100%, 0% 82%, 0% 18%)',
+              }}
+            >
+              <SafeImage
+                src={photoUrl || '/assets/extracted/cert-portrait.jpg'}
+                alt={name}
+                className="w-full h-full object-cover object-top"
+              />
+            </div>
+          </div>
+
+          {/* Golden Ribbon Banner: Participant ★★★★★ */}
+          <div className="absolute -bottom-[14px] left-1/2 -translate-x-1/2 w-[238px] flex flex-col items-center">
+            <div
+              className="w-full py-[5px] px-4 text-center rounded-md border border-[#7c5008] shadow-[0_6px_16px_rgba(0,0,0,0.5)]"
+              style={{
+                background: 'linear-gradient(180deg, #fff1b8 0%, #f1be4f 50%, #c98c20 100%)',
+              }}
+            >
+              <div
+                className="text-[28px] leading-none text-[#1c1204]"
+                style={{ fontFamily: 'var(--font-script)' }}
+              >
+                Participant
+              </div>
+              <div className="flex items-center justify-center gap-1 mt-[2px]">
+                {[0, 1, 2, 3, 4].map((s) => (
+                  <Star key={s} className="w-[11px] h-[11px] fill-[#1c1204] text-[#1c1204]" />
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom-left Location Pill */}
+        <div className="absolute bottom-[20px] left-[28px] flex items-center gap-1.5 rounded-full bg-[#0d0904] border-[1.5px] border-[#f2c156] px-4 py-1.5 shadow-[0_4px_12px_rgba(0,0,0,0.55)]">
+          <MapPin className="w-[14px] h-[14px] text-[#f5cf6e] shrink-0" />
+          <span className="text-[12.5px] font-bold text-[#fff4d4] whitespace-nowrap">
+            {location || 'New Delhi, India'}
+          </span>
+        </div>
+
+        {/* Center Header: Crown + COUTURE D'OR + Golden Ribbon */}
+        <div className="absolute top-[14px] left-[256px] w-[420px] flex flex-col items-center text-center">
+          <CrownMark className="w-[62px] h-[30px] -mb-1" />
+          <h2
+            className="text-[36px] font-extrabold tracking-[0.06em] leading-none drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]"
+            style={{
+              fontFamily: 'var(--font-display)',
+              background: 'linear-gradient(180deg, #fff8d6 0%, #f5cf6e 50%, #c98b1e 100%)',
+              WebkitBackgroundClip: 'text',
+              backgroundClip: 'text',
+              color: 'transparent',
+            }}
+          >
+            COUTURE D&apos;OR
+          </h2>
+          <div className="flex items-center gap-2 mt-1 w-[310px]">
+            <div className="flex-1 h-[1px] bg-[#f3c861]" />
+            <span className="text-[9.5px] font-bold tracking-[0.24em] text-[#fce9b5] whitespace-nowrap">
+              FASHION · TALENT · EXCELLENCE
+            </span>
+            <div className="flex-1 h-[1px] bg-[#f3c861]" />
+          </div>
+
+          {/* Golden Banner: CERTIFICATE ★ OF PARTICIPATION ★ */}
+          <div
+            className="mt-3 relative px-10 py-[7px] rounded-md border-[1.5px] border-[#8b5d10] shadow-[0_6px_18px_rgba(0,0,0,0.38)]"
+            style={{
+              background: 'linear-gradient(180deg, #fff1ba 0%, #f2c052 50%, #c98b1e 100%)',
+            }}
+          >
+            {/* Left & right swallowtail ribbon ends */}
+            <div
+              aria-hidden="true"
+              className="absolute -left-[18px] top-[7px] w-[20px] h-[44px] -z-10"
+              style={{
+                background: 'linear-gradient(180deg, #e0a733, #8f5d0f)',
+                clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0 100%, 35% 50%)',
+              }}
+            />
+            <div
+              aria-hidden="true"
+              className="absolute -right-[18px] top-[7px] w-[20px] h-[44px] -z-10"
+              style={{
+                background: 'linear-gradient(180deg, #e0a733, #8f5d0f)',
+                clipPath: 'polygon(0 0, 100% 0, 65% 50%, 100% 100%, 0 100%)',
+              }}
+            />
+            <div
+              className="text-[28px] font-extrabold tracking-[0.06em] text-[#170f04] leading-none"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
+              CERTIFICATE
+            </div>
+            <div className="text-[11px] font-extrabold tracking-[0.2em] text-[#261905] mt-[2px]">
+              ★ OF PARTICIPATION ★
+            </div>
+          </div>
+
+          {/* Certify Copy */}
+          <p className="mt-3 text-[15px] italic font-serif text-[#2c1e08]">
+            This is to certify that
+          </p>
+          <p
+            className="text-[54px] leading-[1.02] text-[#120b03] mt-0.5 max-w-[410px] truncate px-2"
+            style={{ fontFamily: 'var(--font-script)' }}
+          >
+            {name || 'Participant Name'}
+          </p>
+
+          <div className="flex items-center gap-2 w-[340px] my-1">
+            <div className="flex-1 h-[1.5px] bg-gradient-to-r from-transparent to-[#c8932c]" />
+            <div className="w-2.5 h-2.5 rotate-45 bg-[#f5cf6e] border border-[#8f5d10]" />
+            <div className="flex-1 h-[1.5px] bg-gradient-to-l from-transparent to-[#c8932c]" />
+          </div>
+
+          <p className="text-[13.5px] leading-snug text-[#231706] font-semibold max-w-[350px]">
+            has successfully participated in the{' '}
+            <span className="text-[#96610c] font-extrabold">COUTURE D&apos;OR Fashion Event</span>
+            <br />
+            as a
+          </p>
+
+          {/* Laurel-flanked Black & Gold Category Ribbon */}
+          <div className="mt-1.5 flex items-center justify-center gap-2.5">
+            <LaurelSide className="w-[24px] h-[42px]" />
+            <span className="bg-[#0e0903] border-[2px] border-[#e8b449] text-[#ffe599] font-serif italic font-bold text-[21px] px-10 py-1 rounded-md shadow-md whitespace-nowrap">
+              {category || 'Model'}
+            </span>
+            <LaurelSide flip className="w-[24px] h-[42px]" />
+          </div>
+
+          <p className="mt-2 text-[12.5px] italic font-serif text-[#2a1d08] max-w-[320px] leading-snug">
+            and has showcased exceptional talent,
+            <br />
+            creativity and passion for fashion.
+          </p>
+
+          {/* Signatures + Gold Center Seal */}
+          <div className="w-full max-w-[400px] grid grid-cols-3 items-end gap-3 mt-2.5">
+            <div className="text-center">
+              <p
+                className="text-[26px] leading-none text-[#160f04]"
+                style={{ fontFamily: 'var(--font-script)' }}
+              >
+                Mehta
+              </p>
+              <div className="h-[1.5px] bg-[#2a1c08] my-1" />
+              <div className="text-[11px] font-extrabold text-[#160f04]">Organizer</div>
+              <div className="text-[9px] font-semibold text-[#473414]">COUTURE D&apos;OR</div>
+              <div className="text-[8.5px] text-[#5e451b]">Fashion Event</div>
+            </div>
+
+            <div className="flex justify-center">
+              <SafeImage
+                src="/assets/extracted/cert-seal.jpg"
+                alt="Official Gold Seal"
+                className="w-[74px] h-[74px] object-contain rounded-full shadow-[0_4px_14px_rgba(0,0,0,0.45)]"
+              />
+            </div>
+
+            <div className="text-center">
+              <p
+                className="text-[26px] leading-none text-[#160f04]"
+                style={{ fontFamily: 'var(--font-script)' }}
+              >
+                A. Arora
+              </p>
+              <div className="h-[1.5px] bg-[#2a1c08] my-1" />
+              <div className="text-[11px] font-extrabold text-[#160f04]">Event Director</div>
+              <div className="text-[9px] font-semibold text-[#473414]">COUTURE D&apos;OR</div>
+              <div className="text-[8.5px] text-[#5e451b]">&nbsp;</div>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Golden Statue Silhouette */}
+        <SafeImage
+          src="/assets/extracted/cert-statue.jpg"
+          alt="Golden Couture Statue"
+          className="pointer-events-none absolute top-[46px] right-[8px] w-[142px] h-[318px] object-contain mix-blend-multiply opacity-95"
+        />
+
+        {/* Bottom-right QR Code & Certificate ID */}
+        <div className="absolute bottom-[18px] right-[24px] flex flex-col items-center">
+          <QrCodeSvg
+            value={certId || 'CD-2026-001'}
+            className="w-[78px] h-[78px] border-[2px] border-[#c8932c] shadow-md"
+          />
+          <div className="text-[10px] font-bold text-[#2b1e0a] mt-1 leading-none">
+            Certificate ID
+          </div>
+          <div className="text-[11.5px] font-extrabold text-[#120b03] tabular-nums leading-tight">
+            {certId || 'CD-2026-001'}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

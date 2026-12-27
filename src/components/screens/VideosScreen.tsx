@@ -1,25 +1,27 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
-  CalendarDays,
+  ChevronDown,
+  ChevronUp,
   Clapperboard,
   Disc3,
+  Eye,
   Music2,
   Pause,
   Play,
   Sparkles,
   Star,
   Trophy,
-  Upload,
   Volume2,
   VolumeX,
   X,
 } from 'lucide-react';
-import { VIDEOS, type ScreenId, type VideoItem } from '../../data/coutureData';
+import { VIDEOS, type AdminMusicTrack, type ScreenId, type VideoItem } from '../../data/coutureData';
 import { RUNWAY_TRACKS, runwayAudio, type RunwayTrack } from '../../utils/runwayAudio';
 import { BottomNav, SafeImage, ScreenHeader } from '../CoutureChrome';
 
 interface VideosScreenProps {
   unreadCount: number;
+  adminTracks: AdminMusicTrack[];
   onOpenMenu: () => void;
   onNavigate: (screen: ScreenId) => void;
   onOpenNotifications: () => void;
@@ -30,66 +32,68 @@ const TABS: {
   label: string;
   icon: React.ComponentType<{ className?: string }>;
 }[] = [
-  { id: 'All Videos', label: 'All Videos', icon: Clapperboard },
+  { id: 'All Videos', label: 'All Reels', icon: Clapperboard },
   { id: 'Fashion Show', label: 'Fashion Show', icon: Sparkles },
-  { id: 'Event Highlights', label: 'Event Highlights', icon: Trophy },
-  { id: 'Behind The Scenes', label: 'Behind The Scenes', icon: Star },
+  { id: 'Event Highlights', label: 'Highlights', icon: Trophy },
+  { id: 'Behind The Scenes', label: 'Backstage', icon: Star },
 ];
 
-export function VideosScreen({ unreadCount, onOpenMenu, onNavigate, onOpenNotifications }: VideosScreenProps) {
+export function VideosScreen({
+  unreadCount,
+  adminTracks,
+  onOpenMenu,
+  onNavigate,
+  onOpenNotifications,
+}: VideosScreenProps) {
   const [activeTab, setActiveTab] = useState<'All Videos' | VideoItem['category']>('All Videos');
   const [playing, setPlaying] = useState<VideoItem | null>(null);
   const [isPlayingMedia, setIsPlayingMedia] = useState(false);
-  const [progress, setProgress] = useState(18);
+  const [progress, setProgress] = useState(14);
+  const [showCenterIcon, setShowCenterIcon] = useState(false);
+  const [musicSheetOpen, setMusicSheetOpen] = useState(false);
 
-  // Music Selector state
+  // User-side Music Selector (Upload is strictly Admin-side only)
   const [selectedTrackId, setSelectedTrackId] = useState<string>(RUNWAY_TRACKS[0].id);
-  const [customTrack, setCustomTrack] = useState<{ name: string; url: string } | null>(null);
   const [isPreviewingMusic, setIsPreviewingMusic] = useState(false);
   const [volume, setVolume] = useState(0.55);
   const [isMuted, setIsMuted] = useState(false);
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-  const activeTrack: RunwayTrack | undefined = RUNWAY_TRACKS.find((t) => t.id === selectedTrackId);
+  const builtinTrack: RunwayTrack | undefined = RUNWAY_TRACKS.find((t) => t.id === selectedTrackId);
+  const selectedAdminTrack: AdminMusicTrack | undefined = adminTracks.find(
+    (t) => t.id === selectedTrackId,
+  );
 
   const visible = useMemo(
     () => (activeTab === 'All Videos' ? VIDEOS : VIDEOS.filter((v) => v.category === activeTab)),
     [activeTab],
   );
 
-  // Stop audio on unmount and revoke object URLs
   useEffect(() => {
     return () => {
       runwayAudio.stop();
-      if (customTrack?.url) {
-        URL.revokeObjectURL(customTrack.url);
-      }
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Sync volume
   useEffect(() => {
     runwayAudio.setVolume(isMuted ? 0 : volume);
   }, [volume, isMuted]);
 
-  // Animate progress scrubber when video preview is playing
   useEffect(() => {
     if (!playing || !isPlayingMedia) return;
     const id = window.setInterval(() => {
-      setProgress((prev) => (prev >= 100 ? 0 : prev + 0.6));
+      setProgress((prev) => (prev >= 100 ? 0 : prev + 0.55));
     }, 250);
     return () => window.clearInterval(id);
   }, [playing, isPlayingMedia]);
 
-  const startMusic = (trackId: string, customOverride?: { name: string; url: string } | null) => {
+  const startMusic = (trackId: string) => {
     if (trackId === 'none') {
       runwayAudio.stop();
       return;
     }
-    if (trackId === 'custom') {
-      const target = customOverride ?? customTrack;
-      if (target) runwayAudio.playCustomUrl(target.url);
+    const adminFound = adminTracks.find((t) => t.id === trackId);
+    if (adminFound) {
+      runwayAudio.playCustomUrl(adminFound.url);
       return;
     }
     const found = RUNWAY_TRACKS.find((t) => t.id === trackId);
@@ -103,9 +107,7 @@ export function VideosScreen({ unreadCount, onOpenMenu, onNavigate, onOpenNotifi
       setIsPreviewingMusic(false);
       return;
     }
-    if (playing && isPlayingMedia) {
-      startMusic(trackId);
-    } else if (isPreviewingMusic) {
+    if ((playing && isPlayingMedia) || isPreviewingMusic) {
       startMusic(trackId);
     }
   };
@@ -116,8 +118,9 @@ export function VideosScreen({ unreadCount, onOpenMenu, onNavigate, onOpenNotifi
       setIsPreviewingMusic(false);
     } else {
       if (selectedTrackId === 'none') {
-        setSelectedTrackId(RUNWAY_TRACKS[0].id);
-        startMusic(RUNWAY_TRACKS[0].id);
+        const nextId = adminTracks[0]?.id || RUNWAY_TRACKS[0].id;
+        setSelectedTrackId(nextId);
+        startMusic(nextId);
       } else {
         startMusic(selectedTrackId);
       }
@@ -125,29 +128,13 @@ export function VideosScreen({ unreadCount, onOpenMenu, onNavigate, onOpenNotifi
     }
   };
 
-  const handleUploadCustomMusic = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    if (customTrack?.url) URL.revokeObjectURL(customTrack.url);
-    const url = URL.createObjectURL(file);
-    const cleanName = file.name.replace(/\.[^/.]+$/, '');
-    const nextCustom = { name: cleanName, url };
-    setCustomTrack(nextCustom);
-    setSelectedTrackId('custom');
-    if (playing && isPlayingMedia) {
-      startMusic('custom', nextCustom);
-    } else {
-      startMusic('custom', nextCustom);
-      setIsPreviewingMusic(true);
-    }
-    e.target.value = '';
-  };
-
   const handleOpenVideo = (vid: VideoItem) => {
     setPlaying(vid);
-    setProgress(12);
+    setProgress(8);
     setIsPlayingMedia(true);
     setIsPreviewingMusic(false);
+    setMusicSheetOpen(false);
+    setShowCenterIcon(false);
     if (selectedTrackId !== 'none') {
       startMusic(selectedTrackId);
     }
@@ -156,11 +143,14 @@ export function VideosScreen({ unreadCount, onOpenMenu, onNavigate, onOpenNotifi
   const handleCloseVideo = () => {
     setPlaying(null);
     setIsPlayingMedia(false);
+    setMusicSheetOpen(false);
     runwayAudio.stop();
     setIsPreviewingMusic(false);
   };
 
   const handleToggleModalPlay = () => {
+    setShowCenterIcon(true);
+    window.setTimeout(() => setShowCenterIcon(false), 750);
     if (isPlayingMedia) {
       setIsPlayingMedia(false);
       runwayAudio.stop();
@@ -175,22 +165,13 @@ export function VideosScreen({ unreadCount, onOpenMenu, onNavigate, onOpenNotifi
   const selectedTrackLabel =
     selectedTrackId === 'none'
       ? 'Muted / Original'
-      : selectedTrackId === 'custom'
-        ? customTrack?.name || 'Custom Track'
-        : activeTrack?.title || 'Golden Runway Beat';
+      : selectedAdminTrack?.name || builtinTrack?.title || 'Golden Runway Beat';
 
-  const audioActiveNow = isPreviewingMusic || (!!playing && isPlayingMedia && selectedTrackId !== 'none');
+  const audioActiveNow =
+    isPreviewingMusic || (!!playing && isPlayingMedia && selectedTrackId !== 'none');
 
   return (
     <div className="min-h-full flex flex-col luxury-stage-bg gold-ribbon-wave screen-enter">
-      <input
-        ref={fileInputRef}
-        type="file"
-        accept="audio/*"
-        onChange={handleUploadCustomMusic}
-        className="hidden"
-      />
-
       <ScreenHeader
         mode="menu"
         compactBrand={true}
@@ -210,7 +191,7 @@ export function VideosScreen({ unreadCount, onOpenMenu, onNavigate, onOpenNotifi
             <h1 className="gold-text-script text-[52px] sm:text-[60px] leading-[0.82]">Videos</h1>
           </div>
           <p className="text-[13px] italic text-[#fff2cc] font-serif mt-1.5">
-            Relive the Glamour of Couture D&apos;Or
+            Vertical 9:16 Runway Reels &amp; Highlights
           </p>
         </div>
         <SafeImage
@@ -242,7 +223,7 @@ export function VideosScreen({ unreadCount, onOpenMenu, onNavigate, onOpenNotifi
         </div>
       </div>
 
-      {/* Background Music Selector Bar */}
+      {/* User-Side Music Selector Bar (Select ONLY — Upload is in Admin Panel) */}
       <section className="px-3 pb-3">
         <div className="gold-card-glow rounded-[20px] p-3 space-y-2.5">
           <div className="flex items-center justify-between gap-2">
@@ -251,7 +232,7 @@ export function VideosScreen({ unreadCount, onOpenMenu, onNavigate, onOpenNotifi
                 type="button"
                 onClick={handleToggleMusicBar}
                 aria-label={isPreviewingMusic ? 'Pause soundtrack' : 'Preview soundtrack'}
-                className="w-10 h-10 rounded-full gold-btn flex items-center justify-center shrink-0 cursor-pointer"
+                className="w-10 h-10 rounded-full gold-btn flex items-center justify-center shrink-0 cursor-pointer active:scale-95"
               >
                 {isPreviewingMusic ? (
                   <Pause className="w-4.5 h-4.5 fill-[#160e02]" />
@@ -262,7 +243,7 @@ export function VideosScreen({ unreadCount, onOpenMenu, onNavigate, onOpenNotifi
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5 text-[10.5px] font-bold text-[#f5cf6e]">
                   <Music2 className="w-3.5 h-3.5 shrink-0" />
-                  <span>Video Soundtrack</span>
+                  <span>Select Reel Music</span>
                   {audioActiveNow && (
                     <span className="inline-flex items-end gap-[2px] h-3 ml-1" aria-hidden="true">
                       <span className="w-[2.5px] bg-[#ffe599] eq-bar-1 rounded-full" />
@@ -277,16 +258,41 @@ export function VideosScreen({ unreadCount, onOpenMenu, onNavigate, onOpenNotifi
 
             <button
               type="button"
-              onClick={() => fileInputRef.current?.click()}
-              className="gold-outline-btn rounded-full px-3 py-2 text-[11px] font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer shrink-0"
+              onClick={() => setIsMuted((m) => !m)}
+              aria-label={isMuted ? 'Unmute music' : 'Mute music'}
+              className="w-10 h-10 rounded-full gold-outline-btn flex items-center justify-center shrink-0 cursor-pointer active:scale-95"
             >
-              <Upload className="w-3.5 h-3.5 text-[#f5cf6e]" />
-              Upload
+              {isMuted ? (
+                <VolumeX className="w-4 h-4 text-[#f5cf6e]" />
+              ) : (
+                <Volume2 className="w-4 h-4 text-[#f5cf6e]" />
+              )}
             </button>
           </div>
 
           {/* Horizontal Scrollable Music Track Chips */}
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            {adminTracks.map((track) => {
+              const active = selectedTrackId === track.id;
+              return (
+                <button
+                  key={track.id}
+                  type="button"
+                  onClick={() => handleSelectTrack(track.id)}
+                  className={`min-h-[34px] px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer transition-all ${
+                    active
+                      ? 'gold-btn'
+                      : 'bg-[#1a1306] border border-[#f5cf6e]/60 text-[#ffe9a8]'
+                  }`}
+                >
+                  <Disc3
+                    className={`w-3.5 h-3.5 shrink-0 ${active && audioActiveNow ? 'animate-spin' : ''}`}
+                  />
+                  ★ {track.name}
+                </button>
+              );
+            })}
+
             {RUNWAY_TRACKS.map((track) => {
               const active = selectedTrackId === track.id;
               return (
@@ -294,35 +300,24 @@ export function VideosScreen({ unreadCount, onOpenMenu, onNavigate, onOpenNotifi
                   key={track.id}
                   type="button"
                   onClick={() => handleSelectTrack(track.id)}
-                  className={`px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer transition-all ${
-                    active ? 'gold-btn' : 'bg-[#120d06] border border-[#f3c861]/35 text-[#f4e3b8] hover:border-[#f3c861]'
+                  className={`min-h-[34px] px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer transition-all ${
+                    active
+                      ? 'gold-btn'
+                      : 'bg-[#120d06] border border-[#f3c861]/35 text-[#f4e3b8] hover:border-[#f3c861]'
                   }`}
                 >
-                  <Disc3 className={`w-3.5 h-3.5 shrink-0 ${active && audioActiveNow ? 'animate-spin' : ''}`} />
+                  <Disc3
+                    className={`w-3.5 h-3.5 shrink-0 ${active && audioActiveNow ? 'animate-spin' : ''}`}
+                  />
                   {track.title}
                 </button>
               );
             })}
 
-            {customTrack && (
-              <button
-                type="button"
-                onClick={() => handleSelectTrack('custom')}
-                className={`px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer transition-all ${
-                  selectedTrackId === 'custom'
-                    ? 'gold-btn'
-                    : 'bg-[#120d06] border border-[#f3c861]/35 text-[#f4e3b8]'
-                }`}
-              >
-                <Music2 className="w-3.5 h-3.5 shrink-0" />
-                {customTrack.name}
-              </button>
-            )}
-
             <button
               type="button"
               onClick={() => handleSelectTrack('none')}
-              className={`px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer transition-all ${
+              className={`min-h-[34px] px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer transition-all ${
                 selectedTrackId === 'none'
                   ? 'gold-btn'
                   : 'bg-[#120d06] border border-[#f3c861]/35 text-[#f4e3b8]'
@@ -335,38 +330,44 @@ export function VideosScreen({ unreadCount, onOpenMenu, onNavigate, onOpenNotifi
         </div>
       </section>
 
-      {/* 2x3 Video Grid */}
-      <div className="px-3 grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1 content-start">
-        {visible.map((vid) => (
+      {/* Vertical 9:16 Reels Grid (Zero clipped timestamps!) */}
+      <div className="px-3 grid grid-cols-2 sm:grid-cols-3 gap-2.5 flex-1 content-start pb-2">
+        {visible.map((vid, idx) => (
           <button
             key={vid.id}
             type="button"
             onClick={() => handleOpenVideo(vid)}
-            className="gold-card rounded-[16px] overflow-hidden text-left group cursor-pointer hover:border-[#fff0ba] transition-all"
+            style={{ animationDelay: `${idx * 45}ms` }}
+            className="stagger-in gold-card rounded-[18px] overflow-hidden text-left group cursor-pointer hover:border-[#fff0ba] active:scale-[0.98] transition-all relative aspect-[9/16] bg-black"
           >
-            <div className="relative aspect-[16/7.4] overflow-hidden bg-black">
-              <SafeImage
-                src={vid.thumbnail}
-                alt={vid.title}
-                className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
-              />
-              <div className="absolute inset-0 bg-black/15 group-hover:bg-black/5 transition-colors flex items-center justify-center">
-                <div className="w-12 h-12 rounded-full border-2 border-[#f5cf6e]/80 opacity-0 group-hover:opacity-100 scale-90 group-hover:scale-100 transition-all shadow-[0_0_20px_rgba(243,200,97,0.65)]" />
-              </div>
-              <span className="sr-only">Play {vid.title} ({vid.duration})</span>
+            <SafeImage
+              src={vid.thumbnail}
+              alt={vid.title}
+              className="w-full h-full object-cover object-center group-hover:scale-[1.04] transition-transform duration-500"
+            />
+            {/* Clean dark scrim over baked thumbnail edges & center */}
+            <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/15 to-black/90" />
+
+            {/* Top Badges: Duration & HD */}
+            <div className="absolute top-2.5 inset-x-2.5 flex items-center justify-between gap-1.5">
+              <span className="gold-btn rounded-md px-2 py-0.5 text-[9.5px] font-extrabold tracking-wide shadow">
+                9:16 HD
+              </span>
+              <span className="rounded-md bg-black/80 border border-[#f5cf6e]/60 px-2 py-0.5 text-[10px] font-bold text-[#ffe99e] tabular-nums">
+                {vid.duration}
+              </span>
             </div>
 
-            <div className="px-3 py-2.5 flex items-center justify-between gap-2 bg-gradient-to-b from-[#130d05] to-[#0a0703]">
-              <div className="min-w-0">
-                <h3 className="text-[13px] font-bold text-white truncate">{vid.title}</h3>
-                <p className="text-[11px] text-[#e7d4a2] inline-flex items-center gap-1 mt-0.5 tabular-nums">
-                  <CalendarDays className="w-3 h-3 text-[#f5cf6e]" />
-                  {vid.date} · {vid.views} views
-                </p>
-              </div>
-              <span className="gold-btn rounded-md px-2 py-0.5 text-[10px] font-extrabold shrink-0">
-                HD
+            {/* Clean Bottom Title & Views */}
+            <div className="absolute inset-x-0 bottom-0 p-2.5 space-y-1">
+              <span className="inline-flex items-center gap-1 text-[9.5px] font-semibold text-[#fce597] bg-black/65 border border-[#f3c861]/35 rounded-full px-2 py-0.5">
+                <Eye className="w-2.5 h-2.5" />
+                {vid.views}
               </span>
+              <h3 className="text-[12.5px] font-bold text-white leading-snug line-clamp-2 drop-shadow">
+                {vid.title}
+              </h3>
+              <p className="text-[10px] text-[#e7d4a2] truncate">{vid.category}</p>
             </div>
           </button>
         ))}
@@ -377,56 +378,211 @@ export function VideosScreen({ unreadCount, onOpenMenu, onNavigate, onOpenNotifi
         <button
           type="button"
           onClick={() => setActiveTab('All Videos')}
-          className="gold-outline-btn rounded-full px-8 py-2.5 text-[13.5px] font-bold cursor-pointer"
+          className="min-h-[44px] gold-outline-btn rounded-full px-8 py-2.5 text-[13.5px] font-bold cursor-pointer active:scale-95"
         >
-          View More Videos →
+          Show All Reels
         </button>
       </div>
 
       <BottomNav active="videos" variant="media" onNavigate={onNavigate} />
 
-      {/* Interactive Video Preview Modal with Integrated Music Studio */}
+      {/* Full-Height Vertical 9:16 Luxury Reels Player Modal */}
       {playing && (
         <div
-          className="fixed inset-0 z-50 bg-black/88 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+          className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex items-center justify-center p-2 sm:p-4"
           onClick={handleCloseVideo}
         >
           <div
-            className="gold-card-glow rounded-t-[28px] sm:rounded-[24px] max-w-lg w-full overflow-hidden max-h-[92vh] overflow-y-auto"
+            className="relative w-full max-w-[400px] h-[min(92dvh,780px)] aspect-[9/16] rounded-[28px] border-2 border-[#f5cf6e]/80 shadow-[0_0_50px_rgba(243,200,97,0.35)] overflow-hidden bg-black flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="relative aspect-video bg-black">
+            {/* Full-Bleed Vertical Video Surface (tap anywhere to play/pause) */}
+            <div
+              role="button"
+              tabIndex={0}
+              onClick={handleToggleModalPlay}
+              onKeyDown={(e) => {
+                if (e.key === ' ' || e.key === 'Enter') handleToggleModalPlay();
+              }}
+              aria-label={isPlayingMedia ? 'Pause reel' : 'Play reel'}
+              className="absolute inset-0 cursor-pointer overflow-hidden"
+            >
               <SafeImage
                 src={playing.thumbnail}
                 alt={playing.title}
-                className={`w-full h-full object-cover transition-transform duration-700 ${
-                  isPlayingMedia ? 'scale-[1.04]' : 'scale-100'
+                className={`w-full h-full object-cover transition-transform duration-1000 ease-out ${
+                  isPlayingMedia ? 'scale-[1.09]' : 'scale-100'
                 }`}
               />
+              {/* Soft luxury vignette so text & controls always pop cleanly */}
+              <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/92" />
+
+              {/* Center Play/Pause indicator — ONLY appears when paused or briefly on tap */}
+              <div
+                className={`absolute inset-0 flex items-center justify-center pointer-events-none transition-opacity duration-200 ${
+                  !isPlayingMedia || showCenterIcon ? 'opacity-100' : 'opacity-0'
+                }`}
+              >
+                <div className="w-16 h-16 rounded-full gold-btn flex items-center justify-center shadow-[0_0_32px_rgba(243,200,97,0.7)]">
+                  {isPlayingMedia ? (
+                    <Pause className="w-7 h-7 fill-[#160e02]" />
+                  ) : (
+                    <Play className="w-7 h-7 fill-[#160e02] ml-1" />
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* Top Floating Header inside 9:16 Reel */}
+            <div className="relative z-10 p-3.5 flex items-center justify-between gap-2 pointer-events-none">
+              <div className="flex items-center gap-2 bg-black/65 backdrop-blur-md border border-[#f5cf6e]/45 rounded-full px-3 py-1.5 pointer-events-auto">
+                <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
+                <span className="text-[11px] font-bold text-[#ffe9a8] tracking-wide">
+                  COUTURE REELS · 9:16
+                </span>
+              </div>
+
               <button
                 type="button"
                 onClick={handleCloseVideo}
-                aria-label="Close video player"
-                className="absolute top-3 right-3 w-10 h-10 rounded-full bg-black/75 border border-[#f5cf6e] text-[#fce597] flex items-center justify-center cursor-pointer"
+                aria-label="Close reel"
+                className="pointer-events-auto w-10 h-10 rounded-full bg-black/75 border border-[#f5cf6e] text-[#fce597] flex items-center justify-center cursor-pointer active:scale-95"
               >
                 <X className="w-5 h-5" />
               </button>
+            </div>
 
-              {/* Center Play/Pause Overlay */}
+            {/* Right-side floating vertical action controls (Mute & Music) */}
+            <div className="relative z-10 mt-auto flex flex-col justify-end p-3.5 space-y-2.5">
+              <div className="flex items-end justify-between gap-3">
+                <div className="min-w-0 flex-1 space-y-1">
+                  <span className="inline-block gold-btn rounded-full px-2.5 py-0.5 text-[10px] font-extrabold">
+                    {playing.category}
+                  </span>
+                  <h3 className="text-[19px] font-bold text-white font-serif leading-tight drop-shadow">
+                    {playing.title}
+                  </h3>
+                  <p className="text-[11.5px] text-[#f2dfb0] line-clamp-2 leading-snug">
+                    {playing.description}
+                  </p>
+                  <p className="text-[10.5px] text-[#d9c28a] tabular-nums">
+                    {playing.date} · {playing.views} views
+                  </p>
+                </div>
+
+                <div className="flex flex-col items-center gap-2.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setIsMuted((m) => !m)}
+                    aria-label={isMuted ? 'Unmute audio' : 'Mute audio'}
+                    className="w-11 h-11 rounded-full bg-black/70 border border-[#f5cf6e]/70 text-[#ffe99e] flex items-center justify-center cursor-pointer active:scale-95"
+                  >
+                    {isMuted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMusicSheetOpen((o) => !o)}
+                    aria-label="Select reel music"
+                    className="w-11 h-11 rounded-full gold-btn flex items-center justify-center cursor-pointer active:scale-95 shadow-[0_0_16px_rgba(243,200,97,0.5)]"
+                  >
+                    <Disc3 className={`w-5 h-5 ${audioActiveNow ? 'animate-spin' : ''}`} />
+                  </button>
+                </div>
+              </div>
+
+              {/* Compact Music Pill Button */}
               <button
                 type="button"
-                onClick={handleToggleModalPlay}
-                aria-label={isPlayingMedia ? 'Pause video' : 'Play video'}
-                className="absolute inset-0 m-auto w-14 h-14 rounded-full gold-btn flex items-center justify-center shadow-[0_0_28px_rgba(243,200,97,0.65)] cursor-pointer"
+                onClick={() => setMusicSheetOpen((o) => !o)}
+                className="w-full rounded-full bg-black/70 border border-[#f5cf6e]/45 px-3.5 py-2 flex items-center justify-between gap-2 text-left cursor-pointer"
               >
-                {isPlayingMedia ? (
-                  <Pause className="w-6 h-6 fill-[#160e02]" />
+                <div className="flex items-center gap-2 min-w-0">
+                  <Music2 className="w-3.5 h-3.5 text-[#f5cf6e] shrink-0" />
+                  <span className="text-[11.5px] font-semibold text-[#ffe9a8] truncate">
+                    {selectedTrackLabel}
+                  </span>
+                </div>
+                {musicSheetOpen ? (
+                  <ChevronDown className="w-4 h-4 text-[#f5cf6e] shrink-0" />
                 ) : (
-                  <Play className="w-6 h-6 fill-[#160e02] ml-0.5" />
+                  <ChevronUp className="w-4 h-4 text-[#f5cf6e] shrink-0" />
                 )}
               </button>
 
-              <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black via-black/75 to-transparent">
+              {/* Expandable User Music Selector (Select ONLY — No Upload) */}
+              {musicSheetOpen && (
+                <div className="rounded-2xl bg-[#0e0a05]/95 border border-[#f5cf6e]/55 p-3 space-y-2.5 backdrop-blur-md">
+                  <div className="flex items-center gap-2.5">
+                    <span className="text-[10.5px] text-[#e7d4a2] w-11">Volume</span>
+                    <input
+                      type="range"
+                      min={0}
+                      max={1}
+                      step={0.05}
+                      value={isMuted ? 0 : volume}
+                      onChange={(e) => {
+                        setIsMuted(false);
+                        setVolume(Number(e.target.value));
+                      }}
+                      aria-label="Music volume"
+                      className="flex-1 accent-[#f5cf6e] cursor-pointer"
+                    />
+                    <span className="text-[10.5px] text-[#ffe599] tabular-nums w-8 text-right">
+                      {Math.round((isMuted ? 0 : volume) * 100)}%
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                    {adminTracks.map((track) => {
+                      const active = selectedTrackId === track.id;
+                      return (
+                        <button
+                          key={track.id}
+                          type="button"
+                          onClick={() => handleSelectTrack(track.id)}
+                          className={`px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap cursor-pointer ${
+                            active
+                              ? 'gold-btn'
+                              : 'border border-[#f5cf6e]/55 text-[#ffe9a8]'
+                          }`}
+                        >
+                          ★ {track.name}
+                        </button>
+                      );
+                    })}
+                    {RUNWAY_TRACKS.map((track) => {
+                      const active = selectedTrackId === track.id;
+                      return (
+                        <button
+                          key={track.id}
+                          type="button"
+                          onClick={() => handleSelectTrack(track.id)}
+                          className={`px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap cursor-pointer ${
+                            active
+                              ? 'gold-btn'
+                              : 'border border-[#f3c861]/30 text-[#f3e3ba]'
+                          }`}
+                        >
+                          {track.title}
+                        </button>
+                      );
+                    })}
+                    <button
+                      type="button"
+                      onClick={() => handleSelectTrack('none')}
+                      className={`px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap cursor-pointer ${
+                        selectedTrackId === 'none'
+                          ? 'gold-btn'
+                          : 'border border-[#f3c861]/30 text-[#f3e3ba]'
+                      }`}
+                    >
+                      Mute
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* Bottom Scrubber */}
+              <div>
                 <input
                   type="range"
                   min={0}
@@ -436,103 +592,9 @@ export function VideosScreen({ unreadCount, onOpenMenu, onNavigate, onOpenNotifi
                   aria-label="Video progress"
                   className="w-full accent-[#f5cf6e] cursor-pointer"
                 />
-                <div className="flex items-center justify-between text-[11px] text-[#ffe9ad] tabular-nums mt-1">
-                  <span>{playing.category} · HD Stream</span>
+                <div className="flex items-center justify-between text-[10.5px] text-[#ffe9ad] tabular-nums">
+                  <span>{isPlayingMedia ? 'Playing Reel' : 'Paused'}</span>
                   <span>{playing.duration}</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="p-4 space-y-3">
-              <div>
-                <h3 className="text-[18px] font-bold text-white font-serif">{playing.title}</h3>
-                <p className="text-[12px] text-[#e7d4a2] mt-0.5 tabular-nums">
-                  {playing.date} · {playing.views} views
-                </p>
-                <p className="text-[12.5px] text-[#fff4d8] mt-1.5 leading-relaxed">{playing.description}</p>
-              </div>
-
-              {/* Integrated Soundtrack Switcher inside Player */}
-              <div className="rounded-2xl border border-[#f3c861]/40 bg-[#120d06] p-3 space-y-2.5">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <Music2 className="w-4 h-4 text-[#f5cf6e] shrink-0" />
-                    <span className="text-[12px] font-bold text-[#fce597] truncate">
-                      Select Music: {selectedTrackLabel}
-                    </span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setIsMuted((m) => !m)}
-                    aria-label={isMuted ? 'Unmute audio' : 'Mute audio'}
-                    className="w-8 h-8 rounded-full gold-outline-btn flex items-center justify-center shrink-0 cursor-pointer"
-                  >
-                    {isMuted ? (
-                      <VolumeX className="w-4 h-4 text-[#f5cf6e]" />
-                    ) : (
-                      <Volume2 className="w-4 h-4 text-[#f5cf6e]" />
-                    )}
-                  </button>
-                </div>
-
-                {/* Volume Slider */}
-                <div className="flex items-center gap-2.5">
-                  <span className="text-[10.5px] text-[#e7d4a2] w-11">Volume</span>
-                  <input
-                    type="range"
-                    min={0}
-                    max={1}
-                    step={0.05}
-                    value={isMuted ? 0 : volume}
-                    onChange={(e) => {
-                      setIsMuted(false);
-                      setVolume(Number(e.target.value));
-                    }}
-                    aria-label="Music volume"
-                    className="flex-1 accent-[#f5cf6e] cursor-pointer"
-                  />
-                  <span className="text-[10.5px] text-[#ffe599] tabular-nums w-8 text-right">
-                    {Math.round((isMuted ? 0 : volume) * 100)}%
-                  </span>
-                </div>
-
-                <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-                  {RUNWAY_TRACKS.map((track) => {
-                    const active = selectedTrackId === track.id;
-                    return (
-                      <button
-                        key={track.id}
-                        type="button"
-                        onClick={() => handleSelectTrack(track.id)}
-                        className={`px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap cursor-pointer ${
-                          active
-                            ? 'gold-btn'
-                            : 'border border-[#f3c861]/30 text-[#f3e3ba] hover:border-[#f3c861]'
-                        }`}
-                      >
-                        {track.title}
-                      </button>
-                    );
-                  })}
-                  <button
-                    type="button"
-                    onClick={() => fileInputRef.current?.click()}
-                    className="px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap border border-[#f5cf6e] text-[#ffe89e] inline-flex items-center gap-1 cursor-pointer"
-                  >
-                    <Upload className="w-3 h-3" />
-                    Own Audio
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleSelectTrack('none')}
-                    className={`px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap cursor-pointer ${
-                      selectedTrackId === 'none'
-                        ? 'gold-btn'
-                        : 'border border-[#f3c861]/30 text-[#f3e3ba]'
-                    }`}
-                  >
-                    Mute
-                  </button>
                 </div>
               </div>
             </div>

@@ -11415,6 +11415,16 @@ var ChevronRight = createLucideIcon("chevron-right", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var ChevronUp = createLucideIcon("chevron-up", [["path", {
+	d: "m18 15-6-6-6 6",
+	key: "153udz"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var CircleCheck = createLucideIcon("circle-check", [["circle", {
 	cx: "12",
 	cy: "12",
@@ -11635,6 +11645,67 @@ var Ellipsis = createLucideIcon("ellipsis", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Eye = createLucideIcon("eye", [["path", {
+	d: "M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0",
+	key: "1nclc0"
+}], ["circle", {
+	cx: "12",
+	cy: "12",
+	r: "3",
+	key: "1v7zrd"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Flame = createLucideIcon("flame", [["path", {
+	d: "M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4",
+	key: "1slcih"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Frame = createLucideIcon("frame", [
+	["line", {
+		x1: "22",
+		x2: "2",
+		y1: "6",
+		y2: "6",
+		key: "15w7dq"
+	}],
+	["line", {
+		x1: "22",
+		x2: "2",
+		y1: "18",
+		y2: "18",
+		key: "1ip48p"
+	}],
+	["line", {
+		x1: "6",
+		x2: "6",
+		y1: "2",
+		y2: "22",
+		key: "a2lnyx"
+	}],
+	["line", {
+		x1: "18",
+		x2: "18",
+		y1: "2",
+		y2: "22",
+		key: "8vb6jd"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Funnel = createLucideIcon("funnel", [["path", {
 	d: "M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z",
 	key: "sc7q7i"
@@ -11727,6 +11798,24 @@ var Image = createLucideIcon("image", [
 		key: "1xmnt7"
 	}]
 ]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var LockOpen = createLucideIcon("lock-open", [["rect", {
+	width: "18",
+	height: "11",
+	x: "3",
+	y: "11",
+	rx: "2",
+	ry: "2",
+	key: "1w4ew1"
+}], ["path", {
+	d: "M7 11V7a5 5 0 0 1 9.9-1",
+	key: "1mm8w8"
+}]]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -12288,6 +12377,34 @@ var Timer = createLucideIcon("timer", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Trash2 = createLucideIcon("trash-2", [
+	["path", {
+		d: "M10 11v6",
+		key: "nco0om"
+	}],
+	["path", {
+		d: "M14 11v6",
+		key: "outv1u"
+	}],
+	["path", {
+		d: "M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6",
+		key: "miytrc"
+	}],
+	["path", {
+		d: "M3 6h18",
+		key: "d0wm0j"
+	}],
+	["path", {
+		d: "M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2",
+		key: "e791ji"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Trophy = createLucideIcon("trophy", [
 	["path", {
 		d: "M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978",
@@ -12332,6 +12449,28 @@ var Upload = createLucideIcon("upload", [
 	["path", {
 		d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4",
 		key: "ih7n3h"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var UserCheck = createLucideIcon("user-check", [
+	["path", {
+		d: "m16 11 2 2 4-4",
+		key: "9rsbq5"
+	}],
+	["path", {
+		d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2",
+		key: "1yyitq"
+	}],
+	["circle", {
+		cx: "9",
+		cy: "7",
+		r: "4",
+		key: "nufk8"
 	}]
 ]);
 /**
@@ -12490,6 +12629,41 @@ var X = createLucideIcon("x", [["path", {
 	d: "m6 6 12 12",
 	key: "d8bk6v"
 }]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var ZoomIn = createLucideIcon("zoom-in", [
+	["circle", {
+		cx: "11",
+		cy: "11",
+		r: "8",
+		key: "4ej97u"
+	}],
+	["line", {
+		x1: "21",
+		x2: "16.65",
+		y1: "21",
+		y2: "16.65",
+		key: "13gj7c"
+	}],
+	["line", {
+		x1: "11",
+		x2: "11",
+		y1: "8",
+		y2: "14",
+		key: "1vmskp"
+	}],
+	["line", {
+		x1: "8",
+		x2: "14",
+		y1: "11",
+		y2: "11",
+		key: "durymu"
+	}]
+]);
 // src/data/coutureData.ts
 var import_client = require_client();
 var INITIAL_PARTICIPANTS = [
@@ -12512,7 +12686,10 @@ var INITIAL_PARTICIPANTS = [
 			"/assets/extracted/profile-gal-2.jpg",
 			"/assets/extracted/profile-gal-3.jpg"
 		],
-		certId: "CD-2026-001"
+		certId: "CD-2026-001",
+		certificateIssued: true,
+		certificateLocation: "New Delhi, India",
+		certificatePhoto: "/assets/extracted/cert-portrait.jpg"
 	},
 	{
 		id: "aahana",
@@ -13161,9 +13338,9 @@ function BrandLockup({ compact = false }) {
 		]
 	});
 }
-function ScreenHeader({ mode = "menu", compactBrand = true, unreadCount, onMenu, onBack, onOpenNotifications }) {
+function ScreenHeader({ mode = "menu", compactBrand = true, unreadCount, onMenu, onBack, onOpenNotifications, onBrandClick }) {
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("header", {
-		className: "sticky top-0 z-30 flex items-center justify-between px-3.5 safe-pt pb-2 bg-[#050402]/88 backdrop-blur-md border-b border-[#f3c861]/15",
+		className: "sticky top-0 z-30 flex items-center justify-between px-3.5 safe-pt pb-2 bg-[#050402]/90 backdrop-blur-xl border-b border-[#f3c861]/22 shadow-[0_8px_24px_rgba(0,0,0,0.45)]",
 		children: [
 			/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 				type: "button",
@@ -13180,7 +13357,13 @@ function ScreenHeader({ mode = "menu", compactBrand = true, unreadCount, onMenu,
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				className: "flex-1 flex justify-center px-2 min-w-0",
-				children: /* @__PURE__ */ import_jsx_runtime.jsx(BrandLockup, { compact: compactBrand })
+				children: onBrandClick ? /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+					type: "button",
+					onClick: onBrandClick,
+					"aria-label": "Open COUTURE D'OR Royal Crest",
+					className: "cursor-pointer active:scale-95 transition-transform",
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(BrandLockup, { compact: compactBrand })
+				}) : /* @__PURE__ */ import_jsx_runtime.jsx(BrandLockup, { compact: compactBrand })
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 				type: "button",
@@ -13191,7 +13374,7 @@ function ScreenHeader({ mode = "menu", compactBrand = true, unreadCount, onMenu,
 					className: "w-5 h-5 text-[#fce597]",
 					strokeWidth: 2.2
 				}), unreadCount > 0 && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-					className: "absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center border border-[#0b0804] tabular-nums",
+					className: "absolute -top-0.5 -right-0.5 min-w-[19px] h-[19px] px-1 rounded-full bg-gradient-to-b from-red-500 to-red-700 text-white text-[10px] font-bold flex items-center justify-center border border-[#0b0804] shadow-[0_0_10px_rgba(239,68,68,0.6)] tabular-nums",
 					children: unreadCount
 				})]
 			})
@@ -13298,12 +13481,12 @@ function LaurelSide({ flip = false, className = "w-6 h-12" }) {
 }
 function BottomNav({ active, onNavigate, variant = "default" }) {
 	return /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-		className: "h-[78px] lg:h-0 shrink-0",
+		className: "h-[84px] lg:h-0 shrink-0",
 		"aria-hidden": "true"
 	}), /* @__PURE__ */ import_jsx_runtime.jsx("nav", {
-		className: "fixed lg:sticky bottom-0 left-0 right-0 z-40 mt-auto px-2 safe-pb pt-1.5 bg-gradient-to-t from-[#050402] via-[#050402]/95 to-transparent",
+		className: "fixed lg:sticky bottom-0 left-0 right-0 z-40 mt-auto px-2.5 safe-pb pt-2 bg-gradient-to-t from-[#050402] via-[#050402]/92 to-transparent",
 		children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-			className: "gold-card-glow rounded-[22px] px-1 py-1.5 flex items-center justify-between max-w-[920px] mx-auto",
+			className: "glass-dock rounded-[24px] px-1.5 py-1.5 flex items-center justify-between max-w-[920px] mx-auto",
 			children: (variant === "media" ? [
 				{
 					id: "home",
@@ -13364,14 +13547,21 @@ function BottomNav({ active, onNavigate, variant = "default" }) {
 			]).map((item, idx) => {
 				const Icon = item.icon;
 				const isActive = active === item.id || item.id === "awards" && active === "results" || item.id === "participants" && active === "voting";
-				return /* @__PURE__ */ import_jsx_runtime.jsxs(import_react.Fragment, { children: [idx > 0 && /* @__PURE__ */ import_jsx_runtime.jsx("span", { className: "h-6 w-[1px] bg-gradient-to-b from-transparent via-[#f3c861]/45 to-transparent shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+				return /* @__PURE__ */ import_jsx_runtime.jsxs(import_react.Fragment, { children: [idx > 0 && /* @__PURE__ */ import_jsx_runtime.jsx("span", { className: "h-5 w-[1px] bg-gradient-to-b from-transparent via-[#f3c861]/30 to-transparent shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 					type: "button",
 					onClick: () => onNavigate(item.id),
-					className: `flex-1 min-w-0 min-h-[48px] flex flex-col items-center justify-center py-1 px-0.5 rounded-2xl transition-all cursor-pointer active:scale-95 ${isActive ? "bg-gradient-to-b from-[#ffe799] to-[#d49425] text-[#140c02] shadow-[0_0_16px_rgba(243,200,97,0.45)]" : "text-[#fce9b5] hover:text-white hover:bg-[#f3c861]/10"}`,
-					children: [/* @__PURE__ */ import_jsx_runtime.jsx(Icon, { className: "w-[18px] h-[18px] shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-						className: `font-semibold mt-0.5 leading-tight truncate max-w-full ${variant === "media" ? "text-[9.5px] sm:text-[10.5px]" : "text-[10px] sm:text-[11px]"}`,
-						children: item.label
-					})]
+					className: `relative flex-1 min-w-0 min-h-[50px] flex flex-col items-center justify-center py-1 px-0.5 rounded-[18px] transition-all cursor-pointer active:scale-95 ${isActive ? "bg-gradient-to-b from-[#ffe99e] via-[#f3c861] to-[#c98b1e] text-[#140c02] shadow-[0_0_20px_rgba(243,200,97,0.5)]" : "text-[#fce9b5] hover:text-white hover:bg-[#f3c861]/10"}`,
+					children: [
+						isActive && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							"aria-hidden": "true",
+							className: "absolute -top-0.5 left-1/2 -translate-x-1/2 w-5 h-[2.5px] rounded-full bg-[#fff9dc] shadow-[0_0_8px_#fff9dc]"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx(Icon, { className: "w-[18px] h-[18px] shrink-0" }),
+						/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: `font-bold mt-0.5 leading-tight truncate max-w-full ${variant === "media" ? "text-[9.5px] sm:text-[10.5px]" : "text-[10px] sm:text-[11px]"}`,
+							children: item.label
+						})
+					]
 				})] }, item.id);
 			})
 		})
@@ -13413,6 +13603,104 @@ function QrCodeSvg({ value, className = "w-20 h-20" }) {
 			height: 1,
 			fill: "#0c0802"
 		}, `${r}-${c}`) : null))
+	});
+}
+// src/components/LuxuryEffects.tsx
+/**
+* Lightweight ambient 24K gold dust motes floating gracefully up the obsidian stage.
+* Uses pure CSS transforms so it stays silky smooth at 60fps on Android WebViews.
+*/
+function GoldStardust({ count = 16 }) {
+	const motes = import_react.useMemo(() => {
+		return Array.from({ length: count }, (_, idx) => {
+			const seed = (idx * 73 + 17) % 100;
+			const sizePx = idx % 3 === 0 ? 4 : idx % 2 === 0 ? 3 : 2;
+			return {
+				left: `${(seed * .96 + 2).toFixed(1)}%`,
+				size: `${sizePx}px`,
+				duration: `${10 + idx % 7 * 2.4}s`,
+				delay: `-${idx * 1.7 % 14}s`,
+				opacity: .35 + idx % 4 * .14
+			};
+		});
+	}, [count]);
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+		"aria-hidden": "true",
+		className: "fixed inset-0 pointer-events-none z-[1] overflow-hidden",
+		children: motes.map((m, i) => /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+			className: "gold-dust-mote",
+			style: {
+				left: m.left,
+				width: m.size,
+				height: m.size,
+				animationDuration: m.duration,
+				animationDelay: m.delay,
+				opacity: m.opacity
+			}
+		}, i))
+	});
+}
+/**
+* Radial 24K gold sparkle celebration triggered on voting or registration completion.
+*/
+function GoldConfettiBurst({ burstKey }) {
+	const sparks = import_react.useMemo(() => {
+		if (!burstKey) return [];
+		return Array.from({ length: 18 }, (_, i) => {
+			const angle = i / 18 * Math.PI * 2 + burstKey * .3 % .6;
+			const dist = 68 + i % 3 * 42;
+			return {
+				id: `${burstKey}-${i}`,
+				tx: `${Math.round(Math.cos(angle) * dist)}px`,
+				ty: `${Math.round(Math.sin(angle) * dist - 20)}px`,
+				rot: `${i * 47 % 360}deg`,
+				size: i % 3 === 0 ? 10 : i % 2 === 0 ? 7 : 5,
+				isDiamond: i % 2 === 0
+			};
+		});
+	}, [burstKey]);
+	if (!burstKey) return null;
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+		"aria-hidden": "true",
+		className: "fixed inset-0 pointer-events-none z-[70]",
+		children: sparks.map((s) => /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+			className: "gold-spark-particle",
+			style: {
+				width: `${s.size}px`,
+				height: `${s.size}px`,
+				background: s.size >= 10 ? "linear-gradient(135deg, #fff9dc, #f3c861)" : "linear-gradient(135deg, #ffe799, #c88d24)",
+				borderRadius: s.isDiamond ? "2px" : "9999px",
+				boxShadow: "0 0 12px rgba(255, 226, 130, 0.9)",
+				"--tx": s.tx,
+				"--ty": s.ty,
+				"--rot": s.rot
+			}
+		}, s.id))
+	});
+}
+var TICKER_ITEMS = [
+	"COUTURE D'OR 2026",
+	"25–26 APRIL • NEW DELHI",
+	"LIVE PUBLIC VOTING OPEN",
+	"₹5 LAKH+ GRAND PRIZE POOL",
+	"INTERNATIONAL RUNWAY SHOW",
+	"VERIFIED QR CERTIFICATES"
+];
+/**
+* Slim shimmering luxury runway ribbon ticker.
+*/
+function RoyalMarquee() {
+	const repeated = [...TICKER_ITEMS, ...TICKER_ITEMS];
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+		className: "relative overflow-hidden border-y border-[#f3c861]/30 bg-gradient-to-r from-[#0a0703] via-[#1c1306] to-[#0a0703] py-2 select-none",
+		children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			className: "marquee-track flex items-center gap-6",
+			children: repeated.map((label, idx) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "flex items-center gap-2.5 text-[10.5px] font-bold tracking-[0.2em] text-[#fce597] whitespace-nowrap",
+				style: { fontFamily: "var(--font-display)" },
+				children: [idx % 2 === 0 ? /* @__PURE__ */ import_jsx_runtime.jsx(Crown, { className: "w-3.5 h-3.5 text-[#f5cf6e] shrink-0" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Sparkles, { className: "w-3.5 h-3.5 text-[#ffe99e] shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: label })]
+			}, idx))
+		})
 	});
 }
 // src/hooks/usePWAInstall.ts
@@ -14097,7 +14385,7 @@ var __vitePreload = function preload(baseModule, deps, importerUrl) {
 };
 var __vitePreloadThunk = (factory, deps, importerUrl) => __vitePreload(factory, deps, importerUrl).then((thunk) => thunk?.());
 // node_modules/@capacitor/app/dist/esm/index.js
-var App$1 = registerPlugin("App", { web: () => __vitePreloadThunk(() => import("./web-DRKUTr70.js").then((m) => () => new m.AppWeb()), []) });
+var App$1 = registerPlugin("App", { web: () => __vitePreloadThunk(() => import("./web-eki6i71M.js").then((m) => () => new m.AppWeb()), []) });
 // node_modules/@capacitor/haptics/dist/esm/definitions.js
 var ImpactStyle;
 (function(ImpactStyle) {
@@ -14142,11 +14430,11 @@ var NotificationType;
 	NotificationType["Error"] = "ERROR";
 })(NotificationType || (NotificationType = {}));
 // node_modules/@capacitor/haptics/dist/esm/index.js
-var Haptics = registerPlugin("Haptics", { web: () => __vitePreloadThunk(() => import("./web-CV-3-deR.js").then((m) => () => new m.HapticsWeb()), []) });
+var Haptics = registerPlugin("Haptics", { web: () => __vitePreloadThunk(() => import("./web-B-oOZMwo.js").then((m) => () => new m.HapticsWeb()), []) });
 // node_modules/@capacitor/share/dist/esm/index.js
-var Share = registerPlugin("Share", { web: () => __vitePreloadThunk(() => import("./web-YO7Aji8I.js").then((m) => () => new m.ShareWeb()), []) });
+var Share = registerPlugin("Share", { web: () => __vitePreloadThunk(() => import("./web-hKsZsG-4.js").then((m) => () => new m.ShareWeb()), []) });
 // node_modules/@capacitor/splash-screen/dist/esm/index.js
-var SplashScreen = registerPlugin("SplashScreen", { web: () => __vitePreloadThunk(() => import("./web-BxP7uPTc.js").then((m) => () => new m.SplashScreenWeb()), []) });
+var SplashScreen = registerPlugin("SplashScreen", { web: () => __vitePreloadThunk(() => import("./web-uVJUXYDz.js").then((m) => () => new m.SplashScreenWeb()), []) });
 // node_modules/@capacitor/status-bar/dist/esm/definitions.js
 var Style;
 (function(Style) {
@@ -14273,7 +14561,63 @@ function initNativeShell(onBackPressed) {
 	};
 }
 // src/components/screens/HomeScreen.tsx
-function HomeScreen({ unreadCount, onNavigate, onOpenMenu, onOpenNotifications }) {
+var SPOTLIGHT_SLIDES = [
+	{
+		id: "finale",
+		eyebrow: "INTERNATIONAL FASHION EVENT",
+		title: "COUTURE D'OR 2026",
+		subtitle: "Grand Runway Finale • Red Carpet & Global Press Coverage",
+		badge: "25–26 APRIL 2026",
+		location: "NEW DELHI, INDIA",
+		ctaLabel: "Register Now →",
+		target: "register",
+		image: "/assets/extracted/home-event-banner.jpg"
+	},
+	{
+		id: "voting",
+		eyebrow: "PUBLIC CHOICE AWARD",
+		title: "LIVE VOTING OPEN",
+		subtitle: "Support your favourite Model, Designer & Fashion Icon live.",
+		badge: "REAL-TIME RANKING",
+		location: "GLOBAL AUDIENCE",
+		ctaLabel: "Vote Now →",
+		target: "voting",
+		image: "/assets/extracted/hero-queen-home.jpg"
+	},
+	{
+		id: "awards",
+		eyebrow: "PRESTIGIOUS HONOURS",
+		title: "₹5 LAKH+ IN PRIZES",
+		subtitle: "Royal crowns, golden trophies, international shoots & QR certificates.",
+		badge: "5 AWARD CATEGORIES",
+		location: "OFFICIAL JURY",
+		ctaLabel: "View Awards →",
+		target: "awards",
+		image: "/assets/extracted/hero-trophy-home.jpg"
+	}
+];
+function HomeScreen({ participants, unreadCount, onNavigate, onSelectParticipant, onOpenMenu, onOpenNotifications, onOpenSplash }) {
+	const [slideIdx, setSlideIdx] = import_react.useState(0);
+	const [secondsLeft, setSecondsLeft] = import_react.useState(225138);
+	import_react.useEffect(() => {
+		const t = window.setInterval(() => {
+			setSecondsLeft((prev) => prev > 0 ? prev - 1 : 0);
+		}, 1e3);
+		return () => window.clearInterval(t);
+	}, []);
+	import_react.useEffect(() => {
+		const rotator = window.setInterval(() => {
+			setSlideIdx((prev) => (prev + 1) % SPOTLIGHT_SLIDES.length);
+		}, 5200);
+		return () => window.clearInterval(rotator);
+	}, []);
+	const days = Math.floor(secondsLeft / 86400);
+	const hours = Math.floor(secondsLeft % 86400 / 3600);
+	const mins = Math.floor(secondsLeft % 3600 / 60);
+	const secs = secondsLeft % 60;
+	const totalVotes = import_react.useMemo(() => participants.reduce((sum, p) => sum + p.votes, 0), [participants]);
+	const topThree = import_react.useMemo(() => [...participants].sort((a, b) => b.votes - a.votes).slice(0, 3), [participants]);
+	const activeSlide = SPOTLIGHT_SLIDES[slideIdx];
 	const primaryCards = [
 		{
 			id: "participants",
@@ -14337,13 +14681,18 @@ function HomeScreen({ unreadCount, onNavigate, onOpenMenu, onOpenNotifications }
 				unreadCount,
 				onMenu: onOpenMenu,
 				onBack: () => {},
-				onOpenNotifications
+				onOpenNotifications,
+				onBrandClick: onOpenSplash
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-				className: "relative px-4 pt-5 pb-6 overflow-hidden min-h-[250px] sm:min-h-[290px] flex items-center",
+				className: "relative px-4 pt-5 pb-6 overflow-hidden min-h-[268px] sm:min-h-[310px] flex items-center",
 				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						"aria-hidden": "true",
+						className: "absolute inset-0 gold-spotlight-beam pointer-events-none"
+					}),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "absolute inset-y-0 right-0 w-[62%] sm:w-[54%] pointer-events-none",
+						className: "absolute inset-y-0 right-0 w-[64%] sm:w-[56%] pointer-events-none",
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsx(SafeImage, {
 								src: "/assets/extracted/hero-queen-home.jpg",
@@ -14351,23 +14700,30 @@ function HomeScreen({ unreadCount, onNavigate, onOpenMenu, onOpenNotifications }
 								className: "w-full h-full object-cover object-top"
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "absolute inset-0 bg-gradient-to-r from-[#050402] via-[#050402]/55 to-transparent" }),
-							/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "absolute inset-0 bg-gradient-to-t from-[#050402] via-transparent to-[#050402]/40" })
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "absolute inset-0 bg-gradient-to-t from-[#050402] via-transparent to-[#050402]/35" })
 						]
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsx(SafeImage, {
 						src: "/assets/extracted/hero-trophy-home.jpg",
 						alt: "Couture D'Or Golden Trophy",
-						className: "hidden sm:block absolute right-3 bottom-0 h-[86%] w-auto object-contain mask-fade-edges pointer-events-none drop-shadow-[0_0_25px_rgba(243,200,97,0.45)]"
+						className: "hidden sm:block absolute right-3 bottom-0 h-[86%] w-auto object-contain mask-fade-edges pointer-events-none gold-float drop-shadow-[0_0_28px_rgba(243,200,97,0.52)]"
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "relative z-10 max-w-[66%] sm:max-w-[54%]",
+						className: "relative z-10 max-w-[68%] sm:max-w-[54%] stagger-in",
 						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#f5cf6e]/45 bg-[#120d05]/85 backdrop-blur-sm mb-2",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Sparkles, { className: "w-3 h-3 text-[#ffe599]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "text-[9.5px] font-bold tracking-[0.2em] text-[#fce597] uppercase",
+									children: "Season 2026"
+								})]
+							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "gold-text-script text-[36px] sm:text-[44px] leading-[0.85] -mb-1",
+								className: "gold-text-script text-[36px] sm:text-[46px] leading-[0.82] -mb-1",
 								children: "Welcome to"
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("h1", {
-								className: "gold-text text-[32px] sm:text-[40px] font-bold leading-[0.98] tracking-[0.04em]",
+								className: "gold-text text-[34px] sm:text-[44px] font-bold leading-[0.96] tracking-[0.04em] drop-shadow-[0_4px_20px_rgba(0,0,0,0.65)]",
 								style: { fontFamily: "var(--font-display)" },
 								children: [
 									"COUTURE",
@@ -14376,36 +14732,87 @@ function HomeScreen({ unreadCount, onNavigate, onOpenMenu, onOpenNotifications }
 								]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex items-center gap-1.5 my-2.5 max-w-[165px]",
+								className: "flex items-center gap-1.5 my-2.5 max-w-[175px]",
 								children: [
 									/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "flex-1 h-[1px] bg-gradient-to-r from-transparent to-[#f3c861]" }),
-									/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "w-2 h-2 rotate-45 bg-[#fff2c2] border border-[#c88d24]" }),
+									/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "w-2.5 h-2.5 rotate-45 bg-[#fff2c2] border border-[#c88d24] shadow-[0_0_10px_rgba(245,207,110,0.8)]" }),
 									/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "flex-1 h-[1px] bg-gradient-to-l from-transparent to-[#f3c861]" })
 								]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-[15px] sm:text-[18px] italic text-[#fff4d6] leading-snug font-serif",
+								className: "text-[14.5px] sm:text-[18px] italic text-[#fff4d6] leading-snug font-serif",
 								children: "Where Fashion Meets Excellence"
 							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-								type: "button",
-								onClick: () => onNavigate("participants"),
-								className: "mt-4 gold-btn rounded-full px-5 py-2.5 min-h-[44px] text-[13px] font-extrabold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer active:scale-95",
-								children: ["Explore More", /* @__PURE__ */ import_jsx_runtime.jsx(ChevronRight, { className: "w-4 h-4" })]
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "mt-4 flex flex-wrap items-center gap-2",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: () => onNavigate("register"),
+									className: "gold-btn gold-shimmer-cta rounded-full px-5 py-2.5 min-h-[44px] text-[13px] font-extrabold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer active:scale-95",
+									children: ["Register Now", /* @__PURE__ */ import_jsx_runtime.jsx(ChevronRight, { className: "w-4 h-4" })]
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: () => onNavigate("voting"),
+									className: "gold-outline-btn rounded-full px-4 py-2.5 min-h-[44px] text-[12.5px] font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer active:scale-95",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Vote, { className: "w-3.5 h-3.5 text-[#f5cf6e]" }), "Live Vote"]
+								})]
 							})
 						]
 					})
 				]
 			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(RoyalMarquee, {}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("section", {
-				className: "px-3.5 pb-3.5",
+				className: "px-3.5 pt-3.5 pb-2",
+				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "grid grid-cols-3 gap-2",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "gold-card rounded-2xl py-2.5 px-2 text-center",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "gold-text text-[18px] sm:text-[21px] font-extrabold tabular-nums leading-none",
+								children: participants.length
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "text-[9.5px] sm:text-[10.5px] font-semibold tracking-[0.08em] text-[#e7d4a2] uppercase mt-1",
+								children: "Contestants"
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "gold-card-glow rounded-2xl py-2.5 px-2 text-center",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "gold-text text-[18px] sm:text-[21px] font-extrabold tabular-nums leading-none",
+								children: formatVotes(totalVotes)
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "text-[9.5px] sm:text-[10.5px] font-semibold tracking-[0.08em] text-[#ffe9a8] uppercase mt-1",
+								children: "Live Votes"
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "gold-card rounded-2xl py-2.5 px-2 text-center",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "gold-text text-[18px] sm:text-[21px] font-extrabold tabular-nums leading-none",
+								children: "₹5L+"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "text-[9.5px] sm:text-[10.5px] font-semibold tracking-[0.08em] text-[#e7d4a2] uppercase mt-1",
+								children: "Prize Pool"
+							})]
+						})
+					]
+				})
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("section", {
+				className: "px-3.5 py-2.5",
 				children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					className: "flex sm:grid sm:grid-cols-5 gap-2.5 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-1",
-					children: primaryCards.map(({ id, label, icon: Icon }) => /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+					children: primaryCards.map(({ id, label, icon: Icon }, i) => /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 						type: "button",
 						onClick: () => onNavigate(id),
-						className: "snap-start shrink-0 min-w-[92px] sm:min-w-0 gold-card rounded-[18px] px-2.5 py-3.5 min-h-[78px] flex flex-col items-center justify-center gap-1.5 hover:border-[#fff0ba] active:scale-95 transition-all cursor-pointer",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Icon, { className: "w-6 h-6 text-[#f9d87b] drop-shadow-[0_0_8px_rgba(243,200,97,0.5)]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						style: { animationDelay: `${i * 45}ms` },
+						className: "stagger-in snap-start shrink-0 min-w-[92px] sm:min-w-0 gold-card rounded-[18px] px-2.5 py-3.5 min-h-[80px] flex flex-col items-center justify-center gap-1.5 hover:border-[#fff0ba] hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "w-10 h-10 rounded-full bg-gradient-to-b from-[#f5cf6e]/25 to-[#9b6a15]/10 border border-[#f5cf6e]/40 flex items-center justify-center",
+							children: /* @__PURE__ */ import_jsx_runtime.jsx(Icon, { className: "w-5 h-5 text-[#ffe394] drop-shadow-[0_0_8px_rgba(243,200,97,0.5)]" })
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 							className: "text-[12px] font-semibold text-[#fff5da] leading-tight whitespace-nowrap",
 							children: label
 						})]
@@ -14415,45 +14822,163 @@ function HomeScreen({ unreadCount, onNavigate, onOpenMenu, onOpenNotifications }
 			/* @__PURE__ */ import_jsx_runtime.jsx("section", {
 				className: "px-3.5 py-1.5",
 				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "gold-card-glow rounded-[24px] overflow-hidden grid grid-cols-1 sm:grid-cols-12 items-stretch",
+					className: "gold-card-glow gold-border-aura rounded-[24px] overflow-hidden grid grid-cols-1 sm:grid-cols-12 items-stretch",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "sm:col-span-5 relative h-[180px] sm:h-auto sm:min-h-[175px]",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx(SafeImage, {
-							src: "/assets/extracted/home-event-banner.jpg",
-							alt: "International Fashion Event Models",
-							className: "w-full h-full object-cover object-top"
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-[#0d0904] via-transparent to-transparent" })]
+						className: "sm:col-span-5 relative h-[185px] sm:h-auto sm:min-h-[210px] overflow-hidden",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx(SafeImage, {
+								src: activeSlide.image,
+								alt: activeSlide.title,
+								className: "w-full h-full object-cover object-top transition-all duration-500"
+							}, activeSlide.id),
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-[#0d0904] via-[#0d0904]/25 to-transparent" }),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: "absolute top-3 left-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/75 border border-[#f5cf6e]/70 text-[10px] font-bold tracking-[0.12em] text-[#ffe89e] backdrop-blur-sm",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Crown, { className: "w-3 h-3 text-[#f5cf6e]" }), activeSlide.badge]
+							})
+						]
 					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "sm:col-span-7 p-4 sm:p-5 flex flex-col justify-center bg-gradient-to-b sm:bg-gradient-to-r from-[#0d0904] to-[#1a1105]",
+						className: "sm:col-span-7 p-4 sm:p-5 flex flex-col justify-center bg-gradient-to-b sm:bg-gradient-to-r from-[#0d0904] to-[#1d1305]",
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-[10.5px] font-semibold tracking-[0.16em] text-[#fce597]",
-								children: "INTERNATIONAL FASHION EVENT"
+								className: "text-[10.5px] font-semibold tracking-[0.18em] text-[#fce597]",
+								children: activeSlide.eyebrow
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
 								className: "gold-text text-[24px] sm:text-[28px] font-bold tracking-[0.04em] mt-0.5 leading-tight",
 								style: { fontFamily: "var(--font-display)" },
-								children: "COUTURE D'OR"
+								children: activeSlide.title
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+								className: "text-[12.5px] text-[#f2dfb0] mt-1 leading-snug",
+								children: activeSlide.subtitle
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "mt-3 grid grid-cols-4 gap-1.5 max-w-[290px] tabular-nums",
+								children: [
+									{
+										val: days,
+										label: "DAYS"
+									},
+									{
+										val: hours,
+										label: "HRS"
+									},
+									{
+										val: mins,
+										label: "MIN"
+									},
+									{
+										val: secs,
+										label: "SEC"
+									}
+								].map((u) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "rounded-xl bg-[#080603]/90 border border-[#f3c861]/40 py-1.5 px-1 text-center",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "text-[15px] font-extrabold text-[#ffe99e] leading-none",
+										children: String(u.val).padStart(2, "0")
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "text-[8.5px] font-semibold text-[#cbb47d] tracking-[0.12em] mt-0.5",
+										children: u.label
+									})]
+								}, u.label))
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "mt-2.5 flex flex-wrap items-center gap-2",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-									className: "inline-flex items-center gap-1.5 gold-btn rounded-full px-3.5 py-1 text-[11.5px] font-bold tabular-nums",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx(CalendarDays, { className: "w-3.5 h-3.5 shrink-0" }), "25–26 APRIL 2026"]
-								}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-									className: "inline-flex items-center gap-1 text-[12px] font-semibold text-[#fff1c9]",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx(MapPin, { className: "w-3.5 h-3.5 text-[#f3c861] shrink-0" }), "NEW DELHI, INDIA"]
+								className: "mt-3.5 flex flex-wrap items-center justify-between gap-2.5",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[#fff1c9]",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(MapPin, { className: "w-3.5 h-3.5 text-[#f3c861] shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: activeSlide.location })]
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									onClick: () => onNavigate(activeSlide.target),
+									className: "w-full sm:w-auto gold-btn gold-shimmer-cta rounded-full px-5 py-2.5 min-h-[44px] text-[13px] font-extrabold inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer active:scale-95",
+									children: activeSlide.ctaLabel
 								})]
 							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("button", {
-								type: "button",
-								onClick: () => onNavigate("register"),
-								className: "mt-4 w-full sm:w-fit gold-outline-btn rounded-full px-6 py-3 min-h-[46px] text-[13.5px] font-bold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer active:scale-95",
-								children: "Register Now →"
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "mt-3.5 flex items-center gap-2",
+								children: SPOTLIGHT_SLIDES.map((s, idx) => /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									onClick: () => setSlideIdx(idx),
+									"aria-label": `Spotlight ${s.title}`,
+									className: `h-2 rounded-full transition-all cursor-pointer ${idx === slideIdx ? "w-7 gold-btn" : "w-2 bg-[#f3c861]/35 hover:bg-[#f3c861]/65"}`
+								}, s.id))
 							})
 						]
 					})]
 				})
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+				className: "px-3.5 pt-4 pb-2",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex items-center justify-between mb-2.5 px-0.5",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex items-center gap-2",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Flame, { className: "w-4.5 h-4.5 text-[#f7cf6a]" }), /* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+							className: "gold-text text-[16px] sm:text-[18px] font-bold tracking-[0.05em]",
+							style: { fontFamily: "var(--font-display)" },
+							children: "Trending Top 3"
+						})]
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						onClick: () => onNavigate("results"),
+						className: "text-[11.5px] font-bold text-[#fce597] hover:text-white inline-flex items-center gap-0.5 min-h-[36px] px-2 cursor-pointer",
+						children: ["All Results", /* @__PURE__ */ import_jsx_runtime.jsx(ChevronRight, { className: "w-3.5 h-3.5" })]
+					})]
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "space-y-2",
+					children: topThree.map((p, idx) => {
+						const share = totalVotes > 0 ? Math.round(p.votes / totalVotes * 100) : 0;
+						return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: () => onSelectParticipant(p.id),
+							className: `w-full rounded-2xl p-2.5 flex items-center gap-3 text-left transition-all active:scale-[0.985] cursor-pointer ${idx === 0 ? "gold-card-glow" : "gold-card hover:border-[#fff0ba]"}`,
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "relative shrink-0",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(SafeImage, {
+										src: p.image,
+										alt: p.name,
+										className: `w-12 h-12 rounded-full object-cover object-top ${idx === 0 ? "border-2 border-[#ffe799] shadow-[0_0_16px_rgba(243,200,97,0.55)]" : "border border-[#f5cf6e]/80"}`
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: `absolute -bottom-1 -right-1 px-1.5 py-0.5 rounded-full text-[9px] font-extrabold leading-none ${idx === 0 ? "gold-btn" : "bg-[#2a1d08] border border-[#f5cf6e] text-[#fce597]"}`,
+										children: [
+											"1st",
+											"2nd",
+											"3rd"
+										][idx]
+									})]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex-1 min-w-0",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex items-center justify-between gap-2",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "text-[13.5px] font-bold text-white truncate font-serif",
+											children: p.name
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "text-[12px] font-extrabold text-[#ffe599] tabular-nums shrink-0",
+											children: formatVotes(p.votes)
+										})]
+									}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex items-center gap-2 mt-1.5",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+											className: "flex-1 h-1.5 rounded-full bg-[#241b0c] overflow-hidden border border-[#f3c861]/25",
+											children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+												className: "h-full rounded-full gold-shimmer-bar transition-all duration-500",
+												style: { width: `${Math.min(100, share * 2.5)}%` }
+											})
+										}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+											className: "text-[10.5px] font-semibold text-[#e7d4a2] tabular-nums shrink-0",
+											children: [share, "%"]
+										})]
+									})]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx(ChevronRight, { className: "w-4 h-4 text-[#f5cf6e]/80 shrink-0" })
+							]
+						}, p.id);
+					})
+				})]
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("section", {
 				className: "px-3.5 pt-4 pb-2",
@@ -14464,13 +14989,38 @@ function HomeScreen({ unreadCount, onNavigate, onOpenMenu, onOpenNotifications }
 						onClick: () => onNavigate(id),
 						className: "shrink-0 min-w-[74px] sm:min-w-0 flex flex-col items-center gap-2 group cursor-pointer active:scale-95 transition-transform",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-							className: "w-[60px] h-[60px] sm:w-[66px] sm:h-[66px] rounded-full gold-card-glow flex items-center justify-center group-hover:scale-105 transition-transform",
-							children: /* @__PURE__ */ import_jsx_runtime.jsx(Icon, { className: "w-6 h-6 text-[#ffe7a1]" })
+							className: "w-[62px] h-[62px] sm:w-[68px] sm:h-[68px] rounded-full gold-card-glow flex items-center justify-center group-hover:scale-105 transition-transform",
+							children: /* @__PURE__ */ import_jsx_runtime.jsx(Icon, { className: "w-6 h-6 text-[#ffe7a1] drop-shadow-[0_0_8px_rgba(243,200,97,0.45)]" })
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 							className: "text-[12px] font-semibold text-[#fff4d4] whitespace-nowrap",
 							children: label
 						})]
 					}, id))
+				})
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("section", {
+				className: "px-3.5 pt-3 pb-1",
+				children: /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+					type: "button",
+					onClick: () => onNavigate("certificate"),
+					className: "w-full gold-card rounded-2xl p-3.5 flex items-center gap-3 text-left hover:border-[#fff0ba] active:scale-[0.985] transition-all cursor-pointer",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "w-11 h-11 rounded-xl gold-btn flex items-center justify-center shrink-0",
+							children: /* @__PURE__ */ import_jsx_runtime.jsx(CalendarDays, { className: "w-5 h-5 text-[#160e02]" })
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex-1 min-w-0",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "text-[13.5px] font-bold text-[#fff4d4] truncate",
+								children: "Official Participation Certificate"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "text-[11.5px] text-[#d8c18a] truncate",
+								children: "Personalize, verify with QR & download your gold pass"
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx(ChevronRight, { className: "w-4.5 h-4.5 text-[#f5cf6e] shrink-0" })
+					]
 				})
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx(TaglineBar, {}),
@@ -14548,13 +15098,23 @@ function ParticipantsScreen({ participants, unreadCount, onBack, onNavigate, onS
 					className: "flex items-center gap-2.5",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "flex-1 flex items-center gap-2.5 gold-card rounded-full px-4 py-2.5",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Search, { className: "w-4.5 h-4.5 text-[#f5cf6e] shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
-							type: "text",
-							value: search,
-							onChange: (e) => setSearch(e.target.value),
-							placeholder: "Search Participants...",
-							className: "w-full bg-transparent text-[13.5px] text-[#fff6df] placeholder:text-[#cab580] focus:outline-none"
-						})]
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx(Search, { className: "w-4.5 h-4.5 text-[#f5cf6e] shrink-0" }),
+							/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+								type: "text",
+								value: search,
+								onChange: (e) => setSearch(e.target.value),
+								placeholder: "Search Participants...",
+								className: "w-full bg-transparent text-[13.5px] text-[#fff6df] placeholder:text-[#cab580] focus:outline-none"
+							}),
+							search && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								onClick: () => setSearch(""),
+								"aria-label": "Clear search",
+								className: "w-6 h-6 rounded-full bg-[#f3c861]/20 text-[#fce597] flex items-center justify-center shrink-0 cursor-pointer",
+								children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-3.5 h-3.5" })
+							})
+						]
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 						type: "button",
 						onClick: () => setShowSort((s) => !s),
@@ -14604,16 +15164,24 @@ function ParticipantsScreen({ participants, unreadCount, onBack, onNavigate, onS
 						className: "mt-3 gold-outline-btn rounded-full px-4 py-1.5 text-xs font-semibold cursor-pointer",
 						children: "Reset Filters"
 					})]
-				}) : filtered.map((p) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				}) : filtered.map((p, idx) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					onClick: () => onSelectParticipant(p.id),
-					className: "gold-card rounded-[18px] overflow-hidden grid grid-cols-12 items-stretch hover:border-[#fff0ba] transition-all cursor-pointer group",
+					style: { animationDelay: `${Math.min(idx, 6) * 45}ms` },
+					className: "stagger-in gold-card rounded-[20px] overflow-hidden grid grid-cols-12 items-stretch hover:border-[#fff0ba] hover:-translate-y-0.5 active:scale-[0.99] transition-all cursor-pointer group",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "col-span-5 relative min-h-[142px]",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx(SafeImage, {
-							src: p.image,
-							alt: p.name,
-							className: "w-full h-full object-cover object-top group-hover:scale-[1.04] transition-transform duration-300"
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "absolute inset-y-0 right-0 w-10 bg-gradient-to-r from-transparent to-[#0d0904]" })]
+						className: "col-span-5 relative min-h-[152px]",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx(SafeImage, {
+								src: p.image,
+								alt: p.name,
+								className: "w-full h-full object-cover object-top group-hover:scale-[1.05] transition-transform duration-300"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: "absolute top-2 left-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/70 border border-[#f5cf6e]/50 text-[10px] font-bold text-[#ffe99e] tabular-nums backdrop-blur-sm",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Heart, { className: "w-2.5 h-2.5 fill-[#f7cf6a] text-[#f7cf6a]" }), formatVotes(p.votes)]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "absolute inset-y-0 right-0 w-10 bg-gradient-to-r from-transparent to-[#0d0904]" })
+						]
 					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "col-span-7 p-3 flex flex-col justify-center items-center text-center bg-gradient-to-br from-[#0e0a05] to-[#1a1207]",
 						children: [
@@ -14622,7 +15190,7 @@ function ParticipantsScreen({ participants, unreadCount, onBack, onNavigate, onS
 								children: p.name
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "mt-2 inline-block px-3.5 py-0.5 rounded-full border border-[#f3c861] text-[#fff0c4] text-[11px] font-medium",
+								className: "mt-1.5 inline-block px-3.5 py-0.5 rounded-full border border-[#f3c861] text-[#fff0c4] text-[11px] font-medium",
 								children: p.category
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
@@ -14631,7 +15199,7 @@ function ParticipantsScreen({ participants, unreadCount, onBack, onNavigate, onS
 									e.stopPropagation();
 									onSelectParticipant(p.id);
 								},
-								className: "mt-2.5 gold-btn rounded-full px-3.5 py-1.5 text-[11.5px] font-bold inline-flex items-center gap-1 whitespace-nowrap cursor-pointer",
+								className: "mt-2.5 min-h-[40px] gold-btn gold-shimmer-cta rounded-full px-4 py-1.5 text-[11.5px] font-extrabold inline-flex items-center gap-1 whitespace-nowrap cursor-pointer active:scale-95",
 								children: ["View Profile", /* @__PURE__ */ import_jsx_runtime.jsx(ArrowRight, { className: "w-3.5 h-3.5" })]
 							})
 						]
@@ -14645,8 +15213,291 @@ function ParticipantsScreen({ participants, unreadCount, onBack, onNavigate, onS
 		]
 	});
 }
+// src/components/ProfilePhotoFrame.tsx
+var PROFILE_FRAME_PRESETS = [
+	{
+		id: "royal-baroque",
+		name: "Royal Baroque",
+		description: "Ornate gold double arch with crown crest & corner gems"
+	},
+	{
+		id: "diamond-arch",
+		name: "Diamond Arch",
+		description: "Beveled cathedral arch with radiant corner facets"
+	},
+	{
+		id: "laurel-crest",
+		name: "Laurel Crest",
+		description: "Gala portrait border wrapped in twin gold laurels"
+	},
+	{
+		id: "classic-gold",
+		name: "Classic Foil",
+		description: "Minimalist double-line metallic 24K gold bevel"
+	},
+	{
+		id: "custom-png",
+		name: "Custom PNG",
+		description: "Admin-uploaded transparent PNG overlay frame"
+	}
+];
+function ProfilePhotoFrame({ src, alt, frameId, customFramePng, className = "" }) {
+	const showCustomPng = frameId === "custom-png" && Boolean(customFramePng);
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		className: `relative select-none ${className}`,
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				"aria-hidden": "true",
+				className: "absolute -inset-2 rounded-[36px] bg-gradient-to-b from-[#f7cf6a]/30 via-[#b87b16]/15 to-transparent blur-xl pointer-events-none"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: `relative w-full h-full overflow-hidden bg-[#120d06] ${frameId === "diamond-arch" ? "rounded-t-[130px] rounded-b-[24px] p-[3px] bg-gradient-to-b from-[#fff5cf] via-[#e2aa3d] to-[#8a5b10] shadow-[0_0_28px_rgba(243,200,97,0.36)]" : frameId === "laurel-crest" ? "rounded-full p-[3.5px] bg-gradient-to-b from-[#fff5cf] via-[#f0bc4d] to-[#9b6a15] shadow-[0_0_30px_rgba(243,200,97,0.4)]" : frameId === "classic-gold" ? "rounded-[22px] p-[3px] bg-gradient-to-b from-[#fff2bd] via-[#e2aa3d] to-[#9b6a15] shadow-[0_0_24px_rgba(243,200,97,0.3)]" : frameId === "custom-png" ? "rounded-[20px] p-0 shadow-[0_0_24px_rgba(243,200,97,0.28)]" : "rounded-tl-[26px] rounded-tr-[110px] rounded-br-[26px] rounded-bl-[26px] p-[3px] bg-gradient-to-b from-[#fff4c4] via-[#e2aa3d] to-[#8f6012] shadow-[0_0_32px_rgba(243,200,97,0.42)]"}`,
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx(SafeImage, {
+					src,
+					alt,
+					className: `w-full h-full object-cover object-top ${frameId === "diamond-arch" ? "rounded-t-[127px] rounded-b-[21px]" : frameId === "laurel-crest" ? "rounded-full" : frameId === "classic-gold" ? "rounded-[19px]" : frameId === "custom-png" ? "rounded-[18px]" : "rounded-tl-[23px] rounded-tr-[107px] rounded-br-[23px] rounded-bl-[23px]"}`
+				}), !showCustomPng && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					"aria-hidden": "true",
+					className: `pointer-events-none absolute inset-[7px] border border-[#fff3c2]/55 ${frameId === "diamond-arch" ? "rounded-t-[122px] rounded-b-[17px]" : frameId === "laurel-crest" ? "rounded-full" : frameId === "classic-gold" ? "rounded-[15px]" : "rounded-tl-[18px] rounded-tr-[102px] rounded-br-[18px] rounded-bl-[18px]"}`
+				})]
+			}),
+			frameId === "royal-baroque" && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+					viewBox: "0 0 120 50",
+					className: "pointer-events-none absolute -top-5 left-1/2 -translate-x-1/2 w-[92px] h-auto drop-shadow-[0_4px_12px_rgba(245,207,110,0.65)]",
+					"aria-hidden": "true",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("defs", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("linearGradient", {
+							id: "pfCrown",
+							x1: "0",
+							y1: "0",
+							x2: "0",
+							y2: "1",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+									offset: "0%",
+									stopColor: "#fff8d6"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+									offset: "50%",
+									stopColor: "#f3c861"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+									offset: "100%",
+									stopColor: "#9b6a15"
+								})
+							]
+						}) }),
+						/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+							d: "M14 40 L24 14 L42 28 L60 6 L78 28 L96 14 L106 40 Z",
+							fill: "url(#pfCrown)",
+							stroke: "#fff4c4",
+							strokeWidth: "1.5",
+							strokeLinejoin: "round"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+							x: "18",
+							y: "38",
+							width: "84",
+							height: "7",
+							rx: "3.5",
+							fill: "url(#pfCrown)",
+							stroke: "#70490b",
+							strokeWidth: "1"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+							cx: "60",
+							cy: "6",
+							r: "4",
+							fill: "#fff9dc"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+							cx: "24",
+							cy: "13",
+							r: "3",
+							fill: "#ffe799"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+							cx: "96",
+							cy: "13",
+							r: "3",
+							fill: "#ffe799"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
+							points: "60,21 65,28 60,34 55,28",
+							fill: "#fffdf2"
+						})
+					]
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+					viewBox: "0 0 60 60",
+					className: "pointer-events-none absolute -bottom-2 -left-2 w-12 h-12 drop-shadow-[0_0_8px_rgba(245,207,110,0.65)]",
+					"aria-hidden": "true",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+							d: "M6 12 L6 54 L48 54",
+							fill: "none",
+							stroke: "#ffe599",
+							strokeWidth: "3.5",
+							strokeLinecap: "round",
+							strokeLinejoin: "round"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+							d: "M12 24 L12 48 L36 48",
+							fill: "none",
+							stroke: "#f3c861",
+							strokeWidth: "1.5"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
+							points: "6,54 14,46 18,50 10,58",
+							fill: "#fff8d6"
+						})
+					]
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+					viewBox: "0 0 60 60",
+					className: "pointer-events-none absolute -bottom-2 -right-2 w-12 h-12 -scale-x-100 drop-shadow-[0_0_8px_rgba(245,207,110,0.65)]",
+					"aria-hidden": "true",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+							d: "M6 12 L6 54 L48 54",
+							fill: "none",
+							stroke: "#ffe599",
+							strokeWidth: "3.5",
+							strokeLinecap: "round",
+							strokeLinejoin: "round"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+							d: "M12 24 L12 48 L36 48",
+							fill: "none",
+							stroke: "#f3c861",
+							strokeWidth: "1.5"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
+							points: "6,54 14,46 18,50 10,58",
+							fill: "#fff8d6"
+						})
+					]
+				})
+			] }),
+			frameId === "diamond-arch" && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				"aria-hidden": "true",
+				className: "pointer-events-none absolute -top-2.5 left-1/2 -translate-x-1/2 w-5 h-5 rotate-45 bg-gradient-to-br from-[#fff9dc] via-[#f3c861] to-[#9b6a15] border border-[#fff5cc] shadow-[0_0_14px_rgba(255,232,150,0.9)]"
+			}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				"aria-hidden": "true",
+				className: "pointer-events-none absolute -bottom-2 left-1/2 -translate-x-1/2 w-24 h-2.5 rounded-full bg-gradient-to-r from-transparent via-[#ffe99e] to-transparent shadow-[0_0_12px_rgba(245,207,110,0.8)]"
+			})] }),
+			frameId === "laurel-crest" && /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+				viewBox: "0 0 240 240",
+				className: "pointer-events-none absolute -inset-3 w-[calc(100%+24px)] h-[calc(100%+24px)] drop-shadow-[0_0_10px_rgba(245,207,110,0.55)]",
+				"aria-hidden": "true",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("defs", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("linearGradient", {
+						id: "laurelRingGrad",
+						x1: "0",
+						y1: "0",
+						x2: "1",
+						y2: "1",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+								offset: "0%",
+								stopColor: "#fff8d6"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+								offset: "50%",
+								stopColor: "#f3c861"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+								offset: "100%",
+								stopColor: "#a87018"
+							})
+						]
+					}) }),
+					/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+						cx: "120",
+						cy: "120",
+						r: "110",
+						fill: "none",
+						stroke: "url(#laurelRingGrad)",
+						strokeWidth: "2",
+						strokeDasharray: "6 6"
+					}),
+					[
+						140,
+						155,
+						170,
+						185,
+						200,
+						215,
+						230
+					].map((deg) => {
+						const rad = deg * Math.PI / 180;
+						const x = 120 + Math.cos(rad) * 108;
+						const y = 120 + Math.sin(rad) * 108;
+						return /* @__PURE__ */ import_jsx_runtime.jsx("ellipse", {
+							cx: x,
+							cy: y,
+							rx: "5",
+							ry: "9",
+							transform: `rotate(${deg + 90} ${x} ${y})`,
+							fill: "url(#laurelRingGrad)"
+						}, `l-${deg}`);
+					}),
+					[
+						-50,
+						-35,
+						-20,
+						-5,
+						10,
+						25,
+						40
+					].map((deg) => {
+						const rad = deg * Math.PI / 180;
+						const x = 120 + Math.cos(rad) * 108;
+						const y = 120 + Math.sin(rad) * 108;
+						return /* @__PURE__ */ import_jsx_runtime.jsx("ellipse", {
+							cx: x,
+							cy: y,
+							rx: "5",
+							ry: "9",
+							transform: `rotate(${deg + 90} ${x} ${y})`,
+							fill: "url(#laurelRingGrad)"
+						}, `r-${deg}`);
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
+						points: "120,2 126,11 120,20 114,11",
+						fill: "#fff9dc"
+					})
+				]
+			}),
+			frameId === "classic-gold" && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+					"aria-hidden": "true",
+					className: "pointer-events-none absolute -top-1 -left-1 w-5 h-5 border-t-2 border-l-2 border-[#fff2c2] rounded-tl-md"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+					"aria-hidden": "true",
+					className: "pointer-events-none absolute -top-1 -right-1 w-5 h-5 border-t-2 border-r-2 border-[#fff2c2] rounded-tr-md"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+					"aria-hidden": "true",
+					className: "pointer-events-none absolute -bottom-1 -left-1 w-5 h-5 border-b-2 border-l-2 border-[#fff2c2] rounded-bl-md"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+					"aria-hidden": "true",
+					className: "pointer-events-none absolute -bottom-1 -right-1 w-5 h-5 border-b-2 border-r-2 border-[#fff2c2] rounded-br-md"
+				})
+			] }),
+			showCustomPng && customFramePng && /* @__PURE__ */ import_jsx_runtime.jsx("img", {
+				src: customFramePng,
+				alt: "Custom profile frame",
+				className: "pointer-events-none absolute -inset-3 w-[calc(100%+24px)] h-[calc(100%+24px)] object-fill z-20"
+			})
+		]
+	});
+}
 // src/components/screens/ProfileScreen.tsx
-function ProfileScreen({ participant, liked, voted, unreadCount, onBack, onToggleLike, onVote, onShare, onOpenCertificate, onOpenPhoto, onOpenNotifications }) {
+function ProfileScreen({ participant, isOwnProfile, activeFrameId, customFramePng, liked, voted, unreadCount, onBack, onToggleLike, onVote, onShare, onOpenCertificate, onOpenPhoto, onOpenNotifications }) {
 	const [pulseVote, setPulseVote] = import_react.useState(false);
 	const heroImage = participant.id === "selina" ? "/assets/extracted/profile-selina-hero.jpg" : participant.image;
 	const handleVote = () => {
@@ -14666,7 +15517,7 @@ function ProfileScreen({ participant, liked, voted, unreadCount, onBack, onToggl
 				onOpenNotifications
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "flex items-center justify-center gap-2.5 px-4 pt-2 pb-3",
+				className: "flex items-center justify-center gap-2.5 px-4 pt-2 pb-5",
 				children: [
 					/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "h-[1px] w-8 sm:w-10 bg-gradient-to-r from-transparent to-[#f3c861]" }),
 					/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "w-1.5 h-1.5 rotate-45 bg-[#f5cf6e]" }),
@@ -14680,15 +15531,19 @@ function ProfileScreen({ participant, liked, voted, unreadCount, onBack, onToggl
 				]
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "px-4 grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-3 items-center",
+				className: "px-4 grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-4 items-center",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-					className: "sm:col-span-6 flex justify-center",
-					children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						className: "relative w-full max-w-[240px] sm:max-w-none rounded-tl-[26px] rounded-tr-[110px] rounded-br-[110px] rounded-bl-[26px] p-[2.5px] bg-gradient-to-b from-[#fff2bd] via-[#e2aa3d] to-[#9b6a15] shadow-[0_0_26px_rgba(243,200,97,0.3)] overflow-hidden",
-						children: /* @__PURE__ */ import_jsx_runtime.jsx(SafeImage, {
+					className: "sm:col-span-6 flex justify-center pt-2",
+					children: /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+						type: "button",
+						onClick: () => onOpenPhoto(heroImage, participant.name),
+						className: "w-full max-w-[238px] sm:max-w-[260px] h-[278px] sm:h-[305px] cursor-pointer active:scale-[0.98] transition-transform",
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(ProfilePhotoFrame, {
 							src: heroImage,
 							alt: participant.name,
-							className: "w-full h-[270px] sm:h-[310px] object-cover object-top rounded-tl-[24px] rounded-tr-[108px] rounded-br-[108px] rounded-bl-[24px]"
+							frameId: activeFrameId,
+							customFramePng,
+							className: "w-full h-full"
 						})
 					})
 				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -14776,15 +15631,19 @@ function ProfileScreen({ participant, liked, voted, unreadCount, onBack, onToggl
 							className: "text-[13.5px] sm:text-[14px] text-[#fff6df] leading-relaxed",
 							children: participant.about
 						}),
-						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						isOwnProfile && participant.certificateIssued && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 							type: "button",
 							onClick: () => onOpenCertificate(participant),
-							className: "mt-3.5 min-h-[42px] px-4 rounded-full border border-[#f3c861]/40 bg-[#f3c861]/10 inline-flex items-center justify-center gap-2 text-[12.5px] font-semibold text-[#f5cf6e] hover:text-[#fff2be] active:scale-[0.98] cursor-pointer",
+							className: "mt-3.5 min-h-[42px] px-4 rounded-full border border-[#f3c861]/55 bg-[#f3c861]/12 inline-flex items-center justify-center gap-2 text-[12.5px] font-semibold text-[#ffe99e] hover:text-white active:scale-[0.98] cursor-pointer",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Award, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
-								"View Certificate (",
+								"View My Certificate (",
 								participant.certId,
 								")"
 							] })]
+						}),
+						isOwnProfile && !participant.certificateIssued && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "mt-3.5 inline-flex items-center justify-center gap-1.5 rounded-full border border-[#f3c861]/30 bg-[#140e06] px-4 py-2 text-[11.5px] font-medium text-[#d8c18a]",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Lock, { className: "w-3.5 h-3.5 text-[#f5cf6e] shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Your certificate is pending Admin issue" })]
 						})
 					]
 				})
@@ -14829,7 +15688,7 @@ function ProfileScreen({ participant, liked, voted, unreadCount, onBack, onToggl
 						/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 							type: "button",
 							onClick: handleVote,
-							className: `min-h-[46px] rounded-full px-3 flex items-center justify-center gap-1.5 text-[13.5px] font-bold cursor-pointer active:scale-[0.97] transition-all ${voted ? "gold-btn" : "gold-outline-btn"} ${pulseVote ? "scale-105" : ""}`,
+							className: `min-h-[46px] rounded-full px-3 flex items-center justify-center gap-1.5 text-[13.5px] font-bold cursor-pointer active:scale-[0.97] transition-all ${voted ? "gold-btn gold-shimmer-cta" : "gold-outline-btn"} ${pulseVote ? "scale-105" : ""}`,
 							children: voted ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Check, {
 								className: "w-4.5 h-4.5",
 								strokeWidth: 2.8
@@ -14879,6 +15738,7 @@ function VotingScreen({ participants, votedIds, unreadCount, onBack, onVote, onS
 	const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
 	const currentPage = Math.min(page, totalPages - 1);
 	const visible = filtered.slice(currentPage * pageSize, currentPage * pageSize + pageSize);
+	const totalVotesAll = import_react.useMemo(() => ranked.reduce((sum, p) => sum + p.votes, 0) || 1, [ranked]);
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		className: "min-h-full flex flex-col luxury-stage-bg gold-ribbon-wave screen-enter",
 		children: [
@@ -14908,7 +15768,7 @@ function VotingScreen({ participants, votedIds, unreadCount, onBack, onVote, onS
 				}), /* @__PURE__ */ import_jsx_runtime.jsx(SafeImage, {
 					src: "/assets/extracted/hero-voting-trophy.jpg",
 					alt: "Golden Voting Trophy",
-					className: "hidden sm:block w-24 h-24 object-contain mask-fade-edges shrink-0"
+					className: "hidden sm:block w-24 h-24 object-contain mask-fade-edges gold-float shrink-0"
 				})]
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
@@ -14929,9 +15789,9 @@ function VotingScreen({ participants, votedIds, unreadCount, onBack, onVote, onS
 				})
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-				className: "px-3.5 pb-4",
+				className: "px-3.5 pb-2.5",
 				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "gold-card-glow rounded-[22px] sm:rounded-full px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-2",
+					className: "gold-card-glow gold-border-aura rounded-[22px] sm:rounded-full px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-2",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "flex items-center gap-2 min-w-0",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Clock, { className: "w-5 h-5 text-[#f5cf6e] shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
@@ -14970,25 +15830,43 @@ function VotingScreen({ participants, votedIds, unreadCount, onBack, onVote, onS
 					})]
 				})
 			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "px-3.5 pb-3.5 flex items-center justify-center gap-2 flex-wrap",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+					className: "gold-card rounded-full px-3.5 py-1 text-[11px] font-semibold text-[#fce597] tabular-nums",
+					children: ["Total Votes: ", /* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+						className: "text-white",
+						children: formatVotes(totalVotesAll)
+					})]
+				}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+					className: "gold-card rounded-full px-3.5 py-1 text-[11px] font-semibold text-[#fce597] tabular-nums",
+					children: ["Your Votes: ", /* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+						className: "text-white",
+						children: votedIds.length
+					})]
+				})]
+			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				className: "px-3 grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1 content-start",
-				children: visible.map((p) => {
+				children: visible.map((p, idx) => {
 					const hasVoted = votedIds.includes(p.id);
+					const sharePct = Math.round(p.votes / totalVotesAll * 100);
 					return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "gold-card rounded-[18px] overflow-hidden grid grid-cols-12 items-stretch relative",
+						style: { animationDelay: `${idx * 55}ms` },
+						className: `stagger-in rounded-[20px] overflow-hidden grid grid-cols-12 items-stretch relative ${p.rank === 1 ? "gold-card-glow" : "gold-card"}`,
 						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 							type: "button",
 							onClick: () => onSelectParticipant(p.id),
-							className: "col-span-6 relative min-h-[168px] cursor-pointer group overflow-hidden",
+							className: "col-span-6 relative min-h-[176px] cursor-pointer group overflow-hidden",
 							children: [
 								/* @__PURE__ */ import_jsx_runtime.jsx(SafeImage, {
 									src: p.image,
 									alt: p.name,
 									className: "w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
 								}),
-								/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-									className: "absolute top-0 left-0 gold-btn px-2.5 py-1 rounded-br-xl text-[13px] font-extrabold tabular-nums",
-									children: ["#", p.rank]
+								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "absolute top-0 left-0 gold-btn px-2.5 py-1 rounded-br-xl text-[12.5px] font-extrabold tabular-nums",
+									children: p.rank === 1 ? "👑 #1" : `#${p.rank}`
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "absolute inset-y-0 right-0 w-10 bg-gradient-to-r from-transparent to-[#0d0904]" })
 							]
@@ -15001,18 +15879,40 @@ function VotingScreen({ participants, votedIds, unreadCount, onBack, onVote, onS
 									className: "text-[18px] font-bold text-white leading-tight font-serif hover:text-[#fce597] transition-colors cursor-pointer",
 									children: p.name
 								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "text-[10px] font-semibold text-[#e7d4a2] mt-0.5",
+									children: p.category
+								}),
 								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "mt-2.5 flex items-center gap-1.5 text-[15px] font-bold text-[#fff3d2] tabular-nums",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Heart, { className: "w-4.5 h-4.5 text-[#f7cf6a] fill-[#f7cf6a]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: formatVotes(p.votes) })]
+									className: "mt-2 flex items-center gap-1.5 text-[15px] font-bold text-[#fff3d2] tabular-nums",
+									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsx(Heart, { className: "w-4 h-4 text-[#f7cf6a] fill-[#f7cf6a]" }),
+										/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: formatVotes(p.votes) }),
+										/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+											className: "text-[10.5px] text-[#e7d4a2]",
+											children: [
+												"(",
+												sharePct,
+												"%)"
+											]
+										})
+									]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "w-full h-1.5 rounded-full bg-[#241b0c] overflow-hidden mt-1.5 border border-[#f3c861]/25",
+									children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "h-full rounded-full gold-shimmer-bar transition-all duration-500",
+										style: { width: `${Math.min(100, sharePct * 2.5)}%` }
+									})
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 									type: "button",
 									onClick: () => onVote(p.id),
-									className: `mt-3 w-full rounded-full py-2 px-3 text-[12px] font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-all ${hasVoted ? "bg-[#2a210c] border border-[#f5cf6e] text-[#ffe99e]" : "gold-btn"}`,
+									className: `mt-3 w-full min-h-[44px] rounded-full py-2 px-3 text-[12.5px] font-extrabold inline-flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition-all ${hasVoted ? "bg-[#2a210c] border border-[#f5cf6e] text-[#ffe99e]" : "gold-btn gold-shimmer-cta"}`,
 									children: hasVoted ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Check, {
-										className: "w-3.5 h-3.5",
+										className: "w-4 h-4",
 										strokeWidth: 3
-									}), "Voted"] }) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Vote, { className: "w-3.5 h-3.5" }), "Vote Now"] })
+									}), "Voted"] }) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Vote, { className: "w-4 h-4" }), "Vote Now"] })
 								})
 							]
 						})]
@@ -15853,18 +16753,42 @@ var PAYMENT_METHODS = [
 		bg: "bg-[#0b2957] text-[#7cc6ff]"
 	}
 ];
-function RegisterScreen({ onBack, onComplete }) {
+function RegisterScreen({ activeFrameId, customFramePng, onBack, onComplete }) {
 	const [fullName, setFullName] = import_react.useState("");
 	const [email, setEmail] = import_react.useState("");
 	const [phone, setPhone] = import_react.useState("");
 	const [city, setCity] = import_react.useState("");
 	const [age, setAge] = import_react.useState("");
+	const [height, setHeight] = import_react.useState("");
 	const [gender, setGender] = import_react.useState("");
 	const [category, setCategory] = import_react.useState("Model");
 	const [message, setMessage] = import_react.useState("");
 	const [paymentMethod, setPaymentMethod] = import_react.useState("Razorpay");
+	const [photoUrl, setPhotoUrl] = import_react.useState("");
 	const [error, setError] = import_react.useState("");
 	const [processing, setProcessing] = import_react.useState(false);
+	const photoInputRef = import_react.useRef(null);
+	const handlePhotoUpload = (e) => {
+		const file = e.target.files?.[0];
+		if (!file) return;
+		if (!file.type.startsWith("image/")) {
+			setError("Please select a valid image file (JPG, PNG, or WEBP).");
+			return;
+		}
+		if (file.size > 4194304) {
+			setError("Photo size must be under 4 MB.");
+			return;
+		}
+		const reader = new FileReader();
+		reader.onload = () => {
+			if (typeof reader.result === "string") {
+				setPhotoUrl(reader.result);
+				setError("");
+			}
+		};
+		reader.readAsDataURL(file);
+		e.target.value = "";
+	};
 	const handleSubmit = (e) => {
 		e.preventDefault();
 		if (!fullName.trim() || !email.trim() || !phone.trim() || !city.trim() || !age || !gender) {
@@ -15882,19 +16806,28 @@ function RegisterScreen({ onBack, onComplete }) {
 				phone: phone.trim(),
 				city: city.trim(),
 				age,
+				height: height.trim() || "5.7 ft",
 				gender,
 				category,
 				message: message.trim(),
 				paymentMethod,
-				certId
+				certId,
+				photoUrl: photoUrl || void 0
 			});
 		}, 900);
 	};
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-		className: "min-h-full flex flex-col luxury-stage-bg gold-ribbon-wave screen-enter pb-5",
+		className: "min-h-full flex flex-col luxury-stage-bg gold-ribbon-wave screen-enter pb-6",
 		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+				ref: photoInputRef,
+				type: "file",
+				accept: "image/*",
+				onChange: handlePhotoUpload,
+				className: "hidden"
+			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "sticky top-0 z-30 flex items-center justify-between px-3.5 safe-pt pb-2 bg-[#050402]/88 backdrop-blur-md border-b border-[#f3c861]/15",
+				className: "sticky top-0 z-30 flex items-center justify-between px-3.5 safe-pt pb-2 bg-[#050402]/90 backdrop-blur-xl border-b border-[#f3c861]/20",
 				children: [
 					/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 						type: "button",
@@ -15907,9 +16840,9 @@ function RegisterScreen({ onBack, onComplete }) {
 				]
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "px-3 pt-2 grid grid-cols-1 sm:grid-cols-12 gap-3 items-start flex-1",
+				className: "px-3 pt-3 grid grid-cols-1 sm:grid-cols-12 gap-3 items-start flex-1",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "hidden sm:flex sm:col-span-4 flex-col items-center text-center pt-2 sticky top-4",
+					className: "hidden sm:flex sm:col-span-4 flex-col items-center text-center pt-2 sticky top-20",
 					children: [
 						/* @__PURE__ */ import_jsx_runtime.jsx(SafeImage, {
 							src: "/assets/extracted/hero-queen-register.jpg",
@@ -15921,7 +16854,7 @@ function RegisterScreen({ onBack, onComplete }) {
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(SafeImage, {
 								src: "/assets/extracted/hero-trophy-register.jpg",
 								alt: "Golden Trophy",
-								className: "h-28 w-auto object-contain mask-fade-edges"
+								className: "h-28 w-auto object-contain mask-fade-edges gold-float"
 							}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
 								className: "gold-text-script text-[32px] leading-[0.88] text-left",
 								children: [
@@ -15957,6 +16890,53 @@ function RegisterScreen({ onBack, onComplete }) {
 					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "gold-card-glow rounded-[22px] p-3.5 sm:p-4 space-y-4",
 						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "gold-card rounded-2xl p-3.5 flex flex-col sm:flex-row items-center gap-4",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "w-[120px] h-[140px] shrink-0 pt-2",
+									children: photoUrl ? /* @__PURE__ */ import_jsx_runtime.jsx(ProfilePhotoFrame, {
+										src: photoUrl,
+										alt: "Uploaded participant photo",
+										frameId: activeFrameId,
+										customFramePng,
+										className: "w-full h-full"
+									}) : /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+										type: "button",
+										onClick: () => photoInputRef.current?.click(),
+										className: "w-full h-full rounded-2xl border-2 border-dashed border-[#f3c861]/70 bg-[#120d06] flex flex-col items-center justify-center gap-2 text-[#fce597] hover:border-[#fff0ba] active:scale-95 transition-all cursor-pointer",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Camera, { className: "w-7 h-7 text-[#f5cf6e]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "text-[11px] font-bold text-center px-2 leading-tight",
+											children: "Add Photo"
+										})]
+									})
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex-1 text-center sm:text-left min-w-0",
+									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+											className: "inline-flex items-center gap-1.5 gold-btn rounded-full px-3.5 py-1 text-[11px] font-bold mb-1.5",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx(Camera, { className: "w-3.5 h-3.5" }), "Profile & Certificate Photo"]
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+											className: "text-[12px] text-[#f2dfb0] leading-snug",
+											children: "Upload a clear portrait photo. This photo will appear on your official participant profile and issued certificate."
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+											className: "mt-2.5 flex flex-wrap items-center justify-center sm:justify-start gap-2",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+												type: "button",
+												onClick: () => photoInputRef.current?.click(),
+												className: "min-h-[40px] gold-outline-btn rounded-full px-4 py-1.5 text-[12px] font-bold inline-flex items-center gap-1.5 cursor-pointer active:scale-95",
+												children: [/* @__PURE__ */ import_jsx_runtime.jsx(Upload, { className: "w-3.5 h-3.5 text-[#f5cf6e]" }), photoUrl ? "Change Photo" : "Upload Photo"]
+											}), photoUrl && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+												type: "button",
+												onClick: () => setPhotoUrl(""),
+												className: "min-h-[40px] rounded-full border border-red-500/50 bg-red-950/40 px-3.5 py-1.5 text-[12px] font-semibold text-red-200 inline-flex items-center gap-1.5 cursor-pointer active:scale-95",
+												children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "w-3.5 h-3.5" }), "Remove"]
+											})]
+										})
+									]
+								})]
+							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "inline-flex items-center gap-2 gold-btn rounded-full px-4 py-1 text-[12px] font-bold mb-2.5",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx(User, { className: "w-3.5 h-3.5" }), "Personal Details *"]
@@ -15975,7 +16955,7 @@ function RegisterScreen({ onBack, onComplete }) {
 												value: fullName,
 												onChange: (e) => setFullName(e.target.value),
 												placeholder: "Enter your full name",
-												className: "w-full bg-transparent text-[12.5px] text-white placeholder:text-[#a8956a] focus:outline-none"
+												className: "w-full bg-transparent text-[13px] text-white placeholder:text-[#a8956a] focus:outline-none"
 											})]
 										})]
 									}),
@@ -15991,7 +16971,7 @@ function RegisterScreen({ onBack, onComplete }) {
 												value: email,
 												onChange: (e) => setEmail(e.target.value),
 												placeholder: "Enter your email address",
-												className: "w-full bg-transparent text-[12.5px] text-white placeholder:text-[#a8956a] focus:outline-none"
+												className: "w-full bg-transparent text-[13px] text-white placeholder:text-[#a8956a] focus:outline-none"
 											})]
 										})]
 									}),
@@ -16007,7 +16987,7 @@ function RegisterScreen({ onBack, onComplete }) {
 												value: phone,
 												onChange: (e) => setPhone(e.target.value),
 												placeholder: "Enter your mobile number",
-												className: "w-full bg-transparent text-[12.5px] text-white placeholder:text-[#a8956a] focus:outline-none tabular-nums"
+												className: "w-full bg-transparent text-[13px] text-white placeholder:text-[#a8956a] focus:outline-none tabular-nums"
 											})]
 										})]
 									}),
@@ -16022,8 +17002,8 @@ function RegisterScreen({ onBack, onComplete }) {
 												type: "text",
 												value: city,
 												onChange: (e) => setCity(e.target.value),
-												placeholder: "Enter your city",
-												className: "w-full bg-transparent text-[12.5px] text-white placeholder:text-[#a8956a] focus:outline-none"
+												placeholder: "e.g. New Delhi, India",
+												className: "w-full bg-transparent text-[13px] text-white placeholder:text-[#a8956a] focus:outline-none"
 											})]
 										})]
 									}),
@@ -16037,7 +17017,7 @@ function RegisterScreen({ onBack, onComplete }) {
 											}), /* @__PURE__ */ import_jsx_runtime.jsxs("select", {
 												value: age,
 												onChange: (e) => setAge(e.target.value),
-												className: "w-full bg-transparent text-[12.5px] text-white focus:outline-none cursor-pointer",
+												className: "w-full bg-transparent text-[13px] text-white focus:outline-none cursor-pointer",
 												children: [/* @__PURE__ */ import_jsx_runtime.jsx("option", {
 													value: "",
 													className: "bg-[#120d06]",
@@ -16058,6 +17038,22 @@ function RegisterScreen({ onBack, onComplete }) {
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
 										className: "gold-card rounded-xl px-3 py-2 flex items-center gap-2.5 focus-within:border-[#fff0ba]",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Ruler, { className: "w-4 h-4 text-[#f5cf6e] shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+											className: "flex-1 min-w-0",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+												className: "text-[10.5px] font-bold text-[#fce597]",
+												children: "Height (Optional)"
+											}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+												type: "text",
+												value: height,
+												onChange: (e) => setHeight(e.target.value),
+												placeholder: "e.g. 5.8 ft",
+												className: "w-full bg-transparent text-[13px] text-white placeholder:text-[#a8956a] focus:outline-none"
+											})]
+										})]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+										className: "sm:col-span-2 gold-card rounded-xl px-3 py-2 flex items-center gap-2.5 focus-within:border-[#fff0ba]",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsx(User, { className: "w-4 h-4 text-[#f5cf6e] shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 											className: "flex-1 min-w-0",
 											children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
@@ -16066,7 +17062,7 @@ function RegisterScreen({ onBack, onComplete }) {
 											}), /* @__PURE__ */ import_jsx_runtime.jsxs("select", {
 												value: gender,
 												onChange: (e) => setGender(e.target.value),
-												className: "w-full bg-transparent text-[12.5px] text-white focus:outline-none cursor-pointer",
+												className: "w-full bg-transparent text-[13px] text-white focus:outline-none cursor-pointer",
 												children: [/* @__PURE__ */ import_jsx_runtime.jsx("option", {
 													value: "",
 													className: "bg-[#120d06]",
@@ -16116,15 +17112,15 @@ function RegisterScreen({ onBack, onComplete }) {
 							})] }),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "inline-flex items-center gap-1.5 gold-btn rounded-full px-4 py-1 text-[12px] font-bold mb-2",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx(MessageCircle, { className: "w-3.5 h-3.5" }), "Additional Message (Optional)"]
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(MessageCircle, { className: "w-3.5 h-3.5" }), "About You / Bio (Optional)"]
 							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "gold-card rounded-xl p-2.5",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx("textarea", {
 									value: message,
 									onChange: (e) => setMessage(e.target.value.slice(0, 500)),
 									rows: 2,
-									placeholder: "Write your message here...",
-									className: "w-full bg-transparent text-[12.5px] text-white placeholder:text-[#a8956a] focus:outline-none resize-none"
+									placeholder: "Share your fashion journey or quote for your profile...",
+									className: "w-full bg-transparent text-[13px] text-white placeholder:text-[#a8956a] focus:outline-none resize-none"
 								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "text-right text-[10.5px] text-[#e3cb91] tabular-nums",
 									children: [message.length, " / 500"]
@@ -16161,6 +17157,13 @@ function RegisterScreen({ onBack, onComplete }) {
 									})]
 								})
 							] }),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "rounded-xl border border-[#f3c861]/35 bg-[#120d06]/90 px-3 py-2 text-[11.5px] text-[#f4e3b8] leading-snug",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+									className: "text-[#ffe599]",
+									children: "Certificate Notice:"
+								}), " Your official Certificate of Participation will be verified and issued by the COUTURE D'OR Admin after registration."]
+							}),
 							error && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 								className: "text-[12px] font-semibold text-red-300 bg-red-950/60 border border-red-500/50 rounded-xl px-3 py-2",
 								children: error
@@ -16168,7 +17171,7 @@ function RegisterScreen({ onBack, onComplete }) {
 							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 								type: "submit",
 								disabled: processing,
-								className: "w-full gold-btn rounded-full py-3.5 px-6 text-[15px] font-extrabold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70",
+								className: "w-full gold-btn gold-shimmer-cta rounded-full py-3.5 px-6 min-h-[50px] text-[15px] font-extrabold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70 active:scale-[0.99]",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Lock, { className: "w-4 h-4" }), processing ? "Processing Payment..." : "Pay & Register Now →"]
 							})
 						]
@@ -16182,15 +17185,15 @@ function RegisterScreen({ onBack, onComplete }) {
 					children: [
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "flex items-center justify-center gap-1.5 text-[11px] font-semibold text-[#fff1cc]",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, { className: "w-4 h-4 text-[#f5cf6e] shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Secure Payments" })]
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, { className: "w-4 h-4 text-[#f5cf6e] shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Secure" })]
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "flex items-center justify-center gap-1.5 text-[11px] font-semibold text-[#fff1cc]",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Lock, { className: "w-4 h-4 text-[#f5cf6e] shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Your Data is Safe" })]
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Lock, { className: "w-4 h-4 text-[#f5cf6e] shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Private" })]
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "flex items-center justify-center gap-1.5 text-[11px] font-semibold text-[#fff1cc]",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-4 h-4 text-[#f5cf6e] shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Trusted Event" })]
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-4 h-4 text-[#f5cf6e] shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Verified" })]
 						})
 					]
 				})
@@ -16198,23 +17201,445 @@ function RegisterScreen({ onBack, onComplete }) {
 		]
 	});
 }
+// src/components/CertificateDocument.tsx
+var BASE_W = 800;
+var BASE_H = 520;
+/**
+* Pixel-faithful responsive replica of the COUTURE D'OR horizontal gold-and-black
+* Certificate of Participation (IMG-20261227-WA0023_1).
+* Scales proportionally to fit 360px phones and wide desktops identically with zero clipping.
+*/
+function CertificateDocument({ name, category, location, certId, photoUrl, id }) {
+	const wrapperRef = import_react.useRef(null);
+	const [scale, setScale] = import_react.useState(1);
+	import_react.useEffect(() => {
+		const el = wrapperRef.current;
+		if (!el) return;
+		const update = () => {
+			const w = el.clientWidth;
+			if (w > 0) setScale(Math.min(1.15, w / BASE_W));
+		};
+		update();
+		const ro = new ResizeObserver(update);
+		ro.observe(el);
+		return () => ro.disconnect();
+	}, []);
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+		ref: wrapperRef,
+		className: "relative w-full overflow-hidden rounded-[16px] shadow-[0_0_34px_rgba(243,200,97,0.34)]",
+		style: { height: `${Math.round(BASE_H * scale)}px` },
+		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			id,
+			style: {
+				width: `${BASE_W}px`,
+				height: `${BASE_H}px`,
+				transform: `scale(${scale})`,
+				transformOrigin: "top left"
+			},
+			className: "relative overflow-hidden bg-[#0a0703] border-[4px] border-[#e6b34b] select-none",
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					"aria-hidden": "true",
+					className: "absolute inset-0",
+					style: { background: "radial-gradient(ellipse 68% 76% at 54% 55%, #fffdf7 0%, #f8edd5 48%, #e4c785 76%, #181004 96%, #050402 100%)" }
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+					viewBox: "0 0 800 520",
+					preserveAspectRatio: "none",
+					"aria-hidden": "true",
+					className: "absolute inset-0 w-full h-full pointer-events-none",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("defs", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("linearGradient", {
+							id: "cdRibbonGold",
+							x1: "0",
+							y1: "0",
+							x2: "1",
+							y2: "1",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+									offset: "0%",
+									stopColor: "#fff3bd"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+									offset: "42%",
+									stopColor: "#f0bd50"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+									offset: "100%",
+									stopColor: "#9c6b14"
+								})
+							]
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("linearGradient", {
+							id: "cdRibbonDark",
+							x1: "0",
+							y1: "0",
+							x2: "1",
+							y2: "1",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+								offset: "0%",
+								stopColor: "#1b1205"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("stop", {
+								offset: "100%",
+								stopColor: "#050402"
+							})]
+						})] }),
+						/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+							d: "M0,0 L800,0 L800,118 Q640,42 400,66 Q160,90 0,185 Z",
+							fill: "url(#cdRibbonDark)"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+							d: "M0,185 Q160,90 400,66 Q640,42 800,118 L800,104 Q640,28 400,52 Q160,76 0,168 Z",
+							fill: "url(#cdRibbonGold)"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+							d: "M0,0 L215,0 Q115,65 0,128 Z",
+							fill: "#120c04"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+							d: "M0,120 Q115,60 225,0",
+							fill: "none",
+							stroke: "url(#cdRibbonGold)",
+							strokeWidth: "5"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+							d: "M0,368 Q170,455 390,520 L0,520 Z",
+							fill: "url(#cdRibbonDark)"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+							d: "M0,358 Q175,445 415,520 L385,520 Q168,452 0,372 Z",
+							fill: "url(#cdRibbonGold)"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+							d: "M510,520 Q670,465 800,390 L800,520 Z",
+							fill: "url(#cdRibbonGold)",
+							fillOpacity: "0.22"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+							d: "M525,520 Q675,468 800,400",
+							fill: "none",
+							stroke: "url(#cdRibbonGold)",
+							strokeWidth: "4"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+							cx: "95",
+							cy: "70",
+							r: "2.2",
+							fill: "#fff2c2",
+							opacity: "0.8"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+							cx: "245",
+							cy: "36",
+							r: "1.8",
+							fill: "#f5cf6e",
+							opacity: "0.7"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+							cx: "570",
+							cy: "40",
+							r: "2.2",
+							fill: "#fff2c2",
+							opacity: "0.85"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+							cx: "670",
+							cy: "24",
+							r: "1.6",
+							fill: "#f5cf6e",
+							opacity: "0.7"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+							cx: "725",
+							cy: "72",
+							r: "2.4",
+							fill: "#fff2c2",
+							opacity: "0.9"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+							cx: "640",
+							cy: "84",
+							r: "1.5",
+							fill: "#f5cf6e",
+							opacity: "0.7"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+							x: "10",
+							y: "10",
+							width: "780",
+							height: "500",
+							rx: "12",
+							fill: "none",
+							stroke: "url(#cdRibbonGold)",
+							strokeWidth: "2.2"
+						})
+					]
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+					className: "absolute top-[22px] left-[28px] text-[24px] text-[#ffe9a8] leading-none drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]",
+					style: { fontFamily: "var(--font-script)" },
+					children: "Dream · Design · Shine"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "absolute top-[86px] left-[26px] w-[224px] h-[304px]",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "w-full h-full p-[5px] shadow-[0_10px_28px_rgba(0,0,0,0.55)]",
+						style: {
+							background: "linear-gradient(180deg, #fff5cc 0%, #e5ad3c 48%, #8f5f10 100%)",
+							clipPath: "polygon(24% 0%, 76% 0%, 100% 18%, 100% 82%, 76% 100%, 24% 100%, 0% 82%, 0% 18%)"
+						},
+						children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "w-full h-full overflow-hidden bg-[#160f05]",
+							style: { clipPath: "polygon(24% 0%, 76% 0%, 100% 18%, 100% 82%, 76% 100%, 24% 100%, 0% 82%, 0% 18%)" },
+							children: /* @__PURE__ */ import_jsx_runtime.jsx(SafeImage, {
+								src: photoUrl || "/assets/extracted/cert-portrait.jpg",
+								alt: name,
+								className: "w-full h-full object-cover object-top"
+							})
+						})
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "absolute -bottom-[14px] left-1/2 -translate-x-1/2 w-[238px] flex flex-col items-center",
+						children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "w-full py-[5px] px-4 text-center rounded-md border border-[#7c5008] shadow-[0_6px_16px_rgba(0,0,0,0.5)]",
+							style: { background: "linear-gradient(180deg, #fff1b8 0%, #f1be4f 50%, #c98c20 100%)" },
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "text-[28px] leading-none text-[#1c1204]",
+								style: { fontFamily: "var(--font-script)" },
+								children: "Participant"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "flex items-center justify-center gap-1 mt-[2px]",
+								children: [
+									0,
+									1,
+									2,
+									3,
+									4
+								].map((s) => /* @__PURE__ */ import_jsx_runtime.jsx(Star, { className: "w-[11px] h-[11px] fill-[#1c1204] text-[#1c1204]" }, s))
+							})]
+						})
+					})]
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "absolute bottom-[20px] left-[28px] flex items-center gap-1.5 rounded-full bg-[#0d0904] border-[1.5px] border-[#f2c156] px-4 py-1.5 shadow-[0_4px_12px_rgba(0,0,0,0.55)]",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(MapPin, { className: "w-[14px] h-[14px] text-[#f5cf6e] shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						className: "text-[12.5px] font-bold text-[#fff4d4] whitespace-nowrap",
+						children: location || "New Delhi, India"
+					})]
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "absolute top-[14px] left-[256px] w-[420px] flex flex-col items-center text-center",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx(CrownMark, { className: "w-[62px] h-[30px] -mb-1" }),
+						/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+							className: "text-[36px] font-extrabold tracking-[0.06em] leading-none drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]",
+							style: {
+								fontFamily: "var(--font-display)",
+								background: "linear-gradient(180deg, #fff8d6 0%, #f5cf6e 50%, #c98b1e 100%)",
+								WebkitBackgroundClip: "text",
+								backgroundClip: "text",
+								color: "transparent"
+							},
+							children: "COUTURE D'OR"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-center gap-2 mt-1 w-[310px]",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "flex-1 h-[1px] bg-[#f3c861]" }),
+								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "text-[9.5px] font-bold tracking-[0.24em] text-[#fce9b5] whitespace-nowrap",
+									children: "FASHION · TALENT · EXCELLENCE"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "flex-1 h-[1px] bg-[#f3c861]" })
+							]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "mt-3 relative px-10 py-[7px] rounded-md border-[1.5px] border-[#8b5d10] shadow-[0_6px_18px_rgba(0,0,0,0.38)]",
+							style: { background: "linear-gradient(180deg, #fff1ba 0%, #f2c052 50%, #c98b1e 100%)" },
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									"aria-hidden": "true",
+									className: "absolute -left-[18px] top-[7px] w-[20px] h-[44px] -z-10",
+									style: {
+										background: "linear-gradient(180deg, #e0a733, #8f5d0f)",
+										clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%, 35% 50%)"
+									}
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									"aria-hidden": "true",
+									className: "absolute -right-[18px] top-[7px] w-[20px] h-[44px] -z-10",
+									style: {
+										background: "linear-gradient(180deg, #e0a733, #8f5d0f)",
+										clipPath: "polygon(0 0, 100% 0, 65% 50%, 100% 100%, 0 100%)"
+									}
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "text-[28px] font-extrabold tracking-[0.06em] text-[#170f04] leading-none",
+									style: { fontFamily: "var(--font-display)" },
+									children: "CERTIFICATE"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "text-[11px] font-extrabold tracking-[0.2em] text-[#261905] mt-[2px]",
+									children: "★ OF PARTICIPATION ★"
+								})
+							]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "mt-3 text-[15px] italic font-serif text-[#2c1e08]",
+							children: "This is to certify that"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-[54px] leading-[1.02] text-[#120b03] mt-0.5 max-w-[410px] truncate px-2",
+							style: { fontFamily: "var(--font-script)" },
+							children: name || "Participant Name"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-center gap-2 w-[340px] my-1",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "flex-1 h-[1.5px] bg-gradient-to-r from-transparent to-[#c8932c]" }),
+								/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "w-2.5 h-2.5 rotate-45 bg-[#f5cf6e] border border-[#8f5d10]" }),
+								/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "flex-1 h-[1.5px] bg-gradient-to-l from-transparent to-[#c8932c]" })
+							]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+							className: "text-[13.5px] leading-snug text-[#231706] font-semibold max-w-[350px]",
+							children: [
+								"has successfully participated in the",
+								" ",
+								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "text-[#96610c] font-extrabold",
+									children: "COUTURE D'OR Fashion Event"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("br", {}),
+								"as a"
+							]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "mt-1.5 flex items-center justify-center gap-2.5",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx(LaurelSide, { className: "w-[24px] h-[42px]" }),
+								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "bg-[#0e0903] border-[2px] border-[#e8b449] text-[#ffe599] font-serif italic font-bold text-[21px] px-10 py-1 rounded-md shadow-md whitespace-nowrap",
+									children: category || "Model"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx(LaurelSide, {
+									flip: true,
+									className: "w-[24px] h-[42px]"
+								})
+							]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+							className: "mt-2 text-[12.5px] italic font-serif text-[#2a1d08] max-w-[320px] leading-snug",
+							children: [
+								"and has showcased exceptional talent,",
+								/* @__PURE__ */ import_jsx_runtime.jsx("br", {}),
+								"creativity and passion for fashion."
+							]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "w-full max-w-[400px] grid grid-cols-3 items-end gap-3 mt-2.5",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "text-center",
+									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+											className: "text-[26px] leading-none text-[#160f04]",
+											style: { fontFamily: "var(--font-script)" },
+											children: "Mehta"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "h-[1.5px] bg-[#2a1c08] my-1" }),
+										/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+											className: "text-[11px] font-extrabold text-[#160f04]",
+											children: "Organizer"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+											className: "text-[9px] font-semibold text-[#473414]",
+											children: "COUTURE D'OR"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+											className: "text-[8.5px] text-[#5e451b]",
+											children: "Fashion Event"
+										})
+									]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "flex justify-center",
+									children: /* @__PURE__ */ import_jsx_runtime.jsx(SafeImage, {
+										src: "/assets/extracted/cert-seal.jpg",
+										alt: "Official Gold Seal",
+										className: "w-[74px] h-[74px] object-contain rounded-full shadow-[0_4px_14px_rgba(0,0,0,0.45)]"
+									})
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "text-center",
+									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+											className: "text-[26px] leading-none text-[#160f04]",
+											style: { fontFamily: "var(--font-script)" },
+											children: "A. Arora"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "h-[1.5px] bg-[#2a1c08] my-1" }),
+										/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+											className: "text-[11px] font-extrabold text-[#160f04]",
+											children: "Event Director"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+											className: "text-[9px] font-semibold text-[#473414]",
+											children: "COUTURE D'OR"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+											className: "text-[8.5px] text-[#5e451b]",
+											children: "\xA0"
+										})
+									]
+								})
+							]
+						})
+					]
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx(SafeImage, {
+					src: "/assets/extracted/cert-statue.jpg",
+					alt: "Golden Couture Statue",
+					className: "pointer-events-none absolute top-[46px] right-[8px] w-[142px] h-[318px] object-contain mix-blend-multiply opacity-95"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "absolute bottom-[18px] right-[24px] flex flex-col items-center",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx(QrCodeSvg, {
+							value: certId || "CD-2026-001",
+							className: "w-[78px] h-[78px] border-[2px] border-[#c8932c] shadow-md"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "text-[10px] font-bold text-[#2b1e0a] mt-1 leading-none",
+							children: "Certificate ID"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "text-[11.5px] font-extrabold text-[#120b03] tabular-nums leading-tight",
+							children: certId || "CD-2026-001"
+						})
+					]
+				})
+			]
+		})
+	});
+}
 // src/components/screens/CertificateScreen.tsx
-function CertificateScreen({ defaultName, defaultCategory, defaultCertId, unreadCount, onOpenMenu, onNavigate, onOpenNotifications, onToast }) {
-	const [name, setName] = import_react.useState(defaultName);
-	const [category, setCategory] = import_react.useState(defaultCategory);
+function CertificateScreen({ ownParticipant, unreadCount, onOpenMenu, onNavigate, onOpenNotifications, onToast }) {
 	const [copied, setCopied] = import_react.useState(false);
+	const [fullscreenOpen, setFullscreenOpen] = import_react.useState(false);
+	const isIssued = Boolean(ownParticipant.certificateIssued);
+	const certLocation = ownParticipant.certificateLocation || ownParticipant.city || "New Delhi, India";
+	const certPhoto = ownParticipant.certificatePhoto || ownParticipant.image;
 	const handlePrint = () => {
 		window.print();
 	};
 	const handleShare = async () => {
-		const shareText = `Official COUTURE D'OR Certificate of Participation for ${name} (${category}) — ID: ${defaultCertId}`;
+		const shareText = `Official COUTURE D'OR Certificate of Participation for ${ownParticipant.name} (${ownParticipant.category}) — ID: ${ownParticipant.certId}`;
 		try {
 			await navigator.clipboard.writeText(shareText);
 			setCopied(true);
-			onToast("Certificate link details copied to clipboard!");
+			onToast("Certificate details copied to clipboard!");
 			window.setTimeout(() => setCopied(false), 2e3);
 		} catch {
-			onToast(`Certificate ID: ${defaultCertId}`);
+			onToast(`Certificate ID: ${ownParticipant.certId}`);
 		}
 	};
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -16235,307 +17660,172 @@ function CertificateScreen({ defaultName, defaultCategory, defaultCertId, unread
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx(Award, { className: "w-7 h-7 text-[#f5cf6e]" }), /* @__PURE__ */ import_jsx_runtime.jsx("h1", {
 						className: "gold-text text-[26px] sm:text-[32px] font-bold tracking-[0.05em]",
 						style: { fontFamily: "var(--font-display)" },
-						children: "Certificate"
+						children: "My Certificate"
 					})]
 				}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 					className: "text-[12.5px] italic text-[#f5e3b3] font-serif",
-					children: "Preview, personalize & print your official Couture D'Or certificate"
+					children: "Private participant certificate — issued & verified exclusively by Admin"
 				})]
 			}),
-			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-				className: "px-3.5 pb-4",
+			!isIssued ? /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "px-4 py-6 flex-1 flex items-center justify-center",
 				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					id: "printable-certificate",
-					className: "cert-parchment relative w-full rounded-[20px] border-[3px] border-[#e6b34b] shadow-[0_0_32px_rgba(243,200,97,0.32)] overflow-hidden p-4 sm:p-5 text-[#1b1205]",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "pointer-events-none absolute inset-1.5 border border-[#c8932c]/70 rounded-[14px]" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "relative z-10 flex flex-col sm:grid sm:grid-cols-12 gap-4 sm:gap-3 items-center sm:items-stretch",
+					className: "gold-card-glow rounded-[26px] p-6 max-w-md w-full text-center space-y-4",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "w-20 h-20 rounded-full bg-[#1a1206] border-2 border-[#f5cf6e]/70 flex items-center justify-center mx-auto shadow-[0_0_28px_rgba(243,200,97,0.3)]",
+							children: /* @__PURE__ */ import_jsx_runtime.jsx(Lock, { className: "w-9 h-9 text-[#f5cf6e]" })
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
+							/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: "inline-flex items-center gap-1.5 gold-outline-btn rounded-full px-3.5 py-1 text-[11px] font-bold text-[#ffe89e] mb-2",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, { className: "w-3.5 h-3.5" }), "Protected Access"]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+								className: "gold-text text-[22px] font-bold",
+								style: { fontFamily: "var(--font-display)" },
+								children: "Certificate Not Issued Yet"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+								className: "text-[13px] text-[#f2dfb0] mt-2 leading-relaxed",
+								children: [
+									"Hello ",
+									/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+										className: "text-white",
+										children: ownParticipant.name
+									}),
+									"! Your official Certificate of Participation (",
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "tabular-nums text-[#ffe99e]",
+										children: ownParticipant.certId
+									}),
+									") is awaiting approval and issuance by the COUTURE D'OR Admin."
+								]
+							})
+						] }),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "gold-card rounded-xl p-3 text-[11.5px] text-[#e7d4a2] text-left space-y-1",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("div", { children: "• Only you can view your own issued certificate." }),
+								/* @__PURE__ */ import_jsx_runtime.jsx("div", { children: "• Other participants' certificates are strictly private." }),
+								/* @__PURE__ */ import_jsx_runtime.jsx("div", { children: "• Admin controls photo, name, location & issue status." })
+							]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							onClick: () => onNavigate("admin"),
+							className: "w-full min-h-[44px] gold-outline-btn rounded-full px-5 py-2.5 text-[12.5px] font-bold cursor-pointer active:scale-95",
+							children: "Admin Panel: Issue Certificate →"
+						})
+					]
+				})
+			}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "px-3.5 pb-4 flex-1 space-y-3.5",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex items-center justify-between gap-2 px-1",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[#ffe99e]",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, { className: "w-4 h-4 text-[#f5cf6e]" }),
+								"Issued to ",
+								ownParticipant.name
+							]
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: () => setFullscreenOpen(true),
+							className: "inline-flex items-center gap-1 text-[11.5px] font-bold text-[#fce597] hover:text-white cursor-pointer",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(ZoomIn, { className: "w-3.5 h-3.5" }), "Full View"]
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx(CertificateDocument, {
+						id: "printable-certificate",
+						name: ownParticipant.name,
+						category: ownParticipant.category,
+						location: certLocation,
+						certId: ownParticipant.certId,
+						photoUrl: certPhoto
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "gold-card rounded-2xl p-4 space-y-3",
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "sm:hidden text-center w-full pt-1",
-								children: [
-									/* @__PURE__ */ import_jsx_runtime.jsx(CrownMark, { className: "w-12 h-6 mx-auto -mb-0.5" }),
-									/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-										className: "text-[22px] font-extrabold tracking-[0.06em] text-[#b47c18] leading-none",
-										style: { fontFamily: "var(--font-display)" },
-										children: "COUTURE D'OR"
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-										className: "text-[8.5px] font-bold tracking-[0.24em] text-[#5c4316] mt-1",
-										children: "FASHION · TALENT · EXCELLENCE"
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "mt-2.5 gold-btn rounded-md px-5 py-1.5 shadow-md inline-block",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-											className: "text-[15px] font-extrabold tracking-[0.06em] leading-none",
-											style: { fontFamily: "var(--font-display)" },
-											children: "CERTIFICATE"
-										}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-											className: "text-[8.5px] font-bold tracking-[0.18em] mt-0.5",
-											children: "★ OF PARTICIPATION ★"
-										})]
-									})
-								]
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "sm:col-span-4 flex flex-col items-center justify-between",
-								children: [
-									/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-										className: "hidden sm:block gold-text-script text-[20px] leading-none self-start -mt-1",
-										children: "Dream · Design · Shine"
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "relative w-[132px] sm:w-full sm:max-w-[175px]",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-											className: "p-[3px] rounded-xl bg-gradient-to-b from-[#fff2be] via-[#e2aa3d] to-[#9b6a15] shadow-lg",
-											children: /* @__PURE__ */ import_jsx_runtime.jsx(SafeImage, {
-												src: "/assets/extracted/cert-portrait.jpg",
-												alt: name,
-												className: "w-full aspect-[3/3.6] sm:aspect-[3/3.9] object-cover object-top rounded-lg"
-											})
-										}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-											className: "gold-btn rounded-full px-3 py-1 text-center -mt-3.5 mx-auto w-[92%] relative z-10 shadow-md",
-											children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-												className: "font-serif italic font-bold text-[13px] sm:text-[15px] leading-tight",
-												children: "Participant"
-											}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-												className: "flex items-center justify-center gap-0.5 text-[#160e02]",
-												children: [
-													0,
-													1,
-													2,
-													3,
-													4
-												].map((s) => /* @__PURE__ */ import_jsx_runtime.jsx(Star, { className: "w-2.5 h-2.5 fill-[#160e02]" }, s))
-											})]
-										})]
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "mt-3 sm:self-start gold-card rounded-full px-3 py-1 inline-flex items-center gap-1 text-[10px] font-semibold text-[#fff1ca]",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx(MapPin, { className: "w-3 h-3 text-[#f5cf6e]" }), "New Delhi, India"]
-									})
-								]
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "sm:col-span-6 flex flex-col items-center text-center justify-between w-full",
-								children: [
-									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "hidden sm:block",
-										children: [
-											/* @__PURE__ */ import_jsx_runtime.jsx(CrownMark, { className: "w-12 h-6 mx-auto -mb-0.5" }),
-											/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-												className: "text-[26px] font-extrabold tracking-[0.06em] text-[#b47c18] leading-none",
-												style: { fontFamily: "var(--font-display)" },
-												children: "COUTURE D'OR"
-											}),
-											/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-												className: "text-[8.5px] font-bold tracking-[0.26em] text-[#5c4316] mt-1",
-												children: "FASHION · TALENT · EXCELLENCE"
-											}),
-											/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-												className: "mt-2.5 gold-btn rounded-md px-5 py-1.5 shadow-md",
-												children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-													className: "text-[18px] font-extrabold tracking-[0.06em] leading-none",
-													style: { fontFamily: "var(--font-display)" },
-													children: "CERTIFICATE"
-												}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-													className: "text-[8.5px] font-bold tracking-[0.2em] mt-0.5",
-													children: "★ OF PARTICIPATION ★"
-												})]
-											})
-										]
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "my-1 sm:my-2",
-										children: [
-											/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-												className: "text-[12px] sm:text-[11px] italic font-serif text-[#4d3914]",
-												children: "This is to certify that"
-											}),
-											/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-												className: "text-[36px] sm:text-[42px] leading-[1.08] text-[#140d04] mt-0.5 break-words",
-												style: { fontFamily: "var(--font-script)" },
-												children: name || "Participant Name"
-											}),
-											/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "h-[1.5px] w-44 mx-auto bg-gradient-to-r from-transparent via-[#c8932c] to-transparent my-1.5" }),
-											/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-												className: "text-[11.5px] sm:text-[10.5px] leading-snug text-[#2f220b] max-w-[270px] mx-auto font-medium",
-												children: [
-													"has successfully participated in the",
-													" ",
-													/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
-														className: "text-[#9a6710]",
-														children: "COUTURE D'OR Fashion Event"
-													}),
-													" as a"
-												]
-											}),
-											/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-												className: "mt-2 inline-flex items-center gap-2",
-												children: [
-													/* @__PURE__ */ import_jsx_runtime.jsx(LaurelSide, { className: "w-4 h-7" }),
-													/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-														className: "bg-[#140e06] border border-[#e2aa3d] text-[#ffe599] font-serif italic font-bold text-[14px] px-6 py-0.5 rounded-md",
-														children: category
-													}),
-													/* @__PURE__ */ import_jsx_runtime.jsx(LaurelSide, {
-														flip: true,
-														className: "w-4 h-7"
-													})
-												]
-											}),
-											/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-												className: "text-[10.5px] italic text-[#3c2b0e] mt-1.5 max-w-[260px] mx-auto",
-												children: "and has showcased exceptional talent, creativity and passion for fashion."
-											})
-										]
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "w-full grid grid-cols-3 items-end gap-2 mt-2",
-										children: [
-											/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-												className: "text-center",
-												children: [
-													/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-														className: "text-[18px] leading-none text-[#1f1608]",
-														style: { fontFamily: "var(--font-script)" },
-														children: "Mehta"
-													}),
-													/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "h-[1px] bg-[#3b2b10] mt-0.5 mb-0.5" }),
-													/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-														className: "text-[9px] font-bold text-[#1d1407]",
-														children: "Organizer"
-													}),
-													/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-														className: "text-[7.5px] text-[#56411d]",
-														children: "COUTURE D'OR"
-													})
-												]
-											}),
-											/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-												className: "flex justify-center",
-												children: /* @__PURE__ */ import_jsx_runtime.jsx(SafeImage, {
-													src: "/assets/extracted/cert-seal.jpg",
-													alt: "Official Gold Seal",
-													className: "w-13 h-13 sm:w-14 sm:h-14 object-contain rounded-full shadow-md"
-												})
-											}),
-											/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-												className: "text-center",
-												children: [
-													/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-														className: "text-[18px] leading-none text-[#1f1608]",
-														style: { fontFamily: "var(--font-script)" },
-														children: "A. Arora"
-													}),
-													/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "h-[1px] bg-[#3b2b10] mt-0.5 mb-0.5" }),
-													/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-														className: "text-[9px] font-bold text-[#1d1407]",
-														children: "Event Director"
-													}),
-													/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-														className: "text-[7.5px] text-[#56411d]",
-														children: "COUTURE D'OR"
-													})
-												]
-											})
-										]
-									})
-								]
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "sm:col-span-2 flex sm:flex-col items-center justify-center sm:justify-between gap-3 pt-1 sm:pt-0",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx(SafeImage, {
-									src: "/assets/extracted/cert-statue.jpg",
-									alt: "Golden Couture Statue",
-									className: "hidden sm:block w-full max-h-[195px] object-contain"
+								className: "grid grid-cols-2 gap-2 text-[12px]",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "rounded-xl bg-[#0e0a05] border border-[#f3c861]/25 p-2.5",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "text-[10px] text-[#d5be87] uppercase tracking-wider",
+										children: "Holder"
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "font-bold text-white truncate mt-0.5",
+										children: ownParticipant.name
+									})]
 								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "flex items-center sm:flex-col gap-2 sm:gap-0",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx(QrCodeSvg, {
-										value: defaultCertId,
-										className: "w-16 h-16 shadow-sm border border-[#c8932c]/40"
-									}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "text-left sm:text-center",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-											className: "text-[9px] sm:text-[7.5px] font-bold text-[#2b1e0a] sm:mt-1 whitespace-nowrap",
-											children: "Certificate ID"
-										}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-											className: "text-[11px] sm:text-[8.5px] font-extrabold text-[#140d04] tabular-nums whitespace-nowrap",
-											children: defaultCertId
-										})]
+									className: "rounded-xl bg-[#0e0a05] border border-[#f3c861]/25 p-2.5",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "text-[10px] text-[#d5be87] uppercase tracking-wider",
+										children: "Location"
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "font-bold text-white truncate mt-0.5",
+										children: certLocation
 									})]
 								})]
-							})
-						]
-					})]
-				})
-			}),
-			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-				className: "px-3.5 pb-4 flex-1",
-				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "gold-card rounded-2xl p-4 space-y-3",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "grid grid-cols-1 sm:grid-cols-2 gap-3",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
-							className: "block",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "text-[12px] font-bold text-[#fce597]",
-								children: "Participant Name"
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
-								type: "text",
-								value: name,
-								onChange: (e) => setName(e.target.value),
-								className: "mt-1 w-full rounded-xl bg-[#0c0803] border border-[#f3c861]/50 px-3.5 py-2.5 text-white focus:outline-none focus:border-[#fff0ba]"
-							})]
-						}), /* @__PURE__ */ import_jsx_runtime.jsxs("label", {
-							className: "block",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "text-[12px] font-bold text-[#fce597]",
-								children: "Category Role"
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("select", {
-								value: category,
-								onChange: (e) => setCategory(e.target.value),
-								className: "mt-1 w-full rounded-xl bg-[#0c0803] border border-[#f3c861]/50 px-3.5 py-2.5 text-white focus:outline-none focus:border-[#fff0ba] cursor-pointer",
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "grid grid-cols-3 gap-2",
 								children: [
-									"Model",
-									"Fashion Designer",
-									"Fashion",
-									"Talent",
-									"Winner"
-								].map((c) => /* @__PURE__ */ import_jsx_runtime.jsx("option", {
-									value: c,
-									className: "bg-[#120d06]",
-									children: c
-								}, c))
-							})]
-						})]
-					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "grid grid-cols-3 gap-2",
-						children: [
-							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-								type: "button",
-								onClick: handlePrint,
-								className: "gold-btn rounded-full py-2.5 min-h-[44px] px-2 text-[12px] font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer active:scale-95",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Download, { className: "w-4 h-4 shrink-0" }), "Save PDF"]
+									/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+										type: "button",
+										onClick: handlePrint,
+										className: "gold-btn gold-shimmer-cta rounded-full py-2.5 min-h-[44px] px-2 text-[12px] font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer active:scale-95",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Download, { className: "w-4 h-4 shrink-0" }), "Save PDF"]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+										type: "button",
+										onClick: handlePrint,
+										className: "gold-outline-btn rounded-full py-2.5 min-h-[44px] px-2 text-[12px] font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer active:scale-95",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Printer, { className: "w-4 h-4 text-[#f5cf6e] shrink-0" }), "Print"]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+										type: "button",
+										onClick: handleShare,
+										className: "gold-outline-btn rounded-full py-2.5 min-h-[44px] px-2 text-[12px] font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer active:scale-95",
+										children: [copied ? /* @__PURE__ */ import_jsx_runtime.jsx(Check, { className: "w-4 h-4 text-[#f5cf6e] shrink-0" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Share2, { className: "w-4 h-4 text-[#f5cf6e] shrink-0" }), copied ? "Copied" : "Share"]
+									})
+								]
 							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-								type: "button",
-								onClick: handlePrint,
-								className: "gold-outline-btn rounded-full py-2.5 min-h-[44px] px-2 text-[12px] font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer active:scale-95",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Printer, { className: "w-4 h-4 text-[#f5cf6e] shrink-0" }), "Print"]
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-								type: "button",
-								onClick: handleShare,
-								className: "gold-outline-btn rounded-full py-2.5 min-h-[44px] px-2 text-[12px] font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer active:scale-95",
-								children: [copied ? /* @__PURE__ */ import_jsx_runtime.jsx(Check, { className: "w-4 h-4 text-[#f5cf6e] shrink-0" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Share2, { className: "w-4 h-4 text-[#f5cf6e] shrink-0" }), copied ? "Copied" : "Share"]
+							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+								className: "text-[11px] text-center text-[#c9b482]",
+								children: "Need changes to your name, photo, or location? Please contact the COUTURE D'OR Admin."
 							})
 						]
-					})]
-				})
+					})
+				]
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx(BottomNav, {
 				active: "certificate",
 				onNavigate
+			}),
+			fullscreenOpen && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex flex-col items-center justify-center p-3",
+				onClick: () => setFullscreenOpen(false),
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+					type: "button",
+					onClick: () => setFullscreenOpen(false),
+					"aria-label": "Close full view",
+					className: "self-end mb-3 w-10 h-10 rounded-full bg-black/80 border border-[#f5cf6e] text-[#fce597] flex items-center justify-center cursor-pointer",
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-5 h-5" })
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "w-full max-w-[820px]",
+					onClick: (e) => e.stopPropagation(),
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(CertificateDocument, {
+						name: ownParticipant.name,
+						category: ownParticipant.category,
+						location: certLocation,
+						certId: ownParticipant.certId,
+						photoUrl: certPhoto
+					})
+				})]
 			})
 		]
 	});
@@ -17239,7 +18529,7 @@ var runwayAudio = new RunwayAudioEngine();
 var TABS = [
 	{
 		id: "All Videos",
-		label: "All Videos",
+		label: "All Reels",
 		icon: Clapperboard
 	},
 	{
@@ -17249,32 +18539,32 @@ var TABS = [
 	},
 	{
 		id: "Event Highlights",
-		label: "Event Highlights",
+		label: "Highlights",
 		icon: Trophy
 	},
 	{
 		id: "Behind The Scenes",
-		label: "Behind The Scenes",
+		label: "Backstage",
 		icon: Star
 	}
 ];
-function VideosScreen({ unreadCount, onOpenMenu, onNavigate, onOpenNotifications }) {
+function VideosScreen({ unreadCount, adminTracks, onOpenMenu, onNavigate, onOpenNotifications }) {
 	const [activeTab, setActiveTab] = import_react.useState("All Videos");
 	const [playing, setPlaying] = import_react.useState(null);
 	const [isPlayingMedia, setIsPlayingMedia] = import_react.useState(false);
-	const [progress, setProgress] = import_react.useState(18);
+	const [progress, setProgress] = import_react.useState(14);
+	const [showCenterIcon, setShowCenterIcon] = import_react.useState(false);
+	const [musicSheetOpen, setMusicSheetOpen] = import_react.useState(false);
 	const [selectedTrackId, setSelectedTrackId] = import_react.useState(RUNWAY_TRACKS[0].id);
-	const [customTrack, setCustomTrack] = import_react.useState(null);
 	const [isPreviewingMusic, setIsPreviewingMusic] = import_react.useState(false);
 	const [volume, setVolume] = import_react.useState(.55);
 	const [isMuted, setIsMuted] = import_react.useState(false);
-	const fileInputRef = import_react.useRef(null);
-	const activeTrack = RUNWAY_TRACKS.find((t) => t.id === selectedTrackId);
+	const builtinTrack = RUNWAY_TRACKS.find((t) => t.id === selectedTrackId);
+	const selectedAdminTrack = adminTracks.find((t) => t.id === selectedTrackId);
 	const visible = import_react.useMemo(() => activeTab === "All Videos" ? VIDEOS : VIDEOS.filter((v) => v.category === activeTab), [activeTab]);
 	import_react.useEffect(() => {
 		return () => {
 			runwayAudio.stop();
-			if (customTrack?.url) URL.revokeObjectURL(customTrack.url);
 		};
 	}, []);
 	import_react.useEffect(() => {
@@ -17283,18 +18573,18 @@ function VideosScreen({ unreadCount, onOpenMenu, onNavigate, onOpenNotifications
 	import_react.useEffect(() => {
 		if (!playing || !isPlayingMedia) return;
 		const id = window.setInterval(() => {
-			setProgress((prev) => prev >= 100 ? 0 : prev + .6);
+			setProgress((prev) => prev >= 100 ? 0 : prev + .55);
 		}, 250);
 		return () => window.clearInterval(id);
 	}, [playing, isPlayingMedia]);
-	const startMusic = (trackId, customOverride) => {
+	const startMusic = (trackId) => {
 		if (trackId === "none") {
 			runwayAudio.stop();
 			return;
 		}
-		if (trackId === "custom") {
-			const target = customOverride ?? customTrack;
-			if (target) runwayAudio.playCustomUrl(target.url);
+		const adminFound = adminTracks.find((t) => t.id === trackId);
+		if (adminFound) {
+			runwayAudio.playCustomUrl(adminFound.url);
 			return;
 		}
 		const found = RUNWAY_TRACKS.find((t) => t.id === trackId);
@@ -17307,8 +18597,7 @@ function VideosScreen({ unreadCount, onOpenMenu, onNavigate, onOpenNotifications
 			setIsPreviewingMusic(false);
 			return;
 		}
-		if (playing && isPlayingMedia) startMusic(trackId);
-		else if (isPreviewingMusic) startMusic(trackId);
+		if (playing && isPlayingMedia || isPreviewingMusic) startMusic(trackId);
 	};
 	const handleToggleMusicBar = () => {
 		if (isPreviewingMusic) {
@@ -17316,44 +18605,32 @@ function VideosScreen({ unreadCount, onOpenMenu, onNavigate, onOpenNotifications
 			setIsPreviewingMusic(false);
 		} else {
 			if (selectedTrackId === "none") {
-				setSelectedTrackId(RUNWAY_TRACKS[0].id);
-				startMusic(RUNWAY_TRACKS[0].id);
+				const nextId = adminTracks[0]?.id || RUNWAY_TRACKS[0].id;
+				setSelectedTrackId(nextId);
+				startMusic(nextId);
 			} else startMusic(selectedTrackId);
 			setIsPreviewingMusic(true);
 		}
 	};
-	const handleUploadCustomMusic = (e) => {
-		const file = e.target.files?.[0];
-		if (!file) return;
-		if (customTrack?.url) URL.revokeObjectURL(customTrack.url);
-		const url = URL.createObjectURL(file);
-		const nextCustom = {
-			name: file.name.replace(/\.[^/.]+$/, ""),
-			url
-		};
-		setCustomTrack(nextCustom);
-		setSelectedTrackId("custom");
-		if (playing && isPlayingMedia) startMusic("custom", nextCustom);
-		else {
-			startMusic("custom", nextCustom);
-			setIsPreviewingMusic(true);
-		}
-		e.target.value = "";
-	};
 	const handleOpenVideo = (vid) => {
 		setPlaying(vid);
-		setProgress(12);
+		setProgress(8);
 		setIsPlayingMedia(true);
 		setIsPreviewingMusic(false);
+		setMusicSheetOpen(false);
+		setShowCenterIcon(false);
 		if (selectedTrackId !== "none") startMusic(selectedTrackId);
 	};
 	const handleCloseVideo = () => {
 		setPlaying(null);
 		setIsPlayingMedia(false);
+		setMusicSheetOpen(false);
 		runwayAudio.stop();
 		setIsPreviewingMusic(false);
 	};
 	const handleToggleModalPlay = () => {
+		setShowCenterIcon(true);
+		window.setTimeout(() => setShowCenterIcon(false), 750);
 		if (isPlayingMedia) {
 			setIsPlayingMedia(false);
 			runwayAudio.stop();
@@ -17362,18 +18639,11 @@ function VideosScreen({ unreadCount, onOpenMenu, onNavigate, onOpenNotifications
 			if (selectedTrackId !== "none") startMusic(selectedTrackId);
 		}
 	};
-	const selectedTrackLabel = selectedTrackId === "none" ? "Muted / Original" : selectedTrackId === "custom" ? customTrack?.name || "Custom Track" : activeTrack?.title || "Golden Runway Beat";
+	const selectedTrackLabel = selectedTrackId === "none" ? "Muted / Original" : selectedAdminTrack?.name || builtinTrack?.title || "Golden Runway Beat";
 	const audioActiveNow = isPreviewingMusic || !!playing && isPlayingMedia && selectedTrackId !== "none";
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		className: "min-h-full flex flex-col luxury-stage-bg gold-ribbon-wave screen-enter",
 		children: [
-			/* @__PURE__ */ import_jsx_runtime.jsx("input", {
-				ref: fileInputRef,
-				type: "file",
-				accept: "audio/*",
-				onChange: handleUploadCustomMusic,
-				className: "hidden"
-			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx(ScreenHeader, {
 				mode: "menu",
 				compactBrand: true,
@@ -17397,7 +18667,7 @@ function VideosScreen({ unreadCount, onOpenMenu, onNavigate, onOpenNotifications
 						})]
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 						className: "text-[13px] italic text-[#fff2cc] font-serif mt-1.5",
-						children: "Relive the Glamour of Couture D'Or"
+						children: "Vertical 9:16 Runway Reels & Highlights"
 					})]
 				}), /* @__PURE__ */ import_jsx_runtime.jsx(SafeImage, {
 					src: "/assets/extracted/hero-queen-videos.jpg",
@@ -17431,7 +18701,7 @@ function VideosScreen({ unreadCount, onOpenMenu, onNavigate, onOpenNotifications
 								type: "button",
 								onClick: handleToggleMusicBar,
 								"aria-label": isPreviewingMusic ? "Pause soundtrack" : "Preview soundtrack",
-								className: "w-10 h-10 rounded-full gold-btn flex items-center justify-center shrink-0 cursor-pointer",
+								className: "w-10 h-10 rounded-full gold-btn flex items-center justify-center shrink-0 cursor-pointer active:scale-95",
 								children: isPreviewingMusic ? /* @__PURE__ */ import_jsx_runtime.jsx(Pause, { className: "w-4.5 h-4.5 fill-[#160e02]" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Play, { className: "w-4.5 h-4.5 fill-[#160e02] ml-0.5" })
 							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "min-w-0",
@@ -17439,7 +18709,7 @@ function VideosScreen({ unreadCount, onOpenMenu, onNavigate, onOpenNotifications
 									className: "flex items-center gap-1.5 text-[10.5px] font-bold text-[#f5cf6e]",
 									children: [
 										/* @__PURE__ */ import_jsx_runtime.jsx(Music2, { className: "w-3.5 h-3.5 shrink-0" }),
-										/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Video Soundtrack" }),
+										/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Select Reel Music" }),
 										audioActiveNow && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 											className: "inline-flex items-end gap-[2px] h-3 ml-1",
 											"aria-hidden": "true",
@@ -17455,34 +18725,42 @@ function VideosScreen({ unreadCount, onOpenMenu, onNavigate, onOpenNotifications
 									children: selectedTrackLabel
 								})]
 							})]
-						}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 							type: "button",
-							onClick: () => fileInputRef.current?.click(),
-							className: "gold-outline-btn rounded-full px-3 py-2 text-[11px] font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer shrink-0",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Upload, { className: "w-3.5 h-3.5 text-[#f5cf6e]" }), "Upload"]
+							onClick: () => setIsMuted((m) => !m),
+							"aria-label": isMuted ? "Unmute music" : "Mute music",
+							className: "w-10 h-10 rounded-full gold-outline-btn flex items-center justify-center shrink-0 cursor-pointer active:scale-95",
+							children: isMuted ? /* @__PURE__ */ import_jsx_runtime.jsx(VolumeX, { className: "w-4 h-4 text-[#f5cf6e]" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Volume2, { className: "w-4 h-4 text-[#f5cf6e]" })
 						})]
 					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5",
 						children: [
+							adminTracks.map((track) => {
+								const active = selectedTrackId === track.id;
+								return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: () => handleSelectTrack(track.id),
+									className: `min-h-[34px] px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer transition-all ${active ? "gold-btn" : "bg-[#1a1306] border border-[#f5cf6e]/60 text-[#ffe9a8]"}`,
+									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsx(Disc3, { className: `w-3.5 h-3.5 shrink-0 ${active && audioActiveNow ? "animate-spin" : ""}` }),
+										"★ ",
+										track.name
+									]
+								}, track.id);
+							}),
 							RUNWAY_TRACKS.map((track) => {
 								const active = selectedTrackId === track.id;
 								return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 									type: "button",
 									onClick: () => handleSelectTrack(track.id),
-									className: `px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer transition-all ${active ? "gold-btn" : "bg-[#120d06] border border-[#f3c861]/35 text-[#f4e3b8] hover:border-[#f3c861]"}`,
+									className: `min-h-[34px] px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer transition-all ${active ? "gold-btn" : "bg-[#120d06] border border-[#f3c861]/35 text-[#f4e3b8] hover:border-[#f3c861]"}`,
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Disc3, { className: `w-3.5 h-3.5 shrink-0 ${active && audioActiveNow ? "animate-spin" : ""}` }), track.title]
 								}, track.id);
-							}),
-							customTrack && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-								type: "button",
-								onClick: () => handleSelectTrack("custom"),
-								className: `px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer transition-all ${selectedTrackId === "custom" ? "gold-btn" : "bg-[#120d06] border border-[#f3c861]/35 text-[#f4e3b8]"}`,
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Music2, { className: "w-3.5 h-3.5 shrink-0" }), customTrack.name]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 								type: "button",
 								onClick: () => handleSelectTrack("none"),
-								className: `px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer transition-all ${selectedTrackId === "none" ? "gold-btn" : "bg-[#120d06] border border-[#f3c861]/35 text-[#f4e3b8]"}`,
+								className: `min-h-[34px] px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer transition-all ${selectedTrackId === "none" ? "gold-btn" : "bg-[#120d06] border border-[#f3c861]/35 text-[#f4e3b8]"}`,
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx(VolumeX, { className: "w-3.5 h-3.5 shrink-0" }), "No Music"]
 							})
 						]
@@ -17490,56 +18768,47 @@ function VideosScreen({ unreadCount, onOpenMenu, onNavigate, onOpenNotifications
 				})
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-				className: "px-3 grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1 content-start",
-				children: visible.map((vid) => /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+				className: "px-3 grid grid-cols-2 sm:grid-cols-3 gap-2.5 flex-1 content-start pb-2",
+				children: visible.map((vid, idx) => /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 					type: "button",
 					onClick: () => handleOpenVideo(vid),
-					className: "gold-card rounded-[16px] overflow-hidden text-left group cursor-pointer hover:border-[#fff0ba] transition-all",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "relative aspect-[16/7.4] overflow-hidden bg-black",
-						children: [
-							/* @__PURE__ */ import_jsx_runtime.jsx(SafeImage, {
-								src: vid.thumbnail,
-								alt: vid.title,
-								className: "w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "absolute inset-0 bg-black/15 group-hover:bg-black/5 transition-colors flex items-center justify-center",
-								children: /* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "w-12 h-12 rounded-full border-2 border-[#f5cf6e]/80 opacity-0 group-hover:opacity-100 scale-90 group-hover:scale-100 transition-all shadow-[0_0_20px_rgba(243,200,97,0.65)]" })
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-								className: "sr-only",
-								children: [
-									"Play ",
-									vid.title,
-									" (",
-									vid.duration,
-									")"
-								]
-							})
-						]
-					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "px-3 py-2.5 flex items-center justify-between gap-2 bg-gradient-to-b from-[#130d05] to-[#0a0703]",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "min-w-0",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
-								className: "text-[13px] font-bold text-white truncate",
-								children: vid.title
-							}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-								className: "text-[11px] text-[#e7d4a2] inline-flex items-center gap-1 mt-0.5 tabular-nums",
-								children: [
-									/* @__PURE__ */ import_jsx_runtime.jsx(CalendarDays, { className: "w-3 h-3 text-[#f5cf6e]" }),
-									vid.date,
-									" · ",
-									vid.views,
-									" views"
-								]
+					style: { animationDelay: `${idx * 45}ms` },
+					className: "stagger-in gold-card rounded-[18px] overflow-hidden text-left group cursor-pointer hover:border-[#fff0ba] active:scale-[0.98] transition-all relative aspect-[9/16] bg-black",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx(SafeImage, {
+							src: vid.thumbnail,
+							alt: vid.title,
+							className: "w-full h-full object-cover object-center group-hover:scale-[1.04] transition-transform duration-500"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "absolute inset-0 bg-gradient-to-b from-black/55 via-black/15 to-black/90" }),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "absolute top-2.5 inset-x-2.5 flex items-center justify-between gap-1.5",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "gold-btn rounded-md px-2 py-0.5 text-[9.5px] font-extrabold tracking-wide shadow",
+								children: "9:16 HD"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "rounded-md bg-black/80 border border-[#f5cf6e]/60 px-2 py-0.5 text-[10px] font-bold text-[#ffe99e] tabular-nums",
+								children: vid.duration
 							})]
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-							className: "gold-btn rounded-md px-2 py-0.5 text-[10px] font-extrabold shrink-0",
-							children: "HD"
-						})]
-					})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "absolute inset-x-0 bottom-0 p-2.5 space-y-1",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+									className: "inline-flex items-center gap-1 text-[9.5px] font-semibold text-[#fce597] bg-black/65 border border-[#f3c861]/35 rounded-full px-2 py-0.5",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Eye, { className: "w-2.5 h-2.5" }), vid.views]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
+									className: "text-[12.5px] font-bold text-white leading-snug line-clamp-2 drop-shadow",
+									children: vid.title
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-[10px] text-[#e7d4a2] truncate",
+									children: vid.category
+								})
+							]
+						})
+					]
 				}, vid.id))
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
@@ -17547,8 +18816,8 @@ function VideosScreen({ unreadCount, onOpenMenu, onNavigate, onOpenNotifications
 				children: /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 					type: "button",
 					onClick: () => setActiveTab("All Videos"),
-					className: "gold-outline-btn rounded-full px-8 py-2.5 text-[13.5px] font-bold cursor-pointer",
-					children: "View More Videos →"
+					className: "min-h-[44px] gold-outline-btn rounded-full px-8 py-2.5 text-[13.5px] font-bold cursor-pointer active:scale-95",
+					children: "Show All Reels"
 				})
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx(BottomNav, {
@@ -17557,36 +18826,170 @@ function VideosScreen({ unreadCount, onOpenMenu, onNavigate, onOpenNotifications
 				onNavigate
 			}),
 			playing && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-				className: "fixed inset-0 z-50 bg-black/88 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4",
+				className: "fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex items-center justify-center p-2 sm:p-4",
 				onClick: handleCloseVideo,
 				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "gold-card-glow rounded-t-[28px] sm:rounded-[24px] max-w-lg w-full overflow-hidden max-h-[92vh] overflow-y-auto",
+					className: "relative w-full max-w-[400px] h-[min(92dvh,780px)] aspect-[9/16] rounded-[28px] border-2 border-[#f5cf6e]/80 shadow-[0_0_50px_rgba(243,200,97,0.35)] overflow-hidden bg-black flex flex-col",
 					onClick: (e) => e.stopPropagation(),
-					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "relative aspect-video bg-black",
-						children: [
-							/* @__PURE__ */ import_jsx_runtime.jsx(SafeImage, {
-								src: playing.thumbnail,
-								alt: playing.title,
-								className: `w-full h-full object-cover transition-transform duration-700 ${isPlayingMedia ? "scale-[1.04]" : "scale-100"}`
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							role: "button",
+							tabIndex: 0,
+							onClick: handleToggleModalPlay,
+							onKeyDown: (e) => {
+								if (e.key === " " || e.key === "Enter") handleToggleModalPlay();
+							},
+							"aria-label": isPlayingMedia ? "Pause reel" : "Play reel",
+							className: "absolute inset-0 cursor-pointer overflow-hidden",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx(SafeImage, {
+									src: playing.thumbnail,
+									alt: playing.title,
+									className: `w-full h-full object-cover transition-transform duration-1000 ease-out ${isPlayingMedia ? "scale-[1.09]" : "scale-100"}`
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/92" }),
+								/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: `absolute inset-0 flex items-center justify-center pointer-events-none transition-opacity duration-200 ${!isPlayingMedia || showCenterIcon ? "opacity-100" : "opacity-0"}`,
+									children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "w-16 h-16 rounded-full gold-btn flex items-center justify-center shadow-[0_0_32px_rgba(243,200,97,0.7)]",
+										children: isPlayingMedia ? /* @__PURE__ */ import_jsx_runtime.jsx(Pause, { className: "w-7 h-7 fill-[#160e02]" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Play, { className: "w-7 h-7 fill-[#160e02] ml-1" })
+									})
+								})
+							]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "relative z-10 p-3.5 flex items-center justify-between gap-2 pointer-events-none",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex items-center gap-2 bg-black/65 backdrop-blur-md border border-[#f5cf6e]/45 rounded-full px-3 py-1.5 pointer-events-auto",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { className: "w-2 h-2 rounded-full bg-red-500 animate-pulse" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "text-[11px] font-bold text-[#ffe9a8] tracking-wide",
+									children: "COUTURE REELS · 9:16"
+								})]
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 								type: "button",
 								onClick: handleCloseVideo,
-								"aria-label": "Close video player",
-								className: "absolute top-3 right-3 w-10 h-10 rounded-full bg-black/75 border border-[#f5cf6e] text-[#fce597] flex items-center justify-center cursor-pointer",
+								"aria-label": "Close reel",
+								className: "pointer-events-auto w-10 h-10 rounded-full bg-black/75 border border-[#f5cf6e] text-[#fce597] flex items-center justify-center cursor-pointer active:scale-95",
 								children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-5 h-5" })
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("button", {
-								type: "button",
-								onClick: handleToggleModalPlay,
-								"aria-label": isPlayingMedia ? "Pause video" : "Play video",
-								className: "absolute inset-0 m-auto w-14 h-14 rounded-full gold-btn flex items-center justify-center shadow-[0_0_28px_rgba(243,200,97,0.65)] cursor-pointer",
-								children: isPlayingMedia ? /* @__PURE__ */ import_jsx_runtime.jsx(Pause, { className: "w-6 h-6 fill-[#160e02]" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Play, { className: "w-6 h-6 fill-[#160e02] ml-0.5" })
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black via-black/75 to-transparent",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "relative z-10 mt-auto flex flex-col justify-end p-3.5 space-y-2.5",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex items-end justify-between gap-3",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "min-w-0 flex-1 space-y-1",
+										children: [
+											/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "inline-block gold-btn rounded-full px-2.5 py-0.5 text-[10px] font-extrabold",
+												children: playing.category
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
+												className: "text-[19px] font-bold text-white font-serif leading-tight drop-shadow",
+												children: playing.title
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+												className: "text-[11.5px] text-[#f2dfb0] line-clamp-2 leading-snug",
+												children: playing.description
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+												className: "text-[10.5px] text-[#d9c28a] tabular-nums",
+												children: [
+													playing.date,
+													" · ",
+													playing.views,
+													" views"
+												]
+											})
+										]
+									}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex flex-col items-center gap-2.5 shrink-0",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+											type: "button",
+											onClick: () => setIsMuted((m) => !m),
+											"aria-label": isMuted ? "Unmute audio" : "Mute audio",
+											className: "w-11 h-11 rounded-full bg-black/70 border border-[#f5cf6e]/70 text-[#ffe99e] flex items-center justify-center cursor-pointer active:scale-95",
+											children: isMuted ? /* @__PURE__ */ import_jsx_runtime.jsx(VolumeX, { className: "w-5 h-5" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Volume2, { className: "w-5 h-5" })
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+											type: "button",
+											onClick: () => setMusicSheetOpen((o) => !o),
+											"aria-label": "Select reel music",
+											className: "w-11 h-11 rounded-full gold-btn flex items-center justify-center cursor-pointer active:scale-95 shadow-[0_0_16px_rgba(243,200,97,0.5)]",
+											children: /* @__PURE__ */ import_jsx_runtime.jsx(Disc3, { className: `w-5 h-5 ${audioActiveNow ? "animate-spin" : ""}` })
+										})]
+									})]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: () => setMusicSheetOpen((o) => !o),
+									className: "w-full rounded-full bg-black/70 border border-[#f5cf6e]/45 px-3.5 py-2 flex items-center justify-between gap-2 text-left cursor-pointer",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex items-center gap-2 min-w-0",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Music2, { className: "w-3.5 h-3.5 text-[#f5cf6e] shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "text-[11.5px] font-semibold text-[#ffe9a8] truncate",
+											children: selectedTrackLabel
+										})]
+									}), musicSheetOpen ? /* @__PURE__ */ import_jsx_runtime.jsx(ChevronDown, { className: "w-4 h-4 text-[#f5cf6e] shrink-0" }) : /* @__PURE__ */ import_jsx_runtime.jsx(ChevronUp, { className: "w-4 h-4 text-[#f5cf6e] shrink-0" })]
+								}),
+								musicSheetOpen && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "rounded-2xl bg-[#0e0a05]/95 border border-[#f5cf6e]/55 p-3 space-y-2.5 backdrop-blur-md",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex items-center gap-2.5",
+										children: [
+											/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "text-[10.5px] text-[#e7d4a2] w-11",
+												children: "Volume"
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+												type: "range",
+												min: 0,
+												max: 1,
+												step: .05,
+												value: isMuted ? 0 : volume,
+												onChange: (e) => {
+													setIsMuted(false);
+													setVolume(Number(e.target.value));
+												},
+												"aria-label": "Music volume",
+												className: "flex-1 accent-[#f5cf6e] cursor-pointer"
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+												className: "text-[10.5px] text-[#ffe599] tabular-nums w-8 text-right",
+												children: [Math.round((isMuted ? 0 : volume) * 100), "%"]
+											})
+										]
+									}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex items-center gap-1.5 overflow-x-auto no-scrollbar",
+										children: [
+											adminTracks.map((track) => {
+												const active = selectedTrackId === track.id;
+												return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+													type: "button",
+													onClick: () => handleSelectTrack(track.id),
+													className: `px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap cursor-pointer ${active ? "gold-btn" : "border border-[#f5cf6e]/55 text-[#ffe9a8]"}`,
+													children: ["★ ", track.name]
+												}, track.id);
+											}),
+											RUNWAY_TRACKS.map((track) => {
+												const active = selectedTrackId === track.id;
+												return /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+													type: "button",
+													onClick: () => handleSelectTrack(track.id),
+													className: `px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap cursor-pointer ${active ? "gold-btn" : "border border-[#f3c861]/30 text-[#f3e3ba]"}`,
+													children: track.title
+												}, track.id);
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+												type: "button",
+												onClick: () => handleSelectTrack("none"),
+												className: `px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap cursor-pointer ${selectedTrackId === "none" ? "gold-btn" : "border border-[#f3c861]/30 text-[#f3e3ba]"}`,
+												children: "Mute"
+											})
+										]
+									})]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
 									type: "range",
 									min: 0,
 									max: 100,
@@ -17595,105 +18998,12 @@ function VideosScreen({ unreadCount, onOpenMenu, onNavigate, onOpenNotifications
 									"aria-label": "Video progress",
 									className: "w-full accent-[#f5cf6e] cursor-pointer"
 								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "flex items-center justify-between text-[11px] text-[#ffe9ad] tabular-nums mt-1",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [playing.category, " · HD Stream"] }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: playing.duration })]
-								})]
-							})
-						]
-					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "p-4 space-y-3",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
-							/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
-								className: "text-[18px] font-bold text-white font-serif",
-								children: playing.title
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-								className: "text-[12px] text-[#e7d4a2] mt-0.5 tabular-nums",
-								children: [
-									playing.date,
-									" · ",
-									playing.views,
-									" views"
-								]
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-[12.5px] text-[#fff4d8] mt-1.5 leading-relaxed",
-								children: playing.description
-							})
-						] }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "rounded-2xl border border-[#f3c861]/40 bg-[#120d06] p-3 space-y-2.5",
-							children: [
-								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "flex items-center justify-between gap-2",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "flex items-center gap-2 min-w-0",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Music2, { className: "w-4 h-4 text-[#f5cf6e] shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-											className: "text-[12px] font-bold text-[#fce597] truncate",
-											children: ["Select Music: ", selectedTrackLabel]
-										})]
-									}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-										type: "button",
-										onClick: () => setIsMuted((m) => !m),
-										"aria-label": isMuted ? "Unmute audio" : "Mute audio",
-										className: "w-8 h-8 rounded-full gold-outline-btn flex items-center justify-center shrink-0 cursor-pointer",
-										children: isMuted ? /* @__PURE__ */ import_jsx_runtime.jsx(VolumeX, { className: "w-4 h-4 text-[#f5cf6e]" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Volume2, { className: "w-4 h-4 text-[#f5cf6e]" })
-									})]
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "flex items-center gap-2.5",
-									children: [
-										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "text-[10.5px] text-[#e7d4a2] w-11",
-											children: "Volume"
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx("input", {
-											type: "range",
-											min: 0,
-											max: 1,
-											step: .05,
-											value: isMuted ? 0 : volume,
-											onChange: (e) => {
-												setIsMuted(false);
-												setVolume(Number(e.target.value));
-											},
-											"aria-label": "Music volume",
-											className: "flex-1 accent-[#f5cf6e] cursor-pointer"
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-											className: "text-[10.5px] text-[#ffe599] tabular-nums w-8 text-right",
-											children: [Math.round((isMuted ? 0 : volume) * 100), "%"]
-										})
-									]
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "flex items-center gap-1.5 overflow-x-auto no-scrollbar",
-									children: [
-										RUNWAY_TRACKS.map((track) => {
-											const active = selectedTrackId === track.id;
-											return /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-												type: "button",
-												onClick: () => handleSelectTrack(track.id),
-												className: `px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap cursor-pointer ${active ? "gold-btn" : "border border-[#f3c861]/30 text-[#f3e3ba] hover:border-[#f3c861]"}`,
-												children: track.title
-											}, track.id);
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-											type: "button",
-											onClick: () => fileInputRef.current?.click(),
-											className: "px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap border border-[#f5cf6e] text-[#ffe89e] inline-flex items-center gap-1 cursor-pointer",
-											children: [/* @__PURE__ */ import_jsx_runtime.jsx(Upload, { className: "w-3 h-3" }), "Own Audio"]
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx("button", {
-											type: "button",
-											onClick: () => handleSelectTrack("none"),
-											className: `px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap cursor-pointer ${selectedTrackId === "none" ? "gold-btn" : "border border-[#f3c861]/30 text-[#f3e3ba]"}`,
-											children: "Mute"
-										})
-									]
-								})
+									className: "flex items-center justify-between text-[10.5px] text-[#ffe9ad] tabular-nums",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: isPlayingMedia ? "Playing Reel" : "Paused" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: playing.duration })]
+								})] })
 							]
-						})]
-					})]
+						})
+					]
 				})
 			})
 		]
@@ -17883,6 +19193,689 @@ function SupportScreen({ unreadCount, onOpenMenu, onOpenChat, onNavigate, onOpen
 		]
 	});
 }
+// src/components/screens/AdminPanelScreen.tsx
+function AdminPanelScreen({ participants, currentUserParticipantId, activeFrameId, customFramePng, adminTracks, unreadCount, onOpenMenu, onNavigate, onOpenNotifications, onUpdateParticipant, onSetCurrentUser, onSelectFrame, onUploadCustomFrame, onAddAdminTrack, onDeleteAdminTrack, onToast }) {
+	const [tab, setTab] = import_react.useState("certificates");
+	const [selectedId, setSelectedId] = import_react.useState(participants[0]?.id || "selina");
+	const [trackTitle, setTrackTitle] = import_react.useState("");
+	const [previewingId, setPreviewingId] = import_react.useState(null);
+	const [locked, setLocked] = import_react.useState(false);
+	const [pinInput, setPinInput] = import_react.useState("");
+	const [pinError, setPinError] = import_react.useState("");
+	const certPhotoRef = import_react.useRef(null);
+	const framePngRef = import_react.useRef(null);
+	const audioUploadRef = import_react.useRef(null);
+	const selected = participants.find((p) => p.id === selectedId) || participants[0];
+	import_react.useEffect(() => {
+		return () => {
+			runwayAudio.stop();
+		};
+	}, []);
+	const handleCertPhotoUpload = (e) => {
+		const file = e.target.files?.[0];
+		if (!file || !selected) return;
+		if (!file.type.startsWith("image/")) {
+			onToast("Please choose a valid image file.");
+			return;
+		}
+		const reader = new FileReader();
+		reader.onload = () => {
+			if (typeof reader.result === "string") {
+				onUpdateParticipant(selected.id, { certificatePhoto: reader.result });
+				onToast(`Updated certificate photo for ${selected.name}!`);
+			}
+		};
+		reader.readAsDataURL(file);
+		e.target.value = "";
+	};
+	const handleFramePngUpload = (e) => {
+		const file = e.target.files?.[0];
+		if (!file) return;
+		if (!file.type.startsWith("image/")) {
+			onToast("Please select a PNG or transparent image file.");
+			return;
+		}
+		const reader = new FileReader();
+		reader.onload = () => {
+			if (typeof reader.result === "string") {
+				onUploadCustomFrame(reader.result);
+				onSelectFrame("custom-png");
+				onToast("Custom PNG profile frame applied!");
+			}
+		};
+		reader.readAsDataURL(file);
+		e.target.value = "";
+	};
+	const handleAudioUpload = (e) => {
+		const file = e.target.files?.[0];
+		if (!file) return;
+		const url = URL.createObjectURL(file);
+		const fallbackName = file.name.replace(/\.[^/.]+$/, "");
+		const newTrack = {
+			id: `admin-track-${Date.now()}`,
+			name: trackTitle.trim() || fallbackName,
+			url,
+			addedAt: "Just now"
+		};
+		onAddAdminTrack(newTrack);
+		setTrackTitle("");
+		onToast(`Uploaded "${newTrack.name}" — now selectable in User Videos!`);
+		e.target.value = "";
+	};
+	const togglePreview = (id, url) => {
+		if (previewingId === id) {
+			runwayAudio.stop();
+			setPreviewingId(null);
+			return;
+		}
+		if (url) runwayAudio.playCustomUrl(url);
+		else {
+			const found = RUNWAY_TRACKS.find((t) => t.id === id);
+			if (found) runwayAudio.playTrack(found);
+		}
+		setPreviewingId(id);
+	};
+	const handleUnlock = (e) => {
+		e.preventDefault();
+		if (pinInput.trim() === "2026") {
+			setLocked(false);
+			setPinInput("");
+			setPinError("");
+		} else setPinError("Incorrect PIN. Demo Admin PIN is 2026.");
+	};
+	const registeredOnly = participants.filter((p) => p.isUserRegistered);
+	if (locked) return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		className: "min-h-full flex flex-col luxury-stage-bg gold-ribbon-wave screen-enter",
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(ScreenHeader, {
+				mode: "menu",
+				compactBrand: true,
+				unreadCount,
+				onMenu: onOpenMenu,
+				onBack: () => {},
+				onOpenNotifications
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "flex-1 flex items-center justify-center p-4",
+				children: /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
+					onSubmit: handleUnlock,
+					className: "gold-card-glow rounded-[26px] p-6 max-w-sm w-full text-center space-y-4",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "w-16 h-16 rounded-full bg-[#1a1206] border-2 border-[#f5cf6e] flex items-center justify-center mx-auto",
+							children: /* @__PURE__ */ import_jsx_runtime.jsx(Lock, { className: "w-7 h-7 text-[#f5cf6e]" })
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
+							className: "gold-text text-[22px] font-bold",
+							style: { fontFamily: "var(--font-display)" },
+							children: "Admin Panel Locked"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+							className: "text-[12.5px] text-[#e7d4a2]",
+							children: [
+								"Enter Admin PIN (demo: ",
+								/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+									className: "text-[#ffe99e]",
+									children: "2026"
+								}),
+								") to manage certificates, frames, and music."
+							]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+							type: "password",
+							value: pinInput,
+							onChange: (e) => setPinInput(e.target.value),
+							placeholder: "Enter PIN (2026)",
+							className: "w-full rounded-xl bg-[#0d0904] border border-[#f3c861]/55 px-4 py-2.5 text-center text-white tracking-[0.25em] focus:outline-none focus:border-[#fff0ba]"
+						}),
+						pinError && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-[12px] text-red-300",
+							children: pinError
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "submit",
+							className: "w-full min-h-[44px] gold-btn rounded-full py-2.5 font-extrabold text-[13.5px] inline-flex items-center justify-center gap-2 cursor-pointer",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(LockOpen, { className: "w-4 h-4" }), "Unlock Admin Panel"]
+						})
+					]
+				})
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(BottomNav, {
+				active: "home",
+				onNavigate
+			})
+		]
+	});
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		className: "min-h-full flex flex-col luxury-stage-bg gold-ribbon-wave screen-enter",
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+				ref: certPhotoRef,
+				type: "file",
+				accept: "image/*",
+				onChange: handleCertPhotoUpload,
+				className: "hidden"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+				ref: framePngRef,
+				type: "file",
+				accept: "image/png,image/webp,image/*",
+				onChange: handleFramePngUpload,
+				className: "hidden"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+				ref: audioUploadRef,
+				type: "file",
+				accept: "audio/*",
+				onChange: handleAudioUpload,
+				className: "hidden"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(ScreenHeader, {
+				mode: "menu",
+				compactBrand: true,
+				unreadCount,
+				onMenu: onOpenMenu,
+				onBack: () => {},
+				onOpenNotifications
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "px-3.5 pt-2 pb-3 flex items-center justify-between gap-2",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "min-w-0",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex items-center gap-2",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, { className: "w-6 h-6 text-[#f5cf6e] shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("h1", {
+							className: "gold-text text-[22px] sm:text-[26px] font-bold tracking-[0.04em] truncate",
+							style: { fontFamily: "var(--font-display)" },
+							children: "Admin Studio"
+						})]
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+						className: "text-[11.5px] text-[#e7d4a2]",
+						children: "Control certificates, profile PNG frames & video music uploads"
+					})]
+				}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+					type: "button",
+					onClick: () => setLocked(true),
+					className: "gold-outline-btn rounded-full px-3.5 min-h-[38px] text-[11px] font-bold inline-flex items-center gap-1.5 shrink-0 cursor-pointer",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(Lock, { className: "w-3.5 h-3.5 text-[#f5cf6e]" }), "Lock"]
+				})]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "px-3.5 pb-3 overflow-x-auto no-scrollbar",
+				children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "flex items-center gap-2 min-w-max",
+					children: [
+						{
+							id: "certificates",
+							label: "Certificates",
+							icon: Award
+						},
+						{
+							id: "frames",
+							label: "Profile Frames",
+							icon: Frame
+						},
+						{
+							id: "music",
+							label: "Music Upload",
+							icon: Music2
+						},
+						{
+							id: "registrations",
+							label: `Users (${participants.length})`,
+							icon: Users
+						}
+					].map(({ id, label, icon: Icon }) => /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						onClick: () => setTab(id),
+						className: `min-h-[42px] px-4 py-2 rounded-full text-[12px] font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer active:scale-95 ${tab === id ? "gold-btn" : "gold-outline-btn text-[#fff2cc]"}`,
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Icon, { className: "w-3.5 h-3.5" }), label]
+					}, id))
+				})
+			}),
+			tab === "certificates" && selected && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "px-3.5 pb-4 space-y-3.5 flex-1",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "gold-card rounded-2xl p-3 space-y-2",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "text-[11px] font-bold text-[#fce597] uppercase tracking-wider",
+							children: "Select Participant to Edit / Issue"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5",
+							children: participants.map((p) => {
+								const active = p.id === selected.id;
+								return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: () => setSelectedId(p.id),
+									className: `shrink-0 px-3 py-1.5 rounded-full text-[11.5px] font-semibold inline-flex items-center gap-1.5 cursor-pointer ${active ? "gold-btn" : "bg-[#120d06] border border-[#f3c861]/35 text-[#f4e3b8]"}`,
+									children: [p.certificateIssued ? /* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-3.5 h-3.5 shrink-0" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Lock, { className: "w-3 h-3 opacity-75 shrink-0" }), p.name.split(" ")[0]]
+								}, p.id);
+							})
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx(CertificateDocument, {
+						name: selected.name,
+						category: selected.category,
+						location: selected.certificateLocation || selected.city || "New Delhi, India",
+						certId: selected.certId,
+						photoUrl: selected.certificatePhoto || selected.image
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "gold-card-glow rounded-2xl p-4 space-y-3.5",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-[#f3c861]/25",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "text-[13px] font-bold text-white flex items-center gap-1.5",
+									children: [
+										"Status:",
+										" ",
+										selected.certificateIssued ? /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "text-emerald-300",
+											children: "Issued (Visible to Participant)"
+										}) : /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "text-amber-300",
+											children: "Pending (Hidden from User)"
+										})
+									]
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-[11px] text-[#d9c28a]",
+									children: "Only this participant can see their certificate once issued."
+								})] }), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									onClick: () => {
+										const next = !selected.certificateIssued;
+										onUpdateParticipant(selected.id, { certificateIssued: next });
+										onToast(next ? `Certificate ISSUED for ${selected.name}!` : `Certificate REVOKED for ${selected.name}.`);
+									},
+									className: `min-h-[44px] rounded-full px-5 py-2 text-[12.5px] font-extrabold inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer active:scale-95 ${selected.certificateIssued ? "border border-red-500/60 bg-red-950/50 text-red-200" : "gold-btn gold-shimmer-cta"}`,
+									children: selected.certificateIssued ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Lock, { className: "w-4 h-4" }), "Revoke Certificate"] }) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Check, {
+										className: "w-4 h-4",
+										strokeWidth: 3
+									}), "Issue Certificate"] })
+								})]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "grid grid-cols-1 sm:grid-cols-2 gap-3",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+										className: "block",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "text-[11.5px] font-bold text-[#fce597]",
+											children: "Participant Name"
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+											type: "text",
+											value: selected.name,
+											onChange: (e) => onUpdateParticipant(selected.id, { name: e.target.value }),
+											className: "mt-1 w-full rounded-xl bg-[#0c0803] border border-[#f3c861]/50 px-3.5 py-2.5 text-white focus:outline-none focus:border-[#fff0ba]"
+										})]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+										className: "block",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "text-[11.5px] font-bold text-[#fce597]",
+											children: "Category Role"
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("select", {
+											value: selected.category,
+											onChange: (e) => onUpdateParticipant(selected.id, { category: e.target.value }),
+											className: "mt-1 w-full rounded-xl bg-[#0c0803] border border-[#f3c861]/50 px-3.5 py-2.5 text-white focus:outline-none focus:border-[#fff0ba] cursor-pointer",
+											children: [
+												"Model",
+												"Fashion",
+												"Designer"
+											].map((c) => /* @__PURE__ */ import_jsx_runtime.jsx("option", {
+												value: c,
+												className: "bg-[#120d06]",
+												children: c
+											}, c))
+										})]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+										className: "block",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "text-[11.5px] font-bold text-[#fce597]",
+											children: "Location on Certificate"
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+											type: "text",
+											value: selected.certificateLocation || selected.city,
+											onChange: (e) => onUpdateParticipant(selected.id, { certificateLocation: e.target.value }),
+											className: "mt-1 w-full rounded-xl bg-[#0c0803] border border-[#f3c861]/50 px-3.5 py-2.5 text-white focus:outline-none focus:border-[#fff0ba]"
+										})]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+										className: "block",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "text-[11.5px] font-bold text-[#fce597]",
+											children: "Certificate ID"
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+											type: "text",
+											value: selected.certId,
+											onChange: (e) => onUpdateParticipant(selected.id, { certId: e.target.value }),
+											className: "mt-1 w-full rounded-xl bg-[#0c0803] border border-[#f3c861]/50 px-3.5 py-2.5 text-white tabular-nums focus:outline-none focus:border-[#fff0ba]"
+										})]
+									})
+								]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex flex-wrap items-center gap-2 pt-1",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: () => certPhotoRef.current?.click(),
+									className: "min-h-[44px] gold-outline-btn rounded-full px-5 py-2 text-[12.5px] font-bold inline-flex items-center gap-2 cursor-pointer active:scale-95",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Upload, { className: "w-4 h-4 text-[#f5cf6e]" }), "Upload / Edit Certificate Photo"]
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: () => {
+										onSetCurrentUser(selected.id);
+										onNavigate("certificate");
+									},
+									className: "min-h-[44px] rounded-full border border-[#f3c861]/35 px-4 py-2 text-[12px] font-semibold text-[#e7d4a2] hover:text-white cursor-pointer",
+									children: [
+										"Test as ",
+										selected.name.split(" ")[0],
+										" →"
+									]
+								})]
+							})
+						]
+					})
+				]
+			}),
+			tab === "frames" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "px-3.5 pb-4 space-y-4 flex-1",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "gold-card-glow rounded-[24px] p-5 flex flex-col items-center text-center",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "text-[11px] font-bold text-[#fce597] uppercase tracking-wider mb-4",
+								children: "Live Profile Frame Preview"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "w-[210px] h-[250px] pt-2",
+								children: /* @__PURE__ */ import_jsx_runtime.jsx(ProfilePhotoFrame, {
+									src: selected?.image || "/assets/extracted/p-selina.jpg",
+									alt: "Frame Preview",
+									frameId: activeFrameId,
+									customFramePng,
+									className: "w-full h-full"
+								})
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+								className: "text-[12px] text-[#e7d4a2] mt-4",
+								children: [
+									"Active Frame:",
+									" ",
+									/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+										className: "text-[#ffe99e]",
+										children: PROFILE_FRAME_PRESETS.find((f) => f.id === activeFrameId)?.name
+									})
+								]
+							})
+						]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "grid grid-cols-2 gap-2.5",
+						children: PROFILE_FRAME_PRESETS.map((preset) => {
+							const active = activeFrameId === preset.id;
+							const disabled = preset.id === "custom-png" && !customFramePng;
+							return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								disabled,
+								onClick: () => {
+									onSelectFrame(preset.id);
+									onToast(`Applied "${preset.name}" frame to all profiles!`);
+								},
+								className: `rounded-2xl p-3 text-left transition-all cursor-pointer active:scale-95 disabled:opacity-50 ${active ? "gold-card-glow" : "gold-card hover:border-[#fff0ba]"}`,
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex items-center justify-between gap-2",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "text-[13px] font-bold text-white",
+										children: preset.name
+									}), active && /* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-4 h-4 text-[#f5cf6e] shrink-0" })]
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-[10.5px] text-[#d8c18a] mt-1 leading-snug",
+									children: preset.description
+								})]
+							}, preset.id);
+						})
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "gold-card rounded-2xl p-4 space-y-2.5",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsxs("h3", {
+								className: "text-[14px] font-bold text-[#ffe99e] flex items-center gap-2",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Upload, { className: "w-4 h-4 text-[#f5cf6e]" }), "Upload Custom Transparent PNG Frame"]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+								className: "text-[12px] text-[#e7d4a2] leading-snug",
+								children: "Upload any custom gold/ornate PNG frame with a transparent center. It will immediately overlay on every participant profile portrait."
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex flex-wrap items-center gap-2",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: () => framePngRef.current?.click(),
+									className: "min-h-[44px] gold-btn gold-shimmer-cta rounded-full px-5 py-2 text-[12.5px] font-extrabold inline-flex items-center gap-2 cursor-pointer active:scale-95",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Upload, { className: "w-4 h-4" }), customFramePng ? "Replace PNG Frame" : "Upload PNG Frame"]
+								}), customFramePng && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: () => {
+										onUploadCustomFrame(null);
+										onSelectFrame("royal-baroque");
+										onToast("Custom PNG frame removed.");
+									},
+									className: "min-h-[44px] rounded-full border border-red-500/50 bg-red-950/40 px-4 py-2 text-[12px] font-semibold text-red-200 inline-flex items-center gap-1.5 cursor-pointer",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "w-4 h-4" }), "Remove PNG"]
+								})]
+							})
+						]
+					})
+				]
+			}),
+			tab === "music" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "px-3.5 pb-4 space-y-3.5 flex-1",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "gold-card-glow rounded-2xl p-4 space-y-3",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsxs("h3", {
+								className: "text-[14.5px] font-bold text-[#ffe99e] flex items-center gap-2",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Music2, { className: "w-4.5 h-4.5 text-[#f5cf6e]" }), "Upload Runway Soundtrack (Admin Only)"]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+								className: "text-[12px] text-[#e7d4a2] leading-snug",
+								children: "Only Admins can upload MP3 / WAV / M4A audio files. Users can only select & play tracks inside the vertical 9:16 Videos player."
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+								type: "text",
+								value: trackTitle,
+								onChange: (e) => setTrackTitle(e.target.value),
+								placeholder: "Track Name (e.g. Royal Finale Theme)",
+								className: "w-full rounded-xl bg-[#0c0803] border border-[#f3c861]/50 px-3.5 py-2.5 text-white placeholder:text-[#a8956a] focus:outline-none focus:border-[#fff0ba]"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								onClick: () => audioUploadRef.current?.click(),
+								className: "w-full min-h-[46px] gold-btn gold-shimmer-cta rounded-full px-5 py-2.5 text-[13.5px] font-extrabold inline-flex items-center justify-center gap-2 cursor-pointer active:scale-95",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Upload, { className: "w-4 h-4" }), "Select & Upload Audio File"]
+							})
+						]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "gold-card rounded-2xl p-4 space-y-2.5",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("h4", {
+							className: "text-[12.5px] font-bold text-[#fce597] uppercase tracking-wider",
+							children: [
+								"Admin Uploaded Tracks (",
+								adminTracks.length,
+								")"
+							]
+						}), adminTracks.length === 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-[12px] text-[#cbb47d]",
+							children: "No custom tracks uploaded yet. Upload one above to make it selectable for users."
+						}) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "space-y-2",
+							children: adminTracks.map((t) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "rounded-xl bg-[#120d06] border border-[#f5cf6e]/40 p-2.5 flex items-center gap-2.5",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										type: "button",
+										onClick: () => togglePreview(t.id, t.url),
+										className: "w-9 h-9 rounded-full gold-btn flex items-center justify-center shrink-0 cursor-pointer",
+										children: previewingId === t.id ? /* @__PURE__ */ import_jsx_runtime.jsx(Pause, { className: "w-4 h-4 fill-[#160e02]" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Play, { className: "w-4 h-4 fill-[#160e02] ml-0.5" })
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex-1 min-w-0",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+											className: "text-[13px] font-bold text-white truncate",
+											children: ["★ ", t.name]
+										}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+											className: "text-[10.5px] text-[#d5be87]",
+											children: ["Added ", t.addedAt]
+										})]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										type: "button",
+										onClick: () => {
+											if (previewingId === t.id) {
+												runwayAudio.stop();
+												setPreviewingId(null);
+											}
+											onDeleteAdminTrack(t.id);
+											onToast(`Deleted "${t.name}".`);
+										},
+										"aria-label": `Delete ${t.name}`,
+										className: "w-9 h-9 rounded-full border border-red-500/45 bg-red-950/40 text-red-200 flex items-center justify-center shrink-0 cursor-pointer",
+										children: /* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "w-4 h-4" })
+									})
+								]
+							}, t.id))
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "gold-card rounded-2xl p-4 space-y-2",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("h4", {
+							className: "text-[12.5px] font-bold text-[#fce597] uppercase tracking-wider",
+							children: [
+								"Built-in Curated Library (",
+								RUNWAY_TRACKS.length,
+								")"
+							]
+						}), RUNWAY_TRACKS.map((t) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "rounded-xl bg-[#0e0a05] border border-[#f3c861]/25 p-2.5 flex items-center gap-2.5",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								onClick: () => togglePreview(t.id),
+								className: "w-9 h-9 rounded-full gold-outline-btn flex items-center justify-center shrink-0 cursor-pointer",
+								children: previewingId === t.id ? /* @__PURE__ */ import_jsx_runtime.jsx(Pause, { className: "w-4 h-4 text-[#f5cf6e]" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Disc3, { className: "w-4 h-4 text-[#f5cf6e]" })
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex-1 min-w-0",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "text-[12.5px] font-bold text-white truncate",
+									children: t.title
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "text-[10.5px] text-[#d5be87]",
+									children: [
+										t.mood,
+										" · ",
+										t.bpm,
+										" BPM"
+									]
+								})]
+							})]
+						}, t.id))]
+					})
+				]
+			}),
+			tab === "registrations" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "px-3.5 pb-4 space-y-3 flex-1",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "gold-card rounded-2xl p-3 flex items-center justify-between text-[12px]",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+						className: "text-[#e7d4a2]",
+						children: [
+							"Active Logged-in User:",
+							" ",
+							/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+								className: "text-[#ffe99e]",
+								children: participants.find((p) => p.id === currentUserParticipantId)?.name
+							})
+						]
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+						className: "gold-btn rounded-full px-2.5 py-0.5 text-[10px] font-extrabold",
+						children: [registeredOnly.length, " New"]
+					})]
+				}), participants.map((p) => {
+					const isActiveUser = p.id === currentUserParticipantId;
+					return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "gold-card rounded-2xl p-3 flex items-center gap-3",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(SafeImage, {
+							src: p.certificatePhoto || p.image,
+							alt: p.name,
+							className: "w-14 h-16 rounded-xl object-cover object-top border border-[#f5cf6e]/65 shrink-0"
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex-1 min-w-0",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex items-center gap-1.5 flex-wrap",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "text-[13.5px] font-bold text-white truncate",
+										children: p.name
+									}), p.isUserRegistered && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "gold-btn rounded-full px-2 py-0.5 text-[9px] font-extrabold",
+										children: "NEW"
+									})]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "text-[11px] text-[#e7d4a2] truncate",
+									children: [
+										p.category,
+										" · ",
+										p.city
+									]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "text-[10.5px] text-[#d5be87] truncate tabular-nums",
+									children: [
+										p.certId,
+										" · ",
+										p.certificateIssued ? "✅ Cert Issued" : "🔒 Pending"
+									]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "mt-2 flex flex-wrap gap-1.5",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										type: "button",
+										onClick: () => {
+											setSelectedId(p.id);
+											setTab("certificates");
+										},
+										className: "px-3 py-1 rounded-full gold-outline-btn text-[10.5px] font-bold cursor-pointer",
+										children: "Edit / Issue Cert"
+									}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+										type: "button",
+										onClick: () => {
+											onSetCurrentUser(p.id);
+											onToast(`Switched preview user to ${p.name}`);
+										},
+										className: `px-3 py-1 rounded-full text-[10.5px] font-bold inline-flex items-center gap-1 cursor-pointer ${isActiveUser ? "gold-btn" : "border border-[#f3c861]/35 text-[#e7d4a2]"}`,
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx(UserCheck, { className: "w-3 h-3" }), isActiveUser ? "Active User" : "Preview As"]
+									})]
+								})
+							]
+						})]
+					}, p.id);
+				})]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(BottomNav, {
+				active: "home",
+				onNavigate
+			})
+		]
+	});
+}
 // src/App.tsx
 var ALL_NAV_ITEMS = [
 	{
@@ -17954,9 +19947,14 @@ var ALL_NAV_ITEMS = [
 		id: "support",
 		label: "Support",
 		icon: Headphones
+	},
+	{
+		id: "admin",
+		label: "Admin Studio",
+		icon: ShieldCheck
 	}
 ];
-var STORAGE_KEY = "couture_dor_prototype_v1";
+var STORAGE_KEY = "couture_dor_prototype_v2";
 function App() {
 	const [screen, setScreen] = import_react.useState("home");
 	const [history, setHistory] = import_react.useState([]);
@@ -17966,9 +19964,10 @@ function App() {
 	const [votedIds, setVotedIds] = import_react.useState([]);
 	const [likedIds, setLikedIds] = import_react.useState([]);
 	const [notifications, setNotifications] = import_react.useState(INITIAL_NOTIFICATIONS);
-	const [certName, setCertName] = import_react.useState("Selina Siddiqui");
-	const [certCategory, setCertCategory] = import_react.useState("Model");
-	const [certId, setCertId] = import_react.useState("CD-2026-001");
+	const [currentUserParticipantId, setCurrentUserParticipantId] = import_react.useState("selina");
+	const [activeFrameId, setActiveFrameId] = import_react.useState("royal-baroque");
+	const [customFramePng, setCustomFramePng] = import_react.useState(null);
+	const [adminTracks, setAdminTracks] = import_react.useState([]);
 	const [menuOpen, setMenuOpen] = import_react.useState(false);
 	const [notifOpen, setNotifOpen] = import_react.useState(false);
 	const [splashOpen, setSplashOpen] = import_react.useState(false);
@@ -17976,6 +19975,7 @@ function App() {
 	const [lightbox, setLightbox] = import_react.useState(null);
 	const [registrationSuccess, setRegistrationSuccess] = import_react.useState(null);
 	const [toast, setToast] = import_react.useState(null);
+	const [burstKey, setBurstKey] = import_react.useState(0);
 	const [chatInput, setChatInput] = import_react.useState("");
 	const [chatMessages, setChatMessages] = import_react.useState([{
 		from: "team",
@@ -17986,28 +19986,54 @@ function App() {
 			const raw = localStorage.getItem(STORAGE_KEY);
 			if (!raw) return;
 			const saved = JSON.parse(raw);
-			if (saved.votesById) setParticipants((prev) => prev.map((p) => saved.votesById && typeof saved.votesById[p.id] === "number" ? {
-				...p,
-				votes: saved.votesById[p.id]
-			} : p));
+			const extras = Array.isArray(saved.registeredParticipants) ? saved.registeredParticipants : [];
+			const patches = saved.participantPatches || {};
+			const votesById = saved.votesById || {};
+			setParticipants(() => {
+				return [...INITIAL_PARTICIPANTS, ...extras].map((p) => {
+					const patch = patches[p.id];
+					const v = votesById[p.id];
+					return {
+						...p,
+						...patch || {},
+						votes: typeof v === "number" ? v : patch?.votes ?? p.votes
+					};
+				});
+			});
 			if (Array.isArray(saved.votedIds)) setVotedIds(saved.votedIds);
 			if (Array.isArray(saved.likedIds)) setLikedIds(saved.likedIds);
-			if (saved.certName) setCertName(saved.certName);
-			if (saved.certCategory) setCertCategory(saved.certCategory);
-			if (saved.certId) setCertId(saved.certId);
+			if (saved.activeFrameId) setActiveFrameId(saved.activeFrameId);
+			if (typeof saved.customFramePng === "string" || saved.customFramePng === null) setCustomFramePng(saved.customFramePng);
+			if (saved.currentUserParticipantId) setCurrentUserParticipantId(saved.currentUserParticipantId);
 		} catch {}
 	}, []);
 	import_react.useEffect(() => {
 		try {
 			const votesById = {};
-			for (const p of participants) votesById[p.id] = p.votes;
+			const participantPatches = {};
+			const initialIds = new Set(INITIAL_PARTICIPANTS.map((p) => p.id));
+			const registeredParticipants = [];
+			for (const p of participants) {
+				votesById[p.id] = p.votes;
+				if (!initialIds.has(p.id)) registeredParticipants.push(p);
+				else participantPatches[p.id] = {
+					name: p.name,
+					category: p.category,
+					certId: p.certId,
+					certificateIssued: p.certificateIssued,
+					certificateLocation: p.certificateLocation,
+					certificatePhoto: p.certificatePhoto
+				};
+			}
 			const payload = {
 				votesById,
 				votedIds,
 				likedIds,
-				certName,
-				certCategory,
-				certId
+				activeFrameId,
+				customFramePng,
+				currentUserParticipantId,
+				participantPatches,
+				registeredParticipants
 			};
 			localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
 		} catch {}
@@ -18015,9 +20041,9 @@ function App() {
 		participants,
 		votedIds,
 		likedIds,
-		certName,
-		certCategory,
-		certId
+		activeFrameId,
+		customFramePng,
+		currentUserParticipantId
 	]);
 	import_react.useEffect(() => {
 		return initNativeShell(() => {
@@ -18120,6 +20146,7 @@ function App() {
 			showToast(`Vote removed for ${target.name}.`);
 		} else {
 			triggerHaptic("success");
+			setBurstKey((k) => k + 1);
 			setVotedIds((prev) => [...prev, id]);
 			setParticipants((prev) => prev.map((p) => p.id === id ? {
 				...p,
@@ -18142,19 +20169,60 @@ function App() {
 		if (result === "clipboard") showToast(`Copied share text for ${p.name}!`);
 		else if (result === "failed") showToast(`Ready to share ${p.name}'s profile!`);
 	};
+	const handleUpdateParticipant = (id, patch) => {
+		setParticipants((prev) => prev.map((p) => p.id === id ? {
+			...p,
+			...patch
+		} : p));
+	};
+	const handleAddAdminTrack = (track) => {
+		setAdminTracks((prev) => [track, ...prev]);
+	};
+	const handleDeleteAdminTrack = (id) => {
+		setAdminTracks((prev) => {
+			const found = prev.find((t) => t.id === id);
+			if (found) URL.revokeObjectURL(found.url);
+			return prev.filter((t) => t.id !== id);
+		});
+	};
 	const handleRegistrationComplete = (payload) => {
 		triggerHaptic("success");
+		setBurstKey((k) => k + 1);
 		setRegistrationSuccess(payload);
-		setCertName(payload.fullName);
-		setCertCategory(payload.category);
-		setCertId(payload.certId);
+		const normalizedCategory = payload.category === "Fashion Designer" ? "Designer" : payload.category === "Fashion" ? "Fashion" : "Model";
+		const newId = `reg-${Date.now()}`;
+		const uploadedImg = payload.photoUrl || "/assets/extracted/p-selina.jpg";
+		const newParticipant = {
+			id: newId,
+			name: payload.fullName,
+			category: normalizedCategory,
+			image: uploadedImg,
+			certificatePhoto: uploadedImg,
+			certificateLocation: payload.city,
+			certificateIssued: false,
+			isUserRegistered: true,
+			age: Number(payload.age.split("–")[0]) || 22,
+			height: payload.height || "5.7 ft",
+			city: payload.city,
+			email: payload.email,
+			phone: payload.phone,
+			quote: payload.message || "Proud participant of COUTURE D'OR 2026.",
+			about: payload.message || `${payload.fullName} is a registered ${payload.category} participant for COUTURE D'OR 2026 from ${payload.city}.`,
+			votes: 1,
+			likes: 0,
+			gallery: [uploadedImg],
+			certId: payload.certId
+		};
+		setParticipants((prev) => [newParticipant, ...prev]);
+		setCurrentUserParticipantId(newId);
+		setSelectedParticipantId(newId);
 		setNotifications((prev) => [{
 			id: `reg-${Date.now()}`,
 			title: "Registration Confirmed!",
-			message: `Welcome ${payload.fullName}! Pass ID ${payload.certId} is active for 25–26 April 2026.`,
+			message: `Welcome ${payload.fullName}! ID ${payload.certId} registered. Certificate awaits Admin issuance.`,
 			time: "Just now",
 			read: false,
-			targetScreen: "certificate"
+			targetScreen: "profile"
 		}, ...prev]);
 	};
 	const sendChatMessage = (textOverride) => {
@@ -18179,13 +20247,17 @@ function App() {
 	};
 	const unreadCount = notifications.filter((n) => !n.read).length;
 	const activeParticipant = participants.find((p) => p.id === selectedParticipantId) || participants[0];
+	const ownParticipant = participants.find((p) => p.id === currentUserParticipantId) || participants[0];
 	const renderScreen = () => {
 		switch (screen) {
 			case "home": return /* @__PURE__ */ import_jsx_runtime.jsx(HomeScreen, {
+				participants,
 				unreadCount,
 				onNavigate: navigate,
+				onSelectParticipant: handleSelectParticipant,
 				onOpenMenu: () => setMenuOpen(true),
-				onOpenNotifications: () => setNotifOpen(true)
+				onOpenNotifications: () => setNotifOpen(true),
+				onOpenSplash: () => setSplashOpen(true)
 			});
 			case "participants": return /* @__PURE__ */ import_jsx_runtime.jsx(ParticipantsScreen, {
 				participants,
@@ -18197,6 +20269,9 @@ function App() {
 			});
 			case "profile": return /* @__PURE__ */ import_jsx_runtime.jsx(ProfileScreen, {
 				participant: activeParticipant,
+				isOwnProfile: activeParticipant.id === ownParticipant.id,
+				activeFrameId,
+				customFramePng,
 				liked: likedIds.includes(activeParticipant.id),
 				voted: votedIds.includes(activeParticipant.id),
 				unreadCount,
@@ -18204,12 +20279,7 @@ function App() {
 				onToggleLike: handleToggleLike,
 				onVote: handleVote,
 				onShare: handleShareParticipant,
-				onOpenCertificate: (p) => {
-					setCertName(p.name);
-					setCertCategory(p.category);
-					setCertId(p.certId);
-					navigate("certificate");
-				},
+				onOpenCertificate: () => navigate("certificate"),
 				onOpenPhoto: (image, title) => setLightbox({
 					image,
 					title
@@ -18248,14 +20318,14 @@ function App() {
 				onOpenNotifications: () => setNotifOpen(true)
 			});
 			case "register": return /* @__PURE__ */ import_jsx_runtime.jsx(RegisterScreen, {
+				activeFrameId,
+				customFramePng,
 				onBack: goBack,
 				onComplete: handleRegistrationComplete,
 				onNavigate: navigate
 			});
 			case "certificate": return /* @__PURE__ */ import_jsx_runtime.jsx(CertificateScreen, {
-				defaultName: certName,
-				defaultCategory: certCategory,
-				defaultCertId: certId,
+				ownParticipant,
 				unreadCount,
 				onOpenMenu: () => setMenuOpen(true),
 				onNavigate: navigate,
@@ -18287,6 +20357,7 @@ function App() {
 			});
 			case "videos": return /* @__PURE__ */ import_jsx_runtime.jsx(VideosScreen, {
 				unreadCount,
+				adminTracks,
 				onOpenMenu: () => setMenuOpen(true),
 				onNavigate: navigate,
 				onOpenNotifications: () => setNotifOpen(true)
@@ -18299,14 +20370,34 @@ function App() {
 				onOpenNotifications: () => setNotifOpen(true),
 				onToast: showToast
 			});
+			case "admin": return /* @__PURE__ */ import_jsx_runtime.jsx(AdminPanelScreen, {
+				participants,
+				currentUserParticipantId,
+				activeFrameId,
+				customFramePng,
+				adminTracks,
+				unreadCount,
+				onOpenMenu: () => setMenuOpen(true),
+				onNavigate: navigate,
+				onOpenNotifications: () => setNotifOpen(true),
+				onUpdateParticipant: handleUpdateParticipant,
+				onSetCurrentUser: setCurrentUserParticipantId,
+				onSelectFrame: setActiveFrameId,
+				onUploadCustomFrame: setCustomFramePng,
+				onAddAdminTrack: handleAddAdminTrack,
+				onDeleteAdminTrack: handleDeleteAdminTrack,
+				onToast: showToast
+			});
 			default: return null;
 		}
 	};
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-		className: "min-h-screen w-full luxury-stage-bg flex",
+		className: "min-h-screen w-full luxury-stage-bg flex relative",
 		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(GoldStardust, { count: 16 }),
+			/* @__PURE__ */ import_jsx_runtime.jsx(GoldConfettiBurst, { burstKey }),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("aside", {
-				className: "hidden lg:flex w-[264px] shrink-0 flex-col border-r border-[#f3c861]/25 bg-[#080603]/95 backdrop-blur-md sticky top-0 h-screen",
+				className: "hidden lg:flex w-[264px] shrink-0 flex-col border-r border-[#f3c861]/25 bg-[#080603]/95 backdrop-blur-md sticky top-0 h-screen z-10",
 				children: [
 					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 						type: "button",
@@ -18371,7 +20462,7 @@ function App() {
 				]
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("main", {
-				className: "flex-1 min-w-0 w-full flex items-start justify-center lg:py-4 lg:px-5",
+				className: "flex-1 min-w-0 w-full flex items-start justify-center lg:py-4 lg:px-5 relative z-10",
 				children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					id: "couture-screen-scroll",
 					className: previewMode === "mobile" ? "w-full lg:max-w-[430px] min-h-dvh lg:min-h-0 lg:h-[calc(100dvh-32px)] lg:max-h-[860px] lg:rounded-[40px] lg:border-[3px] lg:border-[#f3c861]/80 lg:shadow-[0_0_60px_rgba(243,200,97,0.28)] lg:overflow-y-auto overflow-x-clip flex flex-col bg-[#050402]" : "w-full lg:max-w-[920px] min-h-dvh lg:min-h-[calc(100dvh-32px)] lg:rounded-[30px] lg:border lg:border-[#f3c861]/55 lg:shadow-[0_0_50px_rgba(243,200,97,0.18)] lg:overflow-y-auto overflow-x-clip flex flex-col bg-[#050402]",
@@ -18477,25 +20568,39 @@ function App() {
 				})
 			}),
 			splashOpen && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-				className: "fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-6",
+				className: "fixed inset-0 z-50 bg-black/92 backdrop-blur-md flex items-center justify-center p-6",
 				onClick: () => setSplashOpen(false),
 				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "max-w-sm w-full text-center",
+					className: "max-w-sm w-full text-center relative",
 					onClick: (e) => e.stopPropagation(),
 					children: [
-						/* @__PURE__ */ import_jsx_runtime.jsx(SafeImage, {
-							src: "/assets/extracted/brand-logo.jpg",
-							alt: "COUTURE D'OR Official Emblem",
-							className: "w-72 h-72 mx-auto rounded-[48px] border-2 border-[#f5cf6e] shadow-[0_0_55px_rgba(243,200,97,0.45)] object-cover"
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "relative w-72 h-72 mx-auto flex items-center justify-center",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									"aria-hidden": "true",
+									className: "absolute -inset-4 rounded-full border border-dashed border-[#f5cf6e]/55 gold-spin-slow"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									"aria-hidden": "true",
+									className: "absolute -inset-1 rounded-[54px] bg-gradient-to-tr from-[#f5cf6e]/40 via-transparent to-[#fff4c4]/40 blur-xl"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx(SafeImage, {
+									src: "/assets/extracted/brand-logo.jpg",
+									alt: "COUTURE D'OR Official Emblem",
+									className: "relative w-72 h-72 rounded-[48px] border-2 border-[#f5cf6e] shadow-[0_0_55px_rgba(243,200,97,0.5)] object-cover"
+								})
+							]
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "text-[12px] tracking-[0.26em] text-[#fce597] mt-5 font-semibold",
+							className: "gold-text text-[13px] tracking-[0.28em] mt-6 font-bold",
+							style: { fontFamily: "var(--font-display)" },
 							children: "FASHION · TALENT · EXCELLENCE"
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 							type: "button",
 							onClick: () => setSplashOpen(false),
-							className: "mt-5 gold-btn rounded-full px-8 py-2.5 text-[13.5px] font-extrabold cursor-pointer",
+							className: "mt-5 gold-btn gold-shimmer-cta rounded-full px-8 py-3 min-h-[46px] text-[13.5px] font-extrabold cursor-pointer active:scale-95",
 							children: "Enter User Panel"
 						})
 					]
@@ -18564,30 +20669,34 @@ function App() {
 							className: "mt-3 gold-card rounded-xl py-2 px-3 text-[12px] tabular-nums",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 								className: "text-[#e7d4a2]",
-								children: "Official Certificate ID: "
+								children: "Participant Pass ID: "
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("strong", {
 								className: "text-[#ffe599]",
 								children: registrationSuccess.certId
 							})]
 						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-[11.5px] text-[#e7d4a2] mt-2 leading-snug",
+							children: "Your certificate will appear privately in your profile once issued by the COUTURE D'OR Admin."
+						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "mt-5 flex flex-col gap-2",
+							className: "mt-4 flex flex-col gap-2",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 								type: "button",
 								onClick: () => {
 									setRegistrationSuccess(null);
-									navigate("certificate");
+									navigate("profile");
 								},
-								className: "w-full gold-btn rounded-full py-2.5 text-[13.5px] font-extrabold cursor-pointer",
-								children: "View My Certificate →"
+								className: "w-full gold-btn rounded-full py-2.5 min-h-[44px] text-[13.5px] font-extrabold cursor-pointer",
+								children: "View My Profile →"
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 								type: "button",
 								onClick: () => {
 									setRegistrationSuccess(null);
-									navigate("home");
+									navigate("admin");
 								},
-								className: "w-full gold-outline-btn rounded-full py-2 text-[12.5px] font-semibold cursor-pointer",
-								children: "Back to Home"
+								className: "w-full gold-outline-btn rounded-full py-2 min-h-[42px] text-[12.5px] font-semibold cursor-pointer",
+								children: "Open Admin Studio (Issue Cert)"
 							})]
 						})
 					]
@@ -18655,9 +20764,9 @@ function App() {
 					]
 				})
 			}),
-			toast && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-				className: "fixed bottom-20 left-1/2 -translate-x-1/2 z-[60] gold-btn rounded-full px-5 py-2.5 text-[12.5px] font-extrabold shadow-[0_6px_30px_rgba(243,200,97,0.5)] max-w-[90vw] text-center",
-				children: toast
+			toast && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "toast-pop fixed bottom-24 left-1/2 z-[60] gold-btn rounded-full px-5 py-2.5 text-[12.5px] font-extrabold shadow-[0_10px_34px_rgba(243,200,97,0.55)] max-w-[92vw] flex items-center gap-2 text-center",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx(Sparkles, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: toast })]
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx(OfflineIndicator, {})
 		]

@@ -127,6 +127,7 @@ export function ScreenHeader({
   onMenu,
   onBack,
   onOpenNotifications,
+  onBrandClick,
 }: {
   mode?: 'menu' | 'back';
   compactBrand?: boolean;
@@ -134,9 +135,10 @@ export function ScreenHeader({
   onMenu: () => void;
   onBack: () => void;
   onOpenNotifications: () => void;
+  onBrandClick?: () => void;
 }) {
   return (
-    <header className="sticky top-0 z-30 flex items-center justify-between px-3.5 safe-pt pb-2 bg-[#050402]/88 backdrop-blur-md border-b border-[#f3c861]/15">
+    <header className="sticky top-0 z-30 flex items-center justify-between px-3.5 safe-pt pb-2 bg-[#050402]/90 backdrop-blur-xl border-b border-[#f3c861]/22 shadow-[0_8px_24px_rgba(0,0,0,0.45)]">
       <button
         type="button"
         onClick={mode === 'back' ? onBack : onMenu}
@@ -151,7 +153,18 @@ export function ScreenHeader({
       </button>
 
       <div className="flex-1 flex justify-center px-2 min-w-0">
-        <BrandLockup compact={compactBrand} />
+        {onBrandClick ? (
+          <button
+            type="button"
+            onClick={onBrandClick}
+            aria-label="Open COUTURE D'OR Royal Crest"
+            className="cursor-pointer active:scale-95 transition-transform"
+          >
+            <BrandLockup compact={compactBrand} />
+          </button>
+        ) : (
+          <BrandLockup compact={compactBrand} />
+        )}
       </div>
 
       <button
@@ -162,7 +175,7 @@ export function ScreenHeader({
       >
         <Bell className="w-5 h-5 text-[#fce597]" strokeWidth={2.2} />
         {unreadCount > 0 && (
-          <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center border border-[#0b0804] tabular-nums">
+          <span className="absolute -top-0.5 -right-0.5 min-w-[19px] h-[19px] px-1 rounded-full bg-gradient-to-b from-red-500 to-red-700 text-white text-[10px] font-bold flex items-center justify-center border border-[#0b0804] shadow-[0_0_10px_rgba(239,68,68,0.6)] tabular-nums">
             {unreadCount}
           </span>
         )}
@@ -257,9 +270,9 @@ export function BottomNav({
   return (
     <>
       {/* Spacer so last content never hides behind fixed mobile bottom bar */}
-      <div className="h-[78px] lg:h-0 shrink-0" aria-hidden="true" />
-      <nav className="fixed lg:sticky bottom-0 left-0 right-0 z-40 mt-auto px-2 safe-pb pt-1.5 bg-gradient-to-t from-[#050402] via-[#050402]/95 to-transparent">
-        <div className="gold-card-glow rounded-[22px] px-1 py-1.5 flex items-center justify-between max-w-[920px] mx-auto">
+      <div className="h-[84px] lg:h-0 shrink-0" aria-hidden="true" />
+      <nav className="fixed lg:sticky bottom-0 left-0 right-0 z-40 mt-auto px-2.5 safe-pb pt-2 bg-gradient-to-t from-[#050402] via-[#050402]/92 to-transparent">
+        <div className="glass-dock rounded-[24px] px-1.5 py-1.5 flex items-center justify-between max-w-[920px] mx-auto">
           {items.map((item, idx) => {
             const Icon = item.icon;
             const isActive =
@@ -269,20 +282,26 @@ export function BottomNav({
             return (
               <React.Fragment key={item.id}>
                 {idx > 0 && (
-                  <span className="h-6 w-[1px] bg-gradient-to-b from-transparent via-[#f3c861]/45 to-transparent shrink-0" />
+                  <span className="h-5 w-[1px] bg-gradient-to-b from-transparent via-[#f3c861]/30 to-transparent shrink-0" />
                 )}
                 <button
                   type="button"
                   onClick={() => onNavigate(item.id)}
-                  className={`flex-1 min-w-0 min-h-[48px] flex flex-col items-center justify-center py-1 px-0.5 rounded-2xl transition-all cursor-pointer active:scale-95 ${
+                  className={`relative flex-1 min-w-0 min-h-[50px] flex flex-col items-center justify-center py-1 px-0.5 rounded-[18px] transition-all cursor-pointer active:scale-95 ${
                     isActive
-                      ? 'bg-gradient-to-b from-[#ffe799] to-[#d49425] text-[#140c02] shadow-[0_0_16px_rgba(243,200,97,0.45)]'
+                      ? 'bg-gradient-to-b from-[#ffe99e] via-[#f3c861] to-[#c98b1e] text-[#140c02] shadow-[0_0_20px_rgba(243,200,97,0.5)]'
                       : 'text-[#fce9b5] hover:text-white hover:bg-[#f3c861]/10'
                   }`}
                 >
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute -top-0.5 left-1/2 -translate-x-1/2 w-5 h-[2.5px] rounded-full bg-[#fff9dc] shadow-[0_0_8px_#fff9dc]"
+                    />
+                  )}
                   <Icon className="w-[18px] h-[18px] shrink-0" />
                   <span
-                    className={`font-semibold mt-0.5 leading-tight truncate max-w-full ${
+                    className={`font-bold mt-0.5 leading-tight truncate max-w-full ${
                       variant === 'media' ? 'text-[9.5px] sm:text-[10.5px]' : 'text-[10px] sm:text-[11px]'
                     }`}
                   >

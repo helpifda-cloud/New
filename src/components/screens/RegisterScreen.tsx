@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   CalendarDays,
+  Camera,
   Check,
   CheckCircle2,
   CreditCard,
@@ -12,14 +13,18 @@ import {
   Mic,
   MoreHorizontal,
   Phone,
+  Ruler,
   Scissors,
   ShieldCheck,
   Sparkles,
   Star,
+  Trash2,
+  Upload,
   User,
 } from 'lucide-react';
-import type { ScreenId } from '../../data/coutureData';
+import type { ProfileFrameId, ScreenId } from '../../data/coutureData';
 import { BrandLockup, SafeImage } from '../CoutureChrome';
+import { ProfilePhotoFrame } from '../ProfilePhotoFrame';
 
 export interface RegistrationPayload {
   fullName: string;
@@ -27,14 +32,18 @@ export interface RegistrationPayload {
   phone: string;
   city: string;
   age: string;
+  height: string;
   gender: string;
   category: string;
   message: string;
   paymentMethod: string;
   certId: string;
+  photoUrl?: string;
 }
 
 interface RegisterScreenProps {
+  activeFrameId: ProfileFrameId;
+  customFramePng?: string | null;
   onBack: () => void;
   onComplete: (payload: RegistrationPayload) => void;
   onNavigate: (screen: ScreenId) => void;
@@ -58,18 +67,48 @@ const PAYMENT_METHODS = [
   { id: 'PayPal', label: 'PayPal', bg: 'bg-[#0b2957] text-[#7cc6ff]' },
 ];
 
-export function RegisterScreen({ onBack, onComplete }: RegisterScreenProps) {
+export function RegisterScreen({
+  activeFrameId,
+  customFramePng,
+  onBack,
+  onComplete,
+}: RegisterScreenProps) {
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [city, setCity] = useState('');
   const [age, setAge] = useState('');
+  const [height, setHeight] = useState('');
   const [gender, setGender] = useState('');
   const [category, setCategory] = useState('Model');
   const [message, setMessage] = useState('');
   const [paymentMethod, setPaymentMethod] = useState('Razorpay');
+  const [photoUrl, setPhotoUrl] = useState<string>('');
   const [error, setError] = useState('');
   const [processing, setProcessing] = useState(false);
+  const photoInputRef = useRef<HTMLInputElement | null>(null);
+
+  const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      setError('Please select a valid image file (JPG, PNG, or WEBP).');
+      return;
+    }
+    if (file.size > 4 * 1024 * 1024) {
+      setError('Photo size must be under 4 MB.');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        setPhotoUrl(reader.result);
+        setError('');
+      }
+    };
+    reader.readAsDataURL(file);
+    e.target.value = '';
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -88,19 +127,29 @@ export function RegisterScreen({ onBack, onComplete }: RegisterScreenProps) {
         phone: phone.trim(),
         city: city.trim(),
         age,
+        height: height.trim() || '5.7 ft',
         gender,
         category,
         message: message.trim(),
         paymentMethod,
         certId,
+        photoUrl: photoUrl || undefined,
       });
     }, 900);
   };
 
   return (
-    <div className="min-h-full flex flex-col luxury-stage-bg gold-ribbon-wave screen-enter pb-5">
+    <div className="min-h-full flex flex-col luxury-stage-bg gold-ribbon-wave screen-enter pb-6">
+      <input
+        ref={photoInputRef}
+        type="file"
+        accept="image/*"
+        onChange={handlePhotoUpload}
+        className="hidden"
+      />
+
       {/* Top Bar */}
-      <div className="sticky top-0 z-30 flex items-center justify-between px-3.5 safe-pt pb-2 bg-[#050402]/88 backdrop-blur-md border-b border-[#f3c861]/15">
+      <div className="sticky top-0 z-30 flex items-center justify-between px-3.5 safe-pt pb-2 bg-[#050402]/90 backdrop-blur-xl border-b border-[#f3c861]/20">
         <button
           type="button"
           onClick={onBack}
@@ -112,10 +161,10 @@ export function RegisterScreen({ onBack, onComplete }: RegisterScreenProps) {
         <div className="w-[72px]" />
       </div>
 
-      {/* Main Split Header & Form matching WA0033 */}
-      <div className="px-3 pt-2 grid grid-cols-1 sm:grid-cols-12 gap-3 items-start flex-1">
-        {/* Left Visual Column */}
-        <div className="hidden sm:flex sm:col-span-4 flex-col items-center text-center pt-2 sticky top-4">
+      {/* Main Split Header & Form */}
+      <div className="px-3 pt-3 grid grid-cols-1 sm:grid-cols-12 gap-3 items-start flex-1">
+        {/* Left Visual Column (desktop/tablet) */}
+        <div className="hidden sm:flex sm:col-span-4 flex-col items-center text-center pt-2 sticky top-20">
           <SafeImage
             src="/assets/extracted/hero-queen-register.jpg"
             alt="Couture D'Or Ambassador"
@@ -125,7 +174,7 @@ export function RegisterScreen({ onBack, onComplete }: RegisterScreenProps) {
             <SafeImage
               src="/assets/extracted/hero-trophy-register.jpg"
               alt="Golden Trophy"
-              className="h-28 w-auto object-contain mask-fade-edges"
+              className="h-28 w-auto object-contain mask-fade-edges gold-float"
             />
             <p className="gold-text-script text-[32px] leading-[0.88] text-left">
               Dream
@@ -156,6 +205,62 @@ export function RegisterScreen({ onBack, onComplete }: RegisterScreenProps) {
           </div>
 
           <div className="gold-card-glow rounded-[22px] p-3.5 sm:p-4 space-y-4">
+            {/* Participant Profile Photo Upload (Used for Profile & Certificate) */}
+            <div className="gold-card rounded-2xl p-3.5 flex flex-col sm:flex-row items-center gap-4">
+              <div className="w-[120px] h-[140px] shrink-0 pt-2">
+                {photoUrl ? (
+                  <ProfilePhotoFrame
+                    src={photoUrl}
+                    alt="Uploaded participant photo"
+                    frameId={activeFrameId}
+                    customFramePng={customFramePng}
+                    className="w-full h-full"
+                  />
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => photoInputRef.current?.click()}
+                    className="w-full h-full rounded-2xl border-2 border-dashed border-[#f3c861]/70 bg-[#120d06] flex flex-col items-center justify-center gap-2 text-[#fce597] hover:border-[#fff0ba] active:scale-95 transition-all cursor-pointer"
+                  >
+                    <Camera className="w-7 h-7 text-[#f5cf6e]" />
+                    <span className="text-[11px] font-bold text-center px-2 leading-tight">
+                      Add Photo
+                    </span>
+                  </button>
+                )}
+              </div>
+
+              <div className="flex-1 text-center sm:text-left min-w-0">
+                <div className="inline-flex items-center gap-1.5 gold-btn rounded-full px-3.5 py-1 text-[11px] font-bold mb-1.5">
+                  <Camera className="w-3.5 h-3.5" />
+                  Profile &amp; Certificate Photo
+                </div>
+                <p className="text-[12px] text-[#f2dfb0] leading-snug">
+                  Upload a clear portrait photo. This photo will appear on your official participant profile and issued certificate.
+                </p>
+                <div className="mt-2.5 flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                  <button
+                    type="button"
+                    onClick={() => photoInputRef.current?.click()}
+                    className="min-h-[40px] gold-outline-btn rounded-full px-4 py-1.5 text-[12px] font-bold inline-flex items-center gap-1.5 cursor-pointer active:scale-95"
+                  >
+                    <Upload className="w-3.5 h-3.5 text-[#f5cf6e]" />
+                    {photoUrl ? 'Change Photo' : 'Upload Photo'}
+                  </button>
+                  {photoUrl && (
+                    <button
+                      type="button"
+                      onClick={() => setPhotoUrl('')}
+                      className="min-h-[40px] rounded-full border border-red-500/50 bg-red-950/40 px-3.5 py-1.5 text-[12px] font-semibold text-red-200 inline-flex items-center gap-1.5 cursor-pointer active:scale-95"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                      Remove
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+
             {/* Personal Details */}
             <div>
               <div className="inline-flex items-center gap-2 gold-btn rounded-full px-4 py-1 text-[12px] font-bold mb-2.5">
@@ -173,7 +278,7 @@ export function RegisterScreen({ onBack, onComplete }: RegisterScreenProps) {
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       placeholder="Enter your full name"
-                      className="w-full bg-transparent text-[12.5px] text-white placeholder:text-[#a8956a] focus:outline-none"
+                      className="w-full bg-transparent text-[13px] text-white placeholder:text-[#a8956a] focus:outline-none"
                     />
                   </div>
                 </label>
@@ -187,7 +292,7 @@ export function RegisterScreen({ onBack, onComplete }: RegisterScreenProps) {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="Enter your email address"
-                      className="w-full bg-transparent text-[12.5px] text-white placeholder:text-[#a8956a] focus:outline-none"
+                      className="w-full bg-transparent text-[13px] text-white placeholder:text-[#a8956a] focus:outline-none"
                     />
                   </div>
                 </label>
@@ -201,7 +306,7 @@ export function RegisterScreen({ onBack, onComplete }: RegisterScreenProps) {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="Enter your mobile number"
-                      className="w-full bg-transparent text-[12.5px] text-white placeholder:text-[#a8956a] focus:outline-none tabular-nums"
+                      className="w-full bg-transparent text-[13px] text-white placeholder:text-[#a8956a] focus:outline-none tabular-nums"
                     />
                   </div>
                 </label>
@@ -214,8 +319,8 @@ export function RegisterScreen({ onBack, onComplete }: RegisterScreenProps) {
                       type="text"
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
-                      placeholder="Enter your city"
-                      className="w-full bg-transparent text-[12.5px] text-white placeholder:text-[#a8956a] focus:outline-none"
+                      placeholder="e.g. New Delhi, India"
+                      className="w-full bg-transparent text-[13px] text-white placeholder:text-[#a8956a] focus:outline-none"
                     />
                   </div>
                 </label>
@@ -227,7 +332,7 @@ export function RegisterScreen({ onBack, onComplete }: RegisterScreenProps) {
                     <select
                       value={age}
                       onChange={(e) => setAge(e.target.value)}
-                      className="w-full bg-transparent text-[12.5px] text-white focus:outline-none cursor-pointer"
+                      className="w-full bg-transparent text-[13px] text-white focus:outline-none cursor-pointer"
                     >
                       <option value="" className="bg-[#120d06]">Select Age</option>
                       {['16–20', '21–25', '26–30', '31–40', '40+'].map((a) => (
@@ -240,13 +345,27 @@ export function RegisterScreen({ onBack, onComplete }: RegisterScreenProps) {
                 </label>
 
                 <label className="gold-card rounded-xl px-3 py-2 flex items-center gap-2.5 focus-within:border-[#fff0ba]">
+                  <Ruler className="w-4 h-4 text-[#f5cf6e] shrink-0" />
+                  <div className="flex-1 min-w-0">
+                    <div className="text-[10.5px] font-bold text-[#fce597]">Height (Optional)</div>
+                    <input
+                      type="text"
+                      value={height}
+                      onChange={(e) => setHeight(e.target.value)}
+                      placeholder="e.g. 5.8 ft"
+                      className="w-full bg-transparent text-[13px] text-white placeholder:text-[#a8956a] focus:outline-none"
+                    />
+                  </div>
+                </label>
+
+                <label className="sm:col-span-2 gold-card rounded-xl px-3 py-2 flex items-center gap-2.5 focus-within:border-[#fff0ba]">
                   <User className="w-4 h-4 text-[#f5cf6e] shrink-0" />
                   <div className="flex-1 min-w-0">
                     <div className="text-[10.5px] font-bold text-[#fce597]">Gender *</div>
                     <select
                       value={gender}
                       onChange={(e) => setGender(e.target.value)}
-                      className="w-full bg-transparent text-[12.5px] text-white focus:outline-none cursor-pointer"
+                      className="w-full bg-transparent text-[13px] text-white focus:outline-none cursor-pointer"
                     >
                       <option value="" className="bg-[#120d06]">Select Gender</option>
                       {['Female', 'Male', 'Non-Binary', 'Prefer not to say'].map((g) => (
@@ -294,19 +413,19 @@ export function RegisterScreen({ onBack, onComplete }: RegisterScreenProps) {
               </div>
             </div>
 
-            {/* Additional Message */}
+            {/* Short Bio / Additional Message */}
             <div>
               <div className="inline-flex items-center gap-1.5 gold-btn rounded-full px-4 py-1 text-[12px] font-bold mb-2">
                 <MessageCircle className="w-3.5 h-3.5" />
-                Additional Message (Optional)
+                About You / Bio (Optional)
               </div>
               <div className="gold-card rounded-xl p-2.5">
                 <textarea
                   value={message}
                   onChange={(e) => setMessage(e.target.value.slice(0, 500))}
                   rows={2}
-                  placeholder="Write your message here..."
-                  className="w-full bg-transparent text-[12.5px] text-white placeholder:text-[#a8956a] focus:outline-none resize-none"
+                  placeholder="Share your fashion journey or quote for your profile..."
+                  className="w-full bg-transparent text-[13px] text-white placeholder:text-[#a8956a] focus:outline-none resize-none"
                 />
                 <div className="text-right text-[10.5px] text-[#e3cb91] tabular-nums">
                   {message.length} / 500
@@ -354,6 +473,10 @@ export function RegisterScreen({ onBack, onComplete }: RegisterScreenProps) {
               </div>
             </div>
 
+            <div className="rounded-xl border border-[#f3c861]/35 bg-[#120d06]/90 px-3 py-2 text-[11.5px] text-[#f4e3b8] leading-snug">
+              <strong className="text-[#ffe599]">Certificate Notice:</strong> Your official Certificate of Participation will be verified and issued by the COUTURE D&apos;OR Admin after registration.
+            </div>
+
             {error && (
               <p className="text-[12px] font-semibold text-red-300 bg-red-950/60 border border-red-500/50 rounded-xl px-3 py-2">
                 {error}
@@ -363,7 +486,7 @@ export function RegisterScreen({ onBack, onComplete }: RegisterScreenProps) {
             <button
               type="submit"
               disabled={processing}
-              className="w-full gold-btn rounded-full py-3.5 px-6 text-[15px] font-extrabold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
+              className="w-full gold-btn gold-shimmer-cta rounded-full py-3.5 px-6 min-h-[50px] text-[15px] font-extrabold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70 active:scale-[0.99]"
             >
               <Lock className="w-4 h-4" />
               {processing ? 'Processing Payment...' : 'Pay & Register Now →'}
@@ -377,15 +500,15 @@ export function RegisterScreen({ onBack, onComplete }: RegisterScreenProps) {
         <div className="gold-card rounded-full py-2.5 px-4 grid grid-cols-3 divide-x divide-[#f3c861]/35 text-center">
           <div className="flex items-center justify-center gap-1.5 text-[11px] font-semibold text-[#fff1cc]">
             <ShieldCheck className="w-4 h-4 text-[#f5cf6e] shrink-0" />
-            <span>Secure Payments</span>
+            <span>Secure</span>
           </div>
           <div className="flex items-center justify-center gap-1.5 text-[11px] font-semibold text-[#fff1cc]">
             <Lock className="w-4 h-4 text-[#f5cf6e] shrink-0" />
-            <span>Your Data is Safe</span>
+            <span>Private</span>
           </div>
           <div className="flex items-center justify-center gap-1.5 text-[11px] font-semibold text-[#fff1cc]">
             <CheckCircle2 className="w-4 h-4 text-[#f5cf6e] shrink-0" />
-            <span>Trusted Event</span>
+            <span>Verified</span>
           </div>
         </div>
       </div>
