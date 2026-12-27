@@ -100,16 +100,16 @@ export function RegisterScreen({ onBack, onComplete }: RegisterScreenProps) {
   return (
     <div className="min-h-full flex flex-col luxury-stage-bg gold-ribbon-wave screen-enter pb-5">
       {/* Top Bar */}
-      <div className="flex items-center justify-between px-4 pt-3 pb-1">
+      <div className="sticky top-0 z-30 flex items-center justify-between px-3.5 safe-pt pb-2 bg-[#050402]/88 backdrop-blur-md border-b border-[#f3c861]/15">
         <button
           type="button"
           onClick={onBack}
-          className="gold-outline-btn rounded-full px-4 py-1.5 text-[12px] font-semibold cursor-pointer"
+          className="gold-outline-btn rounded-full px-4 min-h-[42px] text-[13px] font-semibold cursor-pointer active:scale-95"
         >
           ← Back
         </button>
         <BrandLockup compact />
-        <div className="w-[68px]" />
+        <div className="w-[72px]" />
       </div>
 
       {/* Main Split Header & Form matching WA0033 */}
@@ -267,7 +267,7 @@ export function RegisterScreen({ onBack, onComplete }: RegisterScreenProps) {
                 Select Category *
               </div>
 
-              <div className="grid grid-cols-5 gap-1.5">
+              <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
                 {CATEGORIES.map(({ id, label, icon: Icon }) => {
                   const active = category === id;
                   return (
@@ -275,19 +275,19 @@ export function RegisterScreen({ onBack, onComplete }: RegisterScreenProps) {
                       key={id}
                       type="button"
                       onClick={() => setCategory(id)}
-                      className={`relative rounded-xl px-1 py-2.5 flex flex-col items-center justify-center text-center gap-1 cursor-pointer transition-all ${
+                      className={`relative rounded-xl px-2 py-3 min-h-[68px] flex flex-col items-center justify-center text-center gap-1.5 cursor-pointer transition-all active:scale-95 ${
                         active
                           ? 'gold-btn shadow-[0_0_16px_rgba(243,200,97,0.5)]'
                           : 'gold-card text-[#fff1c9] hover:border-[#f3c861]'
                       }`}
                     >
                       {active && (
-                        <span className="absolute top-1 right-1 w-3.5 h-3.5 rounded-full bg-[#160e02] text-[#ffe599] flex items-center justify-center">
+                        <span className="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-[#160e02] text-[#ffe599] flex items-center justify-center">
                           <Check className="w-2.5 h-2.5" strokeWidth={3} />
                         </span>
                       )}
                       <Icon className="w-5 h-5" />
-                      <span className="text-[9.5px] font-bold leading-tight">{label}</span>
+                      <span className="text-[11px] font-bold leading-tight">{label}</span>
                     </button>
                   );
                 })}
@@ -321,7 +321,7 @@ export function RegisterScreen({ onBack, onComplete }: RegisterScreenProps) {
                 Payment Details * (Mandatory)
               </div>
 
-              <div className="grid grid-cols-4 sm:grid-cols-7 gap-1.5 mb-2.5">
+              <div className="grid grid-cols-3 sm:grid-cols-7 gap-2 mb-3">
                 {PAYMENT_METHODS.map((pm) => {
                   const active = paymentMethod === pm.id;
                   return (
@@ -329,10 +329,10 @@ export function RegisterScreen({ onBack, onComplete }: RegisterScreenProps) {
                       key={pm.id}
                       type="button"
                       onClick={() => setPaymentMethod(pm.id)}
-                      className={`rounded-lg py-2 px-1 text-[10px] font-extrabold tracking-tight border transition-all cursor-pointer ${pm.bg} ${
+                      className={`rounded-xl py-2.5 px-1.5 min-h-[44px] text-[11.5px] font-extrabold tracking-tight border transition-all cursor-pointer active:scale-95 ${pm.bg} ${
                         active
                           ? 'border-[#ffe599] ring-2 ring-[#f3c861]/70 scale-[1.03]'
-                          : 'border-[#f3c861]/30 opacity-80 hover:opacity-100'
+                          : 'border-[#f3c861]/30 opacity-85 hover:opacity-100'
                       }`}
                     >
                       {pm.label}

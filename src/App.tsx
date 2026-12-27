@@ -203,6 +203,12 @@ export default function App() {
     }, 2600);
   };
 
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    const stageEl = document.getElementById('couture-screen-scroll');
+    if (stageEl) stageEl.scrollTo({ top: 0, behavior: 'auto' });
+  };
+
   const navigate = (next: ScreenId) => {
     void triggerHaptic('light');
     if (next !== screen) {
@@ -211,8 +217,7 @@ export default function App() {
     }
     setMenuOpen(false);
     setNotifOpen(false);
-    const stageEl = document.getElementById('couture-screen-scroll');
-    if (stageEl) stageEl.scrollTo({ top: 0, behavior: 'smooth' });
+    requestAnimationFrame(scrollToTop);
   };
 
   const goBack = () => {
@@ -224,6 +229,7 @@ export default function App() {
     } else {
       setScreen('home');
     }
+    requestAnimationFrame(scrollToTop);
   };
 
   const handleSelectParticipant = (id: string) => {
@@ -568,13 +574,13 @@ export default function App() {
       </aside>
 
       {/* Main Content Stage */}
-      <main className="flex-1 min-w-0 flex items-start justify-center lg:py-4 lg:px-5">
+      <main className="flex-1 min-w-0 w-full flex items-start justify-center lg:py-4 lg:px-5">
         <div
           id="couture-screen-scroll"
           className={
             previewMode === 'mobile'
-              ? 'w-full max-w-[430px] min-h-dvh lg:min-h-0 lg:h-[calc(100dvh-32px)] lg:max-h-[860px] lg:rounded-[40px] lg:border-[3px] lg:border-[#f3c861]/80 lg:shadow-[0_0_60px_rgba(243,200,97,0.28)] overflow-y-auto flex flex-col bg-[#050402]'
-              : 'w-full max-w-[920px] min-h-dvh lg:min-h-[calc(100dvh-32px)] lg:rounded-[30px] lg:border lg:border-[#f3c861]/55 lg:shadow-[0_0_50px_rgba(243,200,97,0.18)] overflow-y-auto flex flex-col bg-[#050402]'
+              ? 'w-full lg:max-w-[430px] min-h-dvh lg:min-h-0 lg:h-[calc(100dvh-32px)] lg:max-h-[860px] lg:rounded-[40px] lg:border-[3px] lg:border-[#f3c861]/80 lg:shadow-[0_0_60px_rgba(243,200,97,0.28)] lg:overflow-y-auto overflow-x-clip flex flex-col bg-[#050402]'
+              : 'w-full lg:max-w-[920px] min-h-dvh lg:min-h-[calc(100dvh-32px)] lg:rounded-[30px] lg:border lg:border-[#f3c861]/55 lg:shadow-[0_0_50px_rgba(243,200,97,0.18)] lg:overflow-y-auto overflow-x-clip flex flex-col bg-[#050402]'
           }
         >
           {renderScreen()}

@@ -136,12 +136,12 @@ export function ScreenHeader({
   onOpenNotifications: () => void;
 }) {
   return (
-    <header className="relative z-20 flex items-start justify-between px-4 safe-pt pb-1">
+    <header className="sticky top-0 z-30 flex items-center justify-between px-3.5 safe-pt pb-2 bg-[#050402]/88 backdrop-blur-md border-b border-[#f3c861]/15">
       <button
         type="button"
         onClick={mode === 'back' ? onBack : onMenu}
         aria-label={mode === 'back' ? 'Go back' : 'Open menu'}
-        className="w-11 h-11 rounded-full gold-outline-btn flex items-center justify-center shrink-0 cursor-pointer"
+        className="w-11 h-11 rounded-full gold-outline-btn flex items-center justify-center shrink-0 cursor-pointer active:scale-95"
       >
         {mode === 'back' ? (
           <ChevronLeft className="w-6 h-6 text-[#fce597]" strokeWidth={2.4} />
@@ -150,7 +150,7 @@ export function ScreenHeader({
         )}
       </button>
 
-      <div className="flex-1 flex justify-center -mt-0.5 px-2">
+      <div className="flex-1 flex justify-center px-2 min-w-0">
         <BrandLockup compact={compactBrand} />
       </div>
 
@@ -158,7 +158,7 @@ export function ScreenHeader({
         type="button"
         onClick={onOpenNotifications}
         aria-label="Open notifications"
-        className="relative w-11 h-11 rounded-full gold-outline-btn flex items-center justify-center shrink-0 cursor-pointer"
+        className="relative w-11 h-11 rounded-full gold-outline-btn flex items-center justify-center shrink-0 cursor-pointer active:scale-95"
       >
         <Bell className="w-5 h-5 text-[#fce597]" strokeWidth={2.2} />
         {unreadCount > 0 && (
@@ -255,38 +255,46 @@ export function BottomNav({
   const items = variant === 'media' ? mediaItems : defaultItems;
 
   return (
-    <nav className="sticky bottom-0 z-30 mt-auto px-2 safe-pb pt-1.5 bg-gradient-to-t from-[#050402] via-[#050402]/95 to-transparent">
-      <div className="gold-card-glow rounded-[26px] px-1.5 py-2 flex items-center justify-between">
-        {items.map((item, idx) => {
-          const Icon = item.icon;
-          const isActive =
-            active === item.id ||
-            (item.id === 'awards' && active === 'results') ||
-            (item.id === 'participants' && active === 'voting');
-          return (
-            <React.Fragment key={item.id}>
-              {idx > 0 && (
-                <span className="h-7 w-[1px] bg-gradient-to-b from-transparent via-[#f3c861]/55 to-transparent shrink-0" />
-              )}
-              <button
-                type="button"
-                onClick={() => onNavigate(item.id)}
-                className={`flex-1 min-w-0 min-h-[46px] flex flex-col items-center justify-center py-1 px-1 rounded-2xl transition-all cursor-pointer ${
-                  isActive
-                    ? 'bg-gradient-to-b from-[#ffe799] to-[#d49425] text-[#140c02] shadow-[0_0_16px_rgba(243,200,97,0.45)]'
-                    : 'text-[#fce9b5] hover:text-white hover:bg-[#f3c861]/10'
-                }`}
-              >
-                <Icon className="w-[19px] h-[19px] shrink-0" />
-                <span className="text-[10px] font-semibold mt-0.5 leading-tight truncate max-w-full">
-                  {item.label}
-                </span>
-              </button>
-            </React.Fragment>
-          );
-        })}
-      </div>
-    </nav>
+    <>
+      {/* Spacer so last content never hides behind fixed mobile bottom bar */}
+      <div className="h-[78px] lg:h-0 shrink-0" aria-hidden="true" />
+      <nav className="fixed lg:sticky bottom-0 left-0 right-0 z-40 mt-auto px-2 safe-pb pt-1.5 bg-gradient-to-t from-[#050402] via-[#050402]/95 to-transparent">
+        <div className="gold-card-glow rounded-[22px] px-1 py-1.5 flex items-center justify-between max-w-[920px] mx-auto">
+          {items.map((item, idx) => {
+            const Icon = item.icon;
+            const isActive =
+              active === item.id ||
+              (item.id === 'awards' && active === 'results') ||
+              (item.id === 'participants' && active === 'voting');
+            return (
+              <React.Fragment key={item.id}>
+                {idx > 0 && (
+                  <span className="h-6 w-[1px] bg-gradient-to-b from-transparent via-[#f3c861]/45 to-transparent shrink-0" />
+                )}
+                <button
+                  type="button"
+                  onClick={() => onNavigate(item.id)}
+                  className={`flex-1 min-w-0 min-h-[48px] flex flex-col items-center justify-center py-1 px-0.5 rounded-2xl transition-all cursor-pointer active:scale-95 ${
+                    isActive
+                      ? 'bg-gradient-to-b from-[#ffe799] to-[#d49425] text-[#140c02] shadow-[0_0_16px_rgba(243,200,97,0.45)]'
+                      : 'text-[#fce9b5] hover:text-white hover:bg-[#f3c861]/10'
+                  }`}
+                >
+                  <Icon className="w-[18px] h-[18px] shrink-0" />
+                  <span
+                    className={`font-semibold mt-0.5 leading-tight truncate max-w-full ${
+                      variant === 'media' ? 'text-[9.5px] sm:text-[10.5px]' : 'text-[10px] sm:text-[11px]'
+                    }`}
+                  >
+                    {item.label}
+                  </span>
+                </button>
+              </React.Fragment>
+            );
+          })}
+        </div>
+      </nav>
+    </>
   );
 }
 

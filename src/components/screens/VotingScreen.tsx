@@ -104,8 +104,8 @@ export function VotingScreen({
       </div>
 
       {/* Category Filter Tabs */}
-      <div className="px-3 pb-3 overflow-x-auto">
-        <div className="flex items-center gap-2 min-w-max mx-auto justify-center">
+      <div className="px-3.5 pb-3 overflow-x-auto no-scrollbar">
+        <div className="flex items-center gap-2 min-w-max justify-start sm:justify-center sm:mx-auto">
           {TABS.map((tab) => {
             const isActive = activeTab === tab;
             return (
@@ -116,7 +116,7 @@ export function VotingScreen({
                   setActiveTab(tab);
                   setPage(0);
                 }}
-                className={`px-4 py-2 rounded-full text-[12px] font-semibold whitespace-nowrap cursor-pointer ${
+                className={`min-h-[42px] px-4 py-2 rounded-full text-[12.5px] font-semibold whitespace-nowrap cursor-pointer active:scale-95 ${
                   isActive ? 'gold-btn' : 'gold-outline-btn text-[#fff2cc]'
                 }`}
               >
@@ -128,30 +128,30 @@ export function VotingScreen({
       </div>
 
       {/* Live Countdown Strip */}
-      <div className="px-3 pb-4">
-        <div className="gold-card-glow rounded-full px-3.5 py-2.5 flex items-center justify-between gap-2">
+      <div className="px-3.5 pb-4">
+        <div className="gold-card-glow rounded-[22px] sm:rounded-full px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            <Clock className="w-6 h-6 text-[#f5cf6e] shrink-0" />
-            <span className="text-[12px] sm:text-[13px] font-semibold text-[#fff5da] whitespace-nowrap">
+            <Clock className="w-5 h-5 text-[#f5cf6e] shrink-0" />
+            <span className="text-[13px] font-semibold text-[#fff5da] whitespace-nowrap">
               Voting Ends In :
             </span>
           </div>
-          <div className="flex items-center gap-1.5 sm:gap-2 tabular-nums">
+          <div className="w-full sm:w-auto grid grid-cols-4 sm:flex items-center gap-2 tabular-nums">
             {[
               { val: days, label: 'Days' },
               { val: hours, label: 'Hours' },
               { val: mins, label: 'Min' },
               { val: secs, label: 'Sec' },
-            ].map((u, i) => (
-              <React.Fragment key={u.label}>
-                {i > 0 && <span className="h-6 w-[1px] bg-[#f3c861]/40" />}
-                <div className="text-center min-w-[34px]">
-                  <div className="text-[16px] sm:text-[18px] font-bold text-[#ffe599] leading-none">
-                    {String(u.val).padStart(2, '0')}
-                  </div>
-                  <div className="text-[9.5px] text-[#e8d5a1] mt-0.5">{u.label}</div>
+            ].map((u) => (
+              <div
+                key={u.label}
+                className="text-center rounded-xl bg-[#140e06]/80 border border-[#f3c861]/25 sm:border-0 sm:bg-transparent py-1.5 sm:py-0 px-2 sm:min-w-[44px]"
+              >
+                <div className="text-[18px] font-bold text-[#ffe599] leading-none">
+                  {String(u.val).padStart(2, '0')}
                 </div>
-              </React.Fragment>
+                <div className="text-[10px] text-[#e8d5a1] mt-0.5">{u.label}</div>
+              </div>
             ))}
           </div>
         </div>

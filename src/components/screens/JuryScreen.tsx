@@ -80,9 +80,9 @@ export function JuryScreen({ unreadCount, onOpenMenu, onNavigate, onOpenNotifica
 
       {/* Quote Box */}
       <div className="px-3 py-4">
-        <div className="gold-card-glow rounded-full px-5 py-3 flex items-center justify-center gap-2 text-center">
+        <div className="gold-card-glow rounded-2xl sm:rounded-full px-4 sm:px-5 py-3 flex items-center justify-center gap-2 text-center">
           <span className="text-[#f5cf6e] text-2xl font-serif leading-none self-start">&ldquo;</span>
-          <p className="text-[12px] sm:text-[13.5px] italic text-[#fff4d6] font-serif leading-snug">
+          <p className="text-[12.5px] sm:text-[13.5px] italic text-[#fff4d6] font-serif leading-snug">
             Our Esteemed Jury Brings Together Experience, Creativity and a Passion for Fashion.
           </p>
           <span className="text-[#f5cf6e] text-2xl font-serif leading-none self-end">&rdquo;</span>
@@ -98,10 +98,10 @@ export function JuryScreen({ unreadCount, onOpenMenu, onNavigate, onOpenNotifica
           onClick={() => setSelected(null)}
         >
           <div
-            className="gold-card-glow rounded-[24px] max-w-sm w-full overflow-hidden"
+            className="gold-card-glow rounded-[24px] max-w-sm w-full max-h-[88vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="relative h-56">
+            <div className="relative h-56 shrink-0">
               <SafeImage
                 src={selected.image}
                 alt={selected.name}
@@ -111,20 +111,20 @@ export function JuryScreen({ unreadCount, onOpenMenu, onNavigate, onOpenNotifica
                 type="button"
                 onClick={() => setSelected(null)}
                 aria-label="Close jury detail"
-                className="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/70 border border-[#f5cf6e] text-[#fce597] flex items-center justify-center cursor-pointer"
+                className="absolute top-3 right-3 w-10 h-10 rounded-full bg-black/75 border border-[#f5cf6e] text-[#fce597] flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
               >
-                <X className="w-4.5 h-4.5" />
+                <X className="w-5 h-5" />
               </button>
             </div>
             <div className="p-5 text-center">
               <h3 className="text-[22px] font-bold text-[#fff4d4] font-serif">{selected.name}</h3>
               <p className="text-[12.5px] font-semibold text-[#f5cf6e] mt-0.5">{selected.role}</p>
-              <p className="text-[11px] text-[#e5d2a1] mt-1">{selected.experience}</p>
-              <p className="text-[13px] text-[#fff6df] mt-3 leading-relaxed">{selected.bio}</p>
+              <p className="text-[11.5px] text-[#e5d2a1] mt-1">{selected.experience}</p>
+              <p className="text-[13.5px] text-[#fff6df] mt-3 leading-relaxed">{selected.bio}</p>
               <button
                 type="button"
                 onClick={() => setSelected(null)}
-                className="mt-4 gold-btn rounded-full px-6 py-2 text-[12.5px] font-bold cursor-pointer"
+                className="mt-4 min-h-[44px] w-full gold-btn rounded-full px-6 py-2.5 text-[13.5px] font-bold cursor-pointer active:scale-[0.98] transition-transform"
               >
                 Close
               </button>

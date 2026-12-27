@@ -35,38 +35,41 @@ export function SupportScreen({
     {
       label: 'Email Us',
       value: 'info@couturedor.com',
+      href: 'mailto:info@couturedor.com',
       icon: Mail,
       onClick: () => {
         navigator.clipboard?.writeText('info@couturedor.com').catch(() => {});
-        onToast('Email copied: info@couturedor.com');
+        onToast('Opening Email: info@couturedor.com');
       },
       green: false,
     },
     {
       label: 'Call Us',
       value: '+91 7088612003',
+      href: 'tel:+917088612003',
       icon: Phone,
       onClick: () => {
         navigator.clipboard?.writeText('+91 7088612003').catch(() => {});
-        onToast('Phone number copied: +91 7088612003');
+        onToast('Calling +91 7088612003...');
       },
       green: false,
     },
     {
       label: 'WhatsApp',
       value: '+91 7088612003',
+      href: 'https://wa.me/917088612003',
       icon: MessageCircle,
       onClick: () => {
-        navigator.clipboard?.writeText('+91 7088612003').catch(() => {});
-        onToast('WhatsApp number copied: +91 7088612003');
+        onToast('Opening WhatsApp support...');
       },
       green: true,
     },
     {
       label: 'Our Address',
       value: 'New Delhi, India',
+      href: undefined,
       icon: MapPin,
-      onClick: () => onToast('Couture D\'Or Venue: New Delhi, India'),
+      onClick: () => onToast("Couture D'Or Venue: New Delhi, India"),
       green: false,
     },
   ];
@@ -101,30 +104,51 @@ export function SupportScreen({
       </div>
 
       {/* 2x2 Contact Cards */}
-      <section className="px-3 pt-1 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-        {contactItems.map(({ label, value, icon: Icon, onClick, green }) => (
-          <button
-            key={label}
-            type="button"
-            onClick={onClick}
-            className="gold-card rounded-[20px] px-4 py-3 flex items-center gap-3 hover:border-[#fff0ba] transition-all cursor-pointer text-left"
-          >
-            <div
-              className={`w-11 h-11 rounded-full flex items-center justify-center shrink-0 ${
-                green
-                  ? 'bg-[#25d366]/20 border border-[#25d366] text-[#45e880]'
-                  : 'bg-[#f3c861]/15 border border-[#f5cf6e]/70 text-[#fce597]'
-              }`}
+      <section className="px-3.5 pt-1 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        {contactItems.map(({ label, value, href, icon: Icon, onClick, green }) => {
+          const inner = (
+            <>
+              <div
+                className={`w-11 h-11 rounded-full flex items-center justify-center shrink-0 ${
+                  green
+                    ? 'bg-[#25d366]/20 border border-[#25d366] text-[#45e880]'
+                    : 'bg-[#f3c861]/15 border border-[#f5cf6e]/70 text-[#fce597]'
+                }`}
+              >
+                <Icon className="w-5.5 h-5.5" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="text-[15px] font-bold text-white leading-tight">{label}</div>
+                <div className="text-[12.5px] text-[#f4e0ae] truncate tabular-nums mt-0.5">{value}</div>
+              </div>
+              <ChevronRight className="w-5 h-5 text-[#f5cf6e] shrink-0" />
+            </>
+          );
+          if (href) {
+            return (
+              <a
+                key={label}
+                href={href}
+                target={href.startsWith('https://') ? '_blank' : undefined}
+                rel={href.startsWith('https://') ? 'noopener noreferrer' : undefined}
+                onClick={onClick}
+                className="gold-card rounded-[20px] px-4 py-3.5 min-h-[64px] flex items-center gap-3 hover:border-[#fff0ba] active:scale-[0.98] transition-all text-left"
+              >
+                {inner}
+              </a>
+            );
+          }
+          return (
+            <button
+              key={label}
+              type="button"
+              onClick={onClick}
+              className="gold-card rounded-[20px] px-4 py-3.5 min-h-[64px] flex items-center gap-3 hover:border-[#fff0ba] active:scale-[0.98] transition-all cursor-pointer text-left"
             >
-              <Icon className="w-5.5 h-5.5" />
-            </div>
-            <div className="min-w-0 flex-1">
-              <div className="text-[15px] font-bold text-white leading-tight">{label}</div>
-              <div className="text-[12px] text-[#f4e0ae] truncate tabular-nums mt-0.5">{value}</div>
-            </div>
-            <ChevronRight className="w-5 h-5 text-[#f5cf6e] shrink-0" />
-          </button>
-        ))}
+              {inner}
+            </button>
+          );
+        })}
       </section>
 
       {/* Frequently Asked Questions Accordion */}

@@ -11,7 +11,6 @@ interface EventsScreenProps {
 }
 
 export function EventsScreen({ unreadCount, onOpenMenu, onNavigate, onOpenNotifications }: EventsScreenProps) {
-  // Live countdown starting at 118 Days, 22 Hours, 45 Minutes, 30 Seconds (exact match to WA0024!)
   const [secondsLeft, setSecondsLeft] = useState(118 * 86400 + 22 * 3600 + 45 * 60 + 30);
 
   useEffect(() => {
@@ -30,7 +29,7 @@ export function EventsScreen({ unreadCount, onOpenMenu, onNavigate, onOpenNotifi
     <div className="min-h-full flex flex-col luxury-stage-bg gold-ribbon-wave screen-enter">
       <ScreenHeader
         mode="menu"
-        compactBrand={false}
+        compactBrand={true}
         unreadCount={unreadCount}
         onMenu={onOpenMenu}
         onBack={() => {}}
@@ -38,16 +37,16 @@ export function EventsScreen({ unreadCount, onOpenMenu, onNavigate, onOpenNotifi
       />
 
       {/* Hero Section */}
-      <section className="relative px-4 pt-1 pb-2 grid grid-cols-12 items-center">
-        <div className="col-span-5 relative -ml-2">
+      <section className="relative px-4 pt-3 pb-3 grid grid-cols-12 items-center gap-2">
+        <div className="col-span-5">
           <SafeImage
             src="/assets/extracted/hero-queen-events.jpg"
             alt="Couture D'Or Events Queen"
-            className="w-full h-[215px] sm:h-[250px] object-cover object-top mask-fade-edges"
+            className="w-full h-[175px] sm:h-[235px] object-cover object-top rounded-2xl mask-fade-edges"
           />
         </div>
-        <div className="col-span-7 text-center pl-1">
-          <h1 className="gold-text-script text-[54px] sm:text-[66px] leading-[0.88]">Events</h1>
+        <div className="col-span-7 text-center">
+          <h1 className="gold-text-script text-[52px] sm:text-[66px] leading-[0.88]">Events</h1>
           <p className="text-[14px] sm:text-[15.5px] italic text-[#fff4d6] font-serif mt-2">
             Be a Part of Our Prestigious Events
           </p>
@@ -55,51 +54,51 @@ export function EventsScreen({ unreadCount, onOpenMenu, onNavigate, onOpenNotifi
       </section>
 
       {/* Upcoming Event Pill */}
-      <div className="px-4 -mt-3 mb-3 flex justify-center relative z-10">
-        <div className="gold-card-glow rounded-full px-7 py-2 inline-flex items-center gap-2.5">
+      <div className="px-4 mb-3 flex justify-center">
+        <div className="gold-card-glow rounded-full px-6 py-2 inline-flex items-center gap-2">
           <CalendarDays className="w-5 h-5 text-[#f5cf6e]" />
-          <span className="gold-text text-[18px] font-bold font-serif">Upcoming Event</span>
+          <span className="gold-text text-[17px] font-bold font-serif">Upcoming Event</span>
         </div>
       </div>
 
-      {/* Main Event Showcase Card */}
-      <section className="px-3 flex-1">
+      {/* Main Event Showcase Card — Stacked on Mobile, Split on Tablet+ */}
+      <section className="px-3.5 flex-1">
         <div className="gold-card-glow rounded-[26px] overflow-hidden">
-          <div className="grid grid-cols-12 items-stretch">
-            <div className="col-span-6 relative min-h-[210px]">
+          <div className="grid grid-cols-1 sm:grid-cols-12 items-stretch">
+            <div className="sm:col-span-6 relative h-[210px] sm:h-auto sm:min-h-[240px]">
               <SafeImage
                 src="/assets/extracted/events-runway.jpg"
                 alt="Couture D'Or Runway Show"
                 className="w-full h-full object-cover object-top"
               />
-              <div className="absolute inset-y-0 right-0 w-10 bg-gradient-to-r from-transparent to-[#0d0904]" />
+              <div className="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-[#0d0904] via-transparent to-transparent" />
             </div>
 
-            <div className="col-span-6 p-3.5 sm:p-5 flex flex-col justify-center items-center text-center bg-gradient-to-br from-[#0e0a05] to-[#1a1207]">
-              <p className="text-[9.5px] sm:text-[11px] font-semibold tracking-[0.14em] text-[#fce597]">
+            <div className="sm:col-span-6 p-5 flex flex-col justify-center items-center text-center bg-gradient-to-b sm:bg-gradient-to-br from-[#0e0a05] to-[#1a1207]">
+              <p className="text-[10.5px] font-semibold tracking-[0.16em] text-[#fce597]">
                 INTERNATIONAL FASHION EVENT
               </p>
               <h2
-                className="gold-text text-[21px] sm:text-[26px] font-bold tracking-[0.04em] mt-1 leading-tight"
+                className="gold-text text-[26px] sm:text-[28px] font-bold tracking-[0.04em] mt-1 leading-tight"
                 style={{ fontFamily: 'var(--font-display)' }}
               >
                 COUTURE D&apos;OR
               </h2>
 
-              <div className="mt-3 gold-btn rounded-full px-3.5 py-1.5 inline-flex items-center gap-1.5 text-[11px] sm:text-[12px] font-extrabold whitespace-nowrap tabular-nums">
-                <CalendarDays className="w-3.5 h-3.5 shrink-0" />
+              <div className="mt-3 gold-btn rounded-full px-4 py-1.5 inline-flex items-center gap-1.5 text-[12px] font-extrabold whitespace-nowrap tabular-nums">
+                <CalendarDays className="w-4 h-4 shrink-0" />
                 25–26 APRIL 2026
               </div>
 
-              <p className="mt-2.5 inline-flex items-center gap-1 text-[11.5px] sm:text-[12.5px] font-semibold text-[#fff1c9]">
-                <MapPin className="w-3.5 h-3.5 text-[#f5cf6e] shrink-0" />
+              <p className="mt-2.5 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#fff1c9]">
+                <MapPin className="w-4 h-4 text-[#f5cf6e] shrink-0" />
                 NEW DELHI, INDIA
               </p>
 
               <button
                 type="button"
                 onClick={() => onNavigate('register')}
-                className="mt-3.5 gold-outline-btn rounded-full px-5 py-2 text-[12.5px] font-bold whitespace-nowrap cursor-pointer"
+                className="mt-4 w-full sm:w-auto gold-outline-btn rounded-full px-7 py-3 min-h-[46px] text-[13.5px] font-bold whitespace-nowrap cursor-pointer active:scale-95"
               >
                 Register Now →
               </button>
@@ -127,17 +126,17 @@ export function EventsScreen({ unreadCount, onOpenMenu, onNavigate, onOpenNotifi
           </div>
         </div>
 
-        {/* Additional Schedule Highlights */}
-        <div className="mt-3 grid grid-cols-2 gap-2.5">
-          <div className="gold-card rounded-2xl p-3">
-            <p className="text-[11px] font-bold text-[#f5cf6e]">Day 1 · 25 April</p>
-            <p className="text-[13px] font-semibold text-white mt-0.5">Opening &amp; Designer Showcase</p>
-            <p className="text-[11px] text-[#dfd0ab] mt-0.5">Red Carpet 5:00 PM · Grand Hall</p>
+        {/* Schedule Highlights */}
+        <div className="mt-3.5 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div className="gold-card rounded-2xl p-4">
+            <p className="text-[11.5px] font-bold text-[#f5cf6e]">Day 1 · 25 April</p>
+            <p className="text-[14px] font-semibold text-white mt-0.5">Opening &amp; Designer Showcase</p>
+            <p className="text-[12px] text-[#dfd0ab] mt-0.5">Red Carpet 5:00 PM · Grand Hall</p>
           </div>
-          <div className="gold-card rounded-2xl p-3">
-            <p className="text-[11px] font-bold text-[#f5cf6e]">Day 2 · 26 April</p>
-            <p className="text-[13px] font-semibold text-white mt-0.5">Grand Finale &amp; Crowning</p>
-            <p className="text-[11px] text-[#dfd0ab] mt-0.5">Awards Night 6:30 PM · Main Stage</p>
+          <div className="gold-card rounded-2xl p-4">
+            <p className="text-[11.5px] font-bold text-[#f5cf6e]">Day 2 · 26 April</p>
+            <p className="text-[14px] font-semibold text-white mt-0.5">Grand Finale &amp; Crowning</p>
+            <p className="text-[12px] text-[#dfd0ab] mt-0.5">Awards Night 6:30 PM · Main Stage</p>
           </div>
         </div>
       </section>

@@ -101,8 +101,8 @@ export function GalleryScreen({
       </div>
 
       {/* Category Filter Pills */}
-      <div className="px-3 pb-3 overflow-x-auto">
-        <div className="flex items-center gap-1.5 min-w-max mx-auto justify-center">
+      <div className="px-3.5 pb-3 overflow-x-auto no-scrollbar">
+        <div className="flex items-center gap-2 min-w-max justify-start sm:justify-center sm:mx-auto">
           {FILTERS.map(({ id, label, icon: Icon }) => {
             const isActive = active === id;
             return (
@@ -110,7 +110,7 @@ export function GalleryScreen({
                 key={id}
                 type="button"
                 onClick={() => setActive(id)}
-                className={`px-3.5 py-2 rounded-full text-[11.5px] font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-all ${
+                className={`min-h-[42px] px-4 py-2 rounded-full text-[12px] font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-all active:scale-95 ${
                   isActive ? 'gold-btn' : 'gold-outline-btn text-[#fff2cc]'
                 }`}
               >

@@ -53,23 +53,23 @@ export function SponsorsScreen({ unreadCount, onBack, onNavigate, onOpenNotifica
         />
       </div>
 
-      {/* 3x3 White & Gold Sponsor Logo Cards */}
-      <div className="px-3 pt-2 grid grid-cols-3 gap-2.5 flex-1 content-start">
+      {/* Responsive Sponsor Logo Cards */}
+      <div className="px-3.5 pt-2 grid grid-cols-2 sm:grid-cols-3 gap-3 flex-1 content-start">
         {SPONSORS.map((sp) => (
           <button
             key={sp.id}
             type="button"
             onClick={() => setSelected(sp)}
-            className="flex flex-col items-center group cursor-pointer"
+            className="flex flex-col items-center group cursor-pointer active:scale-95 transition-transform"
           >
-            <div className="w-full aspect-[16/10] bg-white rounded-xl border-2 border-[#f2c459] shadow-[0_0_18px_rgba(243,200,97,0.22)] overflow-hidden p-1 group-hover:scale-[1.03] transition-transform">
+            <div className="w-full aspect-[16/10] bg-white rounded-xl border-2 border-[#f2c459] shadow-[0_0_18px_rgba(243,200,97,0.22)] overflow-hidden p-1.5 group-hover:scale-[1.03] transition-transform">
               <SafeImage
                 src={sp.logo}
                 alt={sp.name}
                 className="w-full h-full object-contain"
               />
             </div>
-            <span className="-mt-2.5 relative z-10 gold-btn rounded-md px-2 py-1 text-[9px] sm:text-[10px] font-extrabold text-center leading-tight w-[94%] shadow-md truncate">
+            <span className="-mt-2.5 relative z-10 gold-btn rounded-md px-2.5 py-1 text-[10.5px] font-extrabold text-center leading-tight w-[94%] shadow-md truncate">
               {sp.tier}
             </span>
           </button>

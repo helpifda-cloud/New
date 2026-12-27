@@ -151,9 +151,9 @@ export function ResultsScreen({
 
       {/* Final Results Leaderboard Table */}
       <section className="px-3 pt-4 pb-3 flex-1">
-        <div className="relative gold-card-glow rounded-[26px] pt-7 pb-4 px-3 sm:px-4">
-          <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-7 py-1 rounded-full gold-card-glow whitespace-nowrap">
-            <h2 className="gold-text text-[20px] font-bold italic font-serif">Final Results</h2>
+        <div className="relative gold-card-glow rounded-[24px] pt-7 pb-4 px-2.5 sm:px-4">
+          <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-6 py-1 rounded-full gold-card-glow whitespace-nowrap">
+            <h2 className="gold-text text-[18px] sm:text-[20px] font-bold italic font-serif">Final Results</h2>
           </div>
 
           <div className="divide-y divide-[#f3c861]/25">
@@ -165,15 +165,15 @@ export function ResultsScreen({
                   key={p.id}
                   type="button"
                   onClick={() => onSelectParticipant(p.id)}
-                  className="w-full py-2.5 flex items-center gap-2 sm:gap-3 text-left hover:bg-[#f3c861]/8 rounded-xl px-1 transition-colors cursor-pointer"
+                  className="w-full min-h-[60px] py-2.5 flex items-center gap-2 sm:gap-3 text-left hover:bg-[#f3c861]/8 active:bg-[#f3c861]/12 rounded-xl px-1.5 transition-colors cursor-pointer"
                 >
                   {/* Rank Badge */}
-                  <div className="w-11 flex items-center justify-center shrink-0">
+                  <div className="w-9 sm:w-11 flex items-center justify-center shrink-0">
                     {rank <= 3 ? (
                       <div className="inline-flex items-center">
-                        <LaurelSide className="w-2.5 h-6" />
-                        <span className="gold-text text-[17px] font-bold tabular-nums px-0.5">{rank}</span>
-                        <LaurelSide flip className="w-2.5 h-6" />
+                        <LaurelSide className="w-2 h-5 sm:w-2.5 sm:h-6" />
+                        <span className="gold-text text-[16px] sm:text-[17px] font-bold tabular-nums px-0.5">{rank}</span>
+                        <LaurelSide flip className="w-2 h-5 sm:w-2.5 sm:h-6" />
                       </div>
                     ) : (
                       <span className="w-7 h-7 rounded-full border border-[#f5cf6e]/80 flex items-center justify-center text-[13px] font-bold text-[#fce597] tabular-nums">
@@ -192,7 +192,7 @@ export function ResultsScreen({
                   {/* Name & Category */}
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="text-[13.5px] font-bold text-white truncate">{p.name}</span>
+                      <span className="text-[13.5px] font-bold text-white truncate max-w-[140px] sm:max-w-none">{p.name}</span>
                       <span className="gold-btn rounded-full px-2 py-0.5 text-[9.5px] font-bold leading-none shrink-0">
                         {p.category}
                       </span>
@@ -210,7 +210,7 @@ export function ResultsScreen({
                   </div>
 
                   {/* Progress Bar & Percentage */}
-                  <div className="w-[82px] sm:w-[110px] shrink-0">
+                  <div className="w-[68px] sm:w-[110px] shrink-0">
                     <div className="text-right text-[12px] font-bold text-[#fff4d4] tabular-nums">
                       {pct}%
                     </div>
@@ -230,7 +230,7 @@ export function ResultsScreen({
             <button
               type="button"
               onClick={() => setShowAll((s) => !s)}
-              className="gold-outline-btn rounded-full px-6 py-2 text-[13px] font-bold inline-flex items-center gap-2 cursor-pointer"
+              className="min-h-[44px] gold-outline-btn rounded-full px-6 py-2 text-[13px] font-bold inline-flex items-center gap-2 cursor-pointer active:scale-[0.98] transition-transform"
             >
               <Trophy className="w-4 h-4 text-[#f5cf6e]" />
               {showAll ? 'Show Top 5' : 'View All Results'}

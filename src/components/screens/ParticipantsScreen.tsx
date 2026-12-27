@@ -68,8 +68,8 @@ export function ParticipantsScreen({
       </div>
 
       {/* Category Filter Tabs */}
-      <div className="px-3 pb-3 overflow-x-auto">
-        <div className="flex items-center gap-2 min-w-max mx-auto justify-center">
+      <div className="px-3.5 pb-3 overflow-x-auto no-scrollbar">
+        <div className="flex items-center gap-2 min-w-max justify-start sm:justify-center sm:mx-auto">
           {TABS.map((tab) => {
             const isActive = activeTab === tab;
             return (
@@ -77,7 +77,7 @@ export function ParticipantsScreen({
                 key={tab}
                 type="button"
                 onClick={() => setActiveTab(tab)}
-                className={`px-4 py-2 rounded-full text-[12px] font-semibold whitespace-nowrap transition-all cursor-pointer ${
+                className={`min-h-[42px] px-4 py-2 rounded-full text-[12.5px] font-semibold whitespace-nowrap transition-all cursor-pointer active:scale-95 ${
                   isActive ? 'gold-btn' : 'gold-outline-btn text-[#fff2cc]'
                 }`}
               >
