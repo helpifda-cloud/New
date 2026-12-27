@@ -21,14 +21,18 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
 
       - name: Install dependencies
-        run: npm ci
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --legacy-peer-deps || npm install --legacy-peer-deps --no-audit --no-fund
+          else
+            npm install --legacy-peer-deps --no-audit --no-fund
+          fi
 
       - name: Type-check app
         run: npm run lint
@@ -44,7 +48,7 @@ jobs:
           retention-days: 30
 
       - name: Upload source code zip
-        run: zip -r couture-dor-source.zip . -x "node_modules/*" ".git/*" "dist/*"
+        run: zip -r couture-dor-source.zip . -x "node_modules/*" ".git/*" "dist/*" "android/app/build/*"
 
       - name: Upload downloadable source artifact
         uses: actions/upload-artifact@v4
@@ -57,6 +61,7 @@ jobs:
     name: Deploy to GitHub Pages (optional)
     if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
     needs: build
+    continue-on-error: true
     runs-on: ubuntu-latest
     environment:
       name: github-pages
