@@ -1,0 +1,82 @@
+name: Build & Download COUTURE D'OR App
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    name: Build Production App Bundle
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check app
+        run: npm run lint
+
+      - name: Build production PWA bundle
+        run: npm run build
+
+      - name: Upload downloadable build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: couture-dor-web-app-build
+          path: dist/
+          retention-days: 30
+
+      - name: Upload source code zip
+        run: zip -r couture-dor-source.zip . -x "node_modules/*" ".git/*" "dist/*"
+
+      - name: Upload downloadable source artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: couture-dor-source-code
+          path: couture-dor-source.zip
+          retention-days: 30
+
+  deploy-pages:
+    name: Deploy to GitHub Pages (optional)
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Download built dist artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: couture-dor-web-app-build
+          path: dist/
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
