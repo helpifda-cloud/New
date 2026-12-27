@@ -1,21 +1,25 @@
-# COUTURE D'OR — Luxury Fashion Event App
+# COUTURE D'OR — Native Android App (Capacitor) & Luxury PWA
 
-Mobile-friendly Progressive Web App (PWA) prototype featuring Participants, Live Voting, Results Podium, Awards & Prizes, Events Countdown, Registration Form, Personalized Certificate (QR + Print/PDF), Jury Panel, Sponsors, Gallery, Videos with interactive **Music Selector**, and Support (FAQ + Live Chat).
+Mobile-first luxury fashion event application built with **React + TypeScript + Tailwind CSS + Capacitor Android**.
 
-## Install as Mobile App (PWA)
-- **Android (Chrome)**: Open the deployed URL and tap **Install App** inside the app menu or sidebar.
-- **iPhone / iPad (Safari)**: Tap **Share → Add to Home Screen**.
+## Native Android Features Included
+- **Package ID**: `com.couturedor.app`
+- **Hardware Back Button**: Closes modals/drawers first, then navigates screen history naturally before exiting.
+- **Haptic Feedback**: Native `@capacitor/haptics` pulses on voting, liking, registration confirmation, and navigation taps.
+- **Native Share Sheet**: Uses `@capacitor/share` on Android for contestant profiles.
+- **Dark Obsidian Status Bar & Gold Crest Splash Screen**: Configured via `capacitor.config.ts`.
+- **Interactive Video Music Selector**: 5 real Web Audio API runway soundtracks + custom local audio upload + volume & mute controls.
 
-## GitHub Actions Workflow (Download Ready Build)
-Every push to `main` (or manual run via **Actions → Build & Download COUTURE D'OR App → Run workflow**) generates two downloadable artifacts:
-1. **`couture-dor-web-app-build`** — ready-to-host production PWA (`dist/`)
-2. **`couture-dor-source-code`** — clean source ZIP archive
+## Download Ready Android APK from GitHub Actions
+1. Sync/push this project to GitHub using the **GitHub** button.
+2. Open your repository's **Actions** tab.
+3. Run or open **Build COUTURE D'OR Android APK**.
+4. Download **`COUTURE-DOR-Android-Debug-APK`** (`app-debug.apk`) and install directly on any Android phone!
+5. A Play Store bundle (**`COUTURE-DOR-PlayStore-AAB`**) is also generated when Gradle release build completes.
 
-To enable automatic live hosting, go to **Repository Settings → Pages → Source** and choose **GitHub Actions**.
-
-## Local Development
+## Open in Android Studio Locally
 ```bash
 npm install
-npm run dev
-npm run build
+npm run cap:sync
+npm run android:open
 ```

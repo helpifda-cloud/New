@@ -30,6 +30,7 @@ import {
 } from './data/coutureData';
 import { SafeImage } from './components/CoutureChrome';
 import { OfflineIndicator, PWAInstallButton } from './components/PWAInstallButton';
+import { initNativeShell, nativeShare, triggerHaptic } from './utils/nativeBridge';
 import { HomeScreen } from './components/screens/HomeScreen';
 import { ParticipantsScreen } from './components/screens/ParticipantsScreen';
 import { ProfileScreen } from './components/screens/ProfileScreen';
@@ -154,6 +155,47 @@ export default function App() {
     }
   }, [participants, votedIds, likedIds, certName, certCategory, certId]);
 
+  // Wire native Android StatusBar, SplashScreen, and hardware Back Button
+  useEffect(() => {
+    return initNativeShell(() => {
+      if (lightbox) {
+        setLightbox(null);
+        return true;
+      }
+      if (chatOpen) {
+        setChatOpen(false);
+        return true;
+      }
+      if (splashOpen) {
+        setSplashOpen(false);
+        return true;
+      }
+      if (registrationSuccess) {
+        setRegistrationSuccess(null);
+        return true;
+      }
+      if (notifOpen) {
+        setNotifOpen(false);
+        return true;
+      }
+      if (menuOpen) {
+        setMenuOpen(false);
+        return true;
+      }
+      if (history.length > 0) {
+        const prev = history[history.length - 1];
+        setHistory((h) => h.slice(0, -1));
+        setScreen(prev);
+        return true;
+      }
+      if (screen !== 'home') {
+        setScreen('home');
+        return true;
+      }
+      return false;
+    });
+  }, [lightbox, chatOpen, splashOpen, registrationSuccess, notifOpen, menuOpen, history, screen]);
+
   const showToast = (msg: string) => {
     setToast(msg);
     window.setTimeout(() => {
@@ -162,6 +204,7 @@ export default function App() {
   };
 
   const navigate = (next: ScreenId) => {
+    void triggerHaptic('light');
     if (next !== screen) {
       setHistory((prev) => [...prev.slice(-12), screen]);
       setScreen(next);
@@ -173,6 +216,7 @@ export default function App() {
   };
 
   const goBack = () => {
+    void triggerHaptic('light');
     if (history.length > 0) {
       const prev = history[history.length - 1];
       setHistory((h) => h.slice(0, -1));
@@ -192,12 +236,14 @@ export default function App() {
     if (!target) return;
     const already = votedIds.includes(id);
     if (already) {
+      void triggerHaptic('light');
       setVotedIds((prev) => prev.filter((x) => x !== id));
       setParticipants((prev) =>
         prev.map((p) => (p.id === id ? { ...p, votes: Math.max(0, p.votes - 1) } : p)),
       );
       showToast(`Vote removed for ${target.name}.`);
     } else {
+      void triggerHaptic('success');
       setVotedIds((prev) => [...prev, id]);
       setParticipants((prev) =>
         prev.map((p) => (p.id === id ? { ...p, votes: p.votes + 1 } : p)),
@@ -210,21 +256,26 @@ export default function App() {
     const target = participants.find((p) => p.id === id);
     if (!target) return;
     const already = likedIds.includes(id);
+    void triggerHaptic(already ? 'light' : 'medium');
     setLikedIds((prev) => (already ? prev.filter((x) => x !== id) : [...prev, id]));
     showToast(already ? `Removed like from ${target.name}` : `You liked ${target.name}!`);
   };
 
   const handleShareParticipant = async (p: Participant) => {
-    const text = `Vote for ${p.name} (${p.category}) at COUTURE D'OR 2026!`;
-    try {
-      await navigator.clipboard.writeText(text);
-      showToast(`Copied share link for ${p.name}!`);
-    } catch {
+    void triggerHaptic('light');
+    const result = await nativeShare(
+      `COUTURE D'OR — ${p.name}`,
+      `Vote for ${p.name} (${p.category}) at COUTURE D'OR 2026!`,
+    );
+    if (result === 'clipboard') {
+      showToast(`Copied share text for ${p.name}!`);
+    } else if (result === 'failed') {
       showToast(`Ready to share ${p.name}'s profile!`);
     }
   };
 
   const handleRegistrationComplete = (payload: RegistrationPayload) => {
+    void triggerHaptic('success');
     setRegistrationSuccess(payload);
     setCertName(payload.fullName);
     setCertCategory(payload.category);

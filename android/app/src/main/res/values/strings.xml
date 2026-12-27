@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">COUTURE D\'OR</string>
+    <string name="title_activity_main">COUTURE D\'OR</string>
+    <string name="package_name">com.couturedor.app</string>
+    <string name="custom_url_scheme">com.couturedor.app</string>
+</resources>
