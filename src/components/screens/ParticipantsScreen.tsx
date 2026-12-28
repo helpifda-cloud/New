@@ -180,10 +180,10 @@ export function ParticipantsScreen({
                   <Heart className="w-2.5 h-2.5 fill-[#f7cf6a] text-[#f7cf6a]" />
                   {formatVotes(p.votes)}
                 </span>
-                <div className="absolute inset-y-0 right-0 w-10 bg-gradient-to-r from-transparent to-[#0d0904]" />
+                <div className="absolute inset-y-0 right-0 w-10 bg-gradient-to-r from-transparent to-[#091f42]" />
               </div>
 
-              <div className="col-span-7 p-3 flex flex-col justify-center items-center text-center bg-gradient-to-br from-[#0e0a05] to-[#1a1207]">
+              <div className="col-span-7 p-3 flex flex-col justify-center items-center text-center bg-gradient-to-br from-[#091f42] to-[#123466]">
                 <h3 className="text-[17px] font-bold text-white leading-tight font-serif">
                   {p.name}
                 </h3>

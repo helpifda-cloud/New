@@ -165,8 +165,8 @@ export function HomeScreen({
             alt="Couture D'Or Royal Queen"
             className="w-full h-full object-cover object-top"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#050402] via-[#050402]/55 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#050402] via-transparent to-[#050402]/35" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#061630] via-[#061630]/55 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#061630] via-transparent to-[#061630]/35" />
         </div>
 
         <SafeImage
@@ -176,14 +176,14 @@ export function HomeScreen({
         />
 
         <div className="relative z-10 max-w-[68%] sm:max-w-[54%] stagger-in">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#f5cf6e]/45 bg-[#120d05]/85 backdrop-blur-sm mb-2">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#f5cf6e]/55 bg-[#081d3e]/88 backdrop-blur-sm mb-2">
             <Sparkles className="w-3 h-3 text-[#ffe599]" />
             <span className="text-[9.5px] font-bold tracking-[0.2em] text-[#fce597] uppercase">
               Season 2026
             </span>
           </div>
 
-          <p className="gold-text-script text-[36px] sm:text-[46px] leading-[0.82] -mb-1">
+          <p className="gold-text-script text-[36px] sm:text-[46px] leading-[1.08] pb-0.5 pr-2">
             Welcome to
           </p>
           <h1
@@ -257,7 +257,7 @@ export function HomeScreen({
         </div>
       </section>
 
-      {/* Primary Action Cards — Swipeable on mobile so zero text truncates */}
+      {/* Primary Action Cards — Ivory Cream with Dark Navy circular badges matching approved screenshot */}
       <section className="px-3.5 py-2.5">
         <div className="flex sm:grid sm:grid-cols-5 gap-2.5 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-1">
           {primaryCards.map(({ id, label, icon: Icon }, i) => (
@@ -266,12 +266,12 @@ export function HomeScreen({
               type="button"
               onClick={() => onNavigate(id)}
               style={{ animationDelay: `${i * 45}ms` }}
-              className="stagger-in snap-start shrink-0 min-w-[92px] sm:min-w-0 gold-card rounded-[18px] px-2.5 py-3.5 min-h-[80px] flex flex-col items-center justify-center gap-1.5 hover:border-[#fff0ba] hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer"
+              className="stagger-in snap-start shrink-0 min-w-[92px] sm:min-w-0 ivory-card rounded-[20px] px-2.5 py-3.5 min-h-[84px] flex flex-col items-center justify-center gap-1.5 hover:border-[#ffe599] hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer"
             >
-              <div className="w-10 h-10 rounded-full bg-gradient-to-b from-[#f5cf6e]/25 to-[#9b6a15]/10 border border-[#f5cf6e]/40 flex items-center justify-center">
-                <Icon className="w-5 h-5 text-[#ffe394] drop-shadow-[0_0_8px_rgba(243,200,97,0.5)]" />
+              <div className="w-11 h-11 rounded-full bg-gradient-to-b from-[#0d2852] to-[#061630] border border-[#f3c861]/70 flex items-center justify-center shadow-[0_4px_10px_rgba(6,22,48,0.3)]">
+                <Icon className="w-5 h-5 text-[#ffe394]" />
               </div>
-              <span className="text-[12px] font-semibold text-[#fff5da] leading-tight whitespace-nowrap">
+              <span className="text-[12px] font-extrabold text-[#081c3a] leading-tight whitespace-nowrap">
                 {label}
               </span>
             </button>
@@ -289,14 +289,14 @@ export function HomeScreen({
               alt={activeSlide.title}
               className="w-full h-full object-cover object-top transition-all duration-500"
             />
-            <div className="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-[#0d0904] via-[#0d0904]/25 to-transparent" />
-            <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/75 border border-[#f5cf6e]/70 text-[10px] font-bold tracking-[0.12em] text-[#ffe89e] backdrop-blur-sm">
+            <div className="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-[#091f42] via-[#091f42]/28 to-transparent" />
+            <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#061630]/82 border border-[#f5cf6e]/75 text-[10px] font-bold tracking-[0.12em] text-[#ffe89e] backdrop-blur-sm">
               <Crown className="w-3 h-3 text-[#f5cf6e]" />
               {activeSlide.badge}
             </span>
           </div>
 
-          <div className="sm:col-span-7 p-4 sm:p-5 flex flex-col justify-center bg-gradient-to-b sm:bg-gradient-to-r from-[#0d0904] to-[#1d1305]">
+          <div className="sm:col-span-7 p-4 sm:p-5 flex flex-col justify-center bg-gradient-to-b sm:bg-gradient-to-r from-[#091f42] to-[#123466]">
             <p className="text-[10.5px] font-semibold tracking-[0.18em] text-[#fce597]">
               {activeSlide.eyebrow}
             </p>
@@ -306,7 +306,7 @@ export function HomeScreen({
             >
               {activeSlide.title}
             </h2>
-            <p className="text-[12.5px] text-[#f2dfb0] mt-1 leading-snug">
+            <p className="text-[12.5px] text-[#e8eef9] mt-1 leading-snug">
               {activeSlide.subtitle}
             </p>
 
@@ -320,12 +320,12 @@ export function HomeScreen({
               ].map((u) => (
                 <div
                   key={u.label}
-                  className="rounded-xl bg-[#080603]/90 border border-[#f3c861]/40 py-1.5 px-1 text-center"
+                  className="rounded-xl bg-[#061630]/90 border border-[#f3c861]/45 py-1.5 px-1 text-center"
                 >
                   <div className="text-[15px] font-extrabold text-[#ffe99e] leading-none">
                     {String(u.val).padStart(2, '0')}
                   </div>
-                  <div className="text-[8.5px] font-semibold text-[#cbb47d] tracking-[0.12em] mt-0.5">
+                  <div className="text-[8.5px] font-semibold text-[#c7d7f0] tracking-[0.12em] mt-0.5">
                     {u.label}
                   </div>
                 </div>
@@ -413,7 +413,7 @@ export function HomeScreen({
                   />
                   <span
                     className={`absolute -bottom-1 -right-1 px-1.5 py-0.5 rounded-full text-[9px] font-extrabold leading-none ${
-                      idx === 0 ? 'gold-btn' : 'bg-[#2a1d08] border border-[#f5cf6e] text-[#fce597]'
+                      idx === 0 ? 'gold-btn' : 'bg-[#0c264d] border border-[#f5cf6e] text-[#fce597]'
                     }`}
                   >
                     {rankLabels[idx]}
@@ -430,7 +430,7 @@ export function HomeScreen({
                     </span>
                   </div>
                   <div className="flex items-center gap-2 mt-1.5">
-                    <div className="flex-1 h-1.5 rounded-full bg-[#241b0c] overflow-hidden border border-[#f3c861]/25">
+                    <div className="flex-1 h-1.5 rounded-full bg-[#091c3a] overflow-hidden border border-[#f3c861]/30">
                       <div
                         className="h-full rounded-full gold-shimmer-bar transition-all duration-500"
                         style={{ width: `${Math.min(100, share * 2.5)}%` }}

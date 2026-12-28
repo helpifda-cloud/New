@@ -30,7 +30,7 @@ export function SafeImage({
   if (failed) {
     return (
       <div
-        className={`flex items-center justify-center bg-gradient-to-br from-[#2a1d0a] via-[#120c04] to-[#050402] text-[#f5cf6e] ${className}`}
+        className={`flex items-center justify-center bg-gradient-to-br from-[#163a72] via-[#0c2347] to-[#061630] text-[#f5cf6e] ${className}`}
       >
         <div className="text-center px-2">
           <CrownMark className="w-7 h-7 mx-auto mb-1 opacity-80" />
@@ -138,49 +138,53 @@ export function ScreenHeader({
   onBrandClick?: () => void;
 }) {
   return (
-    <header className="sticky top-0 z-30 flex items-center justify-between px-3.5 safe-pt pb-2 bg-[#050402]/90 backdrop-blur-xl border-b border-[#f3c861]/22 shadow-[0_8px_24px_rgba(0,0,0,0.45)]">
-      <button
-        type="button"
-        onClick={mode === 'back' ? onBack : onMenu}
-        aria-label={mode === 'back' ? 'Go back' : 'Open menu'}
-        className="w-11 h-11 rounded-full gold-outline-btn flex items-center justify-center shrink-0 cursor-pointer active:scale-95"
-      >
-        {mode === 'back' ? (
-          <ChevronLeft className="w-6 h-6 text-[#fce597]" strokeWidth={2.4} />
-        ) : (
-          <Menu className="w-5 h-5 text-[#fce597]" strokeWidth={2.4} />
-        )}
-      </button>
+    <>
+      <header className="fixed lg:sticky top-0 left-0 right-0 z-40 flex items-center justify-between px-3.5 safe-pt pb-2.5 bg-[#061630] border-b border-[#f3c861]/35 shadow-[0_8px_24px_rgba(2,10,26,0.62)] min-h-[72px]">
+        <button
+          type="button"
+          onClick={mode === 'back' ? onBack : onMenu}
+          aria-label={mode === 'back' ? 'Go back' : 'Open menu'}
+          className="w-11 h-11 rounded-full gold-outline-btn flex items-center justify-center shrink-0 cursor-pointer active:scale-95"
+        >
+          {mode === 'back' ? (
+            <ChevronLeft className="w-6 h-6 text-[#fce597]" strokeWidth={2.4} />
+          ) : (
+            <Menu className="w-5 h-5 text-[#fce597]" strokeWidth={2.4} />
+          )}
+        </button>
 
-      <div className="flex-1 flex justify-center px-2 min-w-0">
-        {onBrandClick ? (
-          <button
-            type="button"
-            onClick={onBrandClick}
-            aria-label="Open COUTURE D'OR Royal Crest"
-            className="cursor-pointer active:scale-95 transition-transform"
-          >
+        <div className="flex-1 flex justify-center px-2 min-w-0">
+          {onBrandClick ? (
+            <button
+              type="button"
+              onClick={onBrandClick}
+              aria-label="Open COUTURE D'OR Royal Crest"
+              className="cursor-pointer active:scale-95 transition-transform"
+            >
+              <BrandLockup compact={compactBrand} />
+            </button>
+          ) : (
             <BrandLockup compact={compactBrand} />
-          </button>
-        ) : (
-          <BrandLockup compact={compactBrand} />
-        )}
-      </div>
+          )}
+        </div>
 
-      <button
-        type="button"
-        onClick={onOpenNotifications}
-        aria-label="Open notifications"
-        className="relative w-11 h-11 rounded-full gold-outline-btn flex items-center justify-center shrink-0 cursor-pointer active:scale-95"
-      >
-        <Bell className="w-5 h-5 text-[#fce597]" strokeWidth={2.2} />
-        {unreadCount > 0 && (
-          <span className="absolute -top-0.5 -right-0.5 min-w-[19px] h-[19px] px-1 rounded-full bg-gradient-to-b from-red-500 to-red-700 text-white text-[10px] font-bold flex items-center justify-center border border-[#0b0804] shadow-[0_0_10px_rgba(239,68,68,0.6)] tabular-nums">
-            {unreadCount}
-          </span>
-        )}
-      </button>
-    </header>
+        <button
+          type="button"
+          onClick={onOpenNotifications}
+          aria-label="Open notifications"
+          className="relative w-11 h-11 rounded-full gold-outline-btn flex items-center justify-center shrink-0 cursor-pointer active:scale-95"
+        >
+          <Bell className="w-5 h-5 text-[#fce597]" strokeWidth={2.2} />
+          {unreadCount > 0 && (
+            <span className="absolute -top-0.5 -right-0.5 min-w-[19px] h-[19px] px-1 rounded-full bg-gradient-to-b from-red-500 to-red-700 text-white text-[10px] font-bold flex items-center justify-center border border-[#061630] shadow-[0_0_10px_rgba(239,68,68,0.6)] tabular-nums">
+              {unreadCount}
+            </span>
+          )}
+        </button>
+      </header>
+      {/* Spacer so content NEVER slides underneath or gets sliced by fixed mobile header */}
+      <div className="header-spacer shrink-0" aria-hidden="true" />
+    </>
   );
 }
 
@@ -270,9 +274,9 @@ export function BottomNav({
   return (
     <>
       {/* Spacer so last content never hides behind fixed mobile bottom bar */}
-      <div className="h-[84px] lg:h-0 shrink-0" aria-hidden="true" />
-      <nav className="fixed lg:sticky bottom-0 left-0 right-0 z-40 mt-auto px-2.5 safe-pb pt-2 bg-gradient-to-t from-[#050402] via-[#050402]/92 to-transparent">
-        <div className="glass-dock rounded-[24px] px-1.5 py-1.5 flex items-center justify-between max-w-[920px] mx-auto">
+      <div className="h-[88px] lg:h-0 shrink-0" aria-hidden="true" />
+      <nav className="fixed lg:sticky bottom-0 left-0 right-0 z-40 mt-auto px-2.5 safe-pb pt-2 bg-gradient-to-t from-[#061630] via-[#061630]/92 to-transparent">
+        <div className="ivory-dock rounded-[26px] px-1.5 py-1.5 flex items-center justify-between max-w-[920px] mx-auto">
           {items.map((item, idx) => {
             const Icon = item.icon;
             const isActive =
@@ -282,24 +286,18 @@ export function BottomNav({
             return (
               <React.Fragment key={item.id}>
                 {idx > 0 && (
-                  <span className="h-5 w-[1px] bg-gradient-to-b from-transparent via-[#f3c861]/30 to-transparent shrink-0" />
+                  <span className="h-6 w-[1px] bg-gradient-to-b from-transparent via-[#0a2145]/20 to-transparent shrink-0" />
                 )}
                 <button
                   type="button"
                   onClick={() => onNavigate(item.id)}
-                  className={`relative flex-1 min-w-0 min-h-[50px] flex flex-col items-center justify-center py-1 px-0.5 rounded-[18px] transition-all cursor-pointer active:scale-95 ${
+                  className={`relative flex-1 min-w-0 min-h-[50px] flex flex-col items-center justify-center py-1 px-0.5 rounded-[20px] transition-all cursor-pointer active:scale-95 ${
                     isActive
-                      ? 'bg-gradient-to-b from-[#ffe99e] via-[#f3c861] to-[#c98b1e] text-[#140c02] shadow-[0_0_20px_rgba(243,200,97,0.5)]'
-                      : 'text-[#fce9b5] hover:text-white hover:bg-[#f3c861]/10'
+                      ? 'bg-gradient-to-b from-[#ffe99e] via-[#f4c658] to-[#cf9020] text-[#071936] shadow-[0_4px_16px_rgba(209,144,32,0.48)] border border-[#ffeeb0]'
+                      : 'text-[#081c3a] hover:bg-[#081c3a]/8'
                   }`}
                 >
-                  {isActive && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute -top-0.5 left-1/2 -translate-x-1/2 w-5 h-[2.5px] rounded-full bg-[#fff9dc] shadow-[0_0_8px_#fff9dc]"
-                    />
-                  )}
-                  <Icon className="w-[18px] h-[18px] shrink-0" />
+                  <Icon className="w-[19px] h-[19px] shrink-0" />
                   <span
                     className={`font-bold mt-0.5 leading-tight truncate max-w-full ${
                       variant === 'media' ? 'text-[9.5px] sm:text-[10.5px]' : 'text-[10px] sm:text-[11px]'

@@ -115,7 +115,7 @@ const TICKER_ITEMS = [
 export function RoyalMarquee() {
   const repeated = [...TICKER_ITEMS, ...TICKER_ITEMS];
   return (
-    <div className="relative overflow-hidden border-y border-[#f3c861]/30 bg-gradient-to-r from-[#0a0703] via-[#1c1306] to-[#0a0703] py-2 select-none">
+    <div className="relative overflow-hidden border-y border-[#f3c861]/45 bg-gradient-to-r from-[#071a38] via-[#103060] to-[#071a38] py-2 select-none shadow-[0_4px_16px_rgba(2,10,26,0.45)]">
       <div className="marquee-track flex items-center gap-6">
         {repeated.map((label, idx) => (
           <div

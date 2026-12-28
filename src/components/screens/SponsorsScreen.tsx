@@ -34,12 +34,12 @@ export function SponsorsScreen({ unreadCount, onBack, onNavigate, onOpenNotifica
         <div className="flex-1 text-center">
           <div className="flex items-center justify-center gap-2">
             <div className="h-[1.5px] w-8 bg-gradient-to-r from-transparent to-[#f5cf6e]" />
-            <h1 className="gold-text-script text-[52px] sm:text-[60px] leading-[0.85]">
+            <h1 className="gold-text-script text-[52px] sm:text-[60px] leading-[1.15] py-1 px-1">
               Sponsors
             </h1>
             <div className="h-[1.5px] w-8 bg-gradient-to-l from-transparent to-[#f5cf6e]" />
           </div>
-          <p className="text-[14.5px] italic font-bold text-[#fff4d6] font-serif mt-1">
+          <p className="text-[14.5px] italic font-bold text-[#fff4d6] font-serif">
             Our Esteemed Partners
           </p>
           <p className="text-[11.5px] italic text-[#f5dfa4] mt-1">
@@ -78,7 +78,7 @@ export function SponsorsScreen({ unreadCount, onBack, onNavigate, onOpenNotifica
 
       {/* Thank You Footer */}
       <div className="px-4 py-4 text-center">
-        <p className="gold-text-script text-[44px] sm:text-[50px] leading-[0.8]">Thank You!</p>
+        <p className="gold-text-script text-[44px] sm:text-[50px] leading-[1.15] py-1">Thank You!</p>
         <p className="text-[12px] font-medium text-[#fff4d4] mt-1">
           To Our Sponsors for Being a Part of
         </p>

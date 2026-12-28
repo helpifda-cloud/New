@@ -34,12 +34,12 @@ export function JuryScreen({ unreadCount, onOpenMenu, onNavigate, onOpenNotifica
         <div className="flex-1 text-center">
           <div className="inline-flex items-center justify-center gap-2">
             <LaurelSide className="w-6 h-12" />
-            <h1 className="gold-text-script text-[54px] sm:text-[62px] leading-[0.82] px-1">
+            <h1 className="gold-text-script text-[54px] sm:text-[62px] leading-[1.15] py-1 px-2">
               Jury
             </h1>
             <LaurelSide flip className="w-6 h-12" />
           </div>
-          <p className="text-[13px] italic text-[#fff2cc] font-serif mt-1.5">
+          <p className="text-[13px] italic text-[#fff2cc] font-serif">
             Vision · Expertise · Excellence
           </p>
         </div>
@@ -59,7 +59,7 @@ export function JuryScreen({ unreadCount, onOpenMenu, onNavigate, onOpenNotifica
             onClick={() => setSelected(member)}
             className="gold-card rounded-[18px] overflow-hidden flex flex-col hover:border-[#fff0ba] hover:-translate-y-0.5 transition-all cursor-pointer group text-center"
           >
-            <div className="w-full aspect-[4/3.6] overflow-hidden bg-[#120d06]">
+            <div className="w-full aspect-[4/3.6] overflow-hidden bg-[#081d3f]">
               <SafeImage
                 src={member.image}
                 alt={member.name}

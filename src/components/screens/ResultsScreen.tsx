@@ -45,7 +45,7 @@ export function ResultsScreen({
       <div className="text-center px-4 pt-1">
         <div className="inline-flex items-center justify-center gap-2">
           <LaurelSide className="w-6 h-11" />
-          <h1 className="gold-text-script text-[54px] sm:text-[62px] leading-[0.85] px-1">
+          <h1 className="gold-text-script text-[54px] sm:text-[62px] leading-[1.15] py-1 px-2">
             Result
           </h1>
           <LaurelSide flip className="w-6 h-11" />

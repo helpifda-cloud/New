@@ -98,7 +98,7 @@ export function ProfileScreen({
           </h2>
           <div className="w-full max-w-[260px] sm:max-w-none flex items-center gap-1.5 my-2">
             <div className="flex-1 h-[1px] bg-gradient-to-r from-[#f3c861] to-[#f3c861]/30" />
-            <div className="w-2.5 h-2.5 rotate-45 border border-[#f5cf6e] bg-[#1a1103]" />
+            <div className="w-2.5 h-2.5 rotate-45 border border-[#f5cf6e] bg-[#092042]" />
             <div className="flex-1 h-[1px] bg-gradient-to-l from-[#f3c861] to-[#f3c861]/30" />
           </div>
 
@@ -158,7 +158,7 @@ export function ProfileScreen({
           )}
 
           {isOwnProfile && !participant.certificateIssued && (
-            <div className="mt-3.5 inline-flex items-center justify-center gap-1.5 rounded-full border border-[#f3c861]/30 bg-[#140e06] px-4 py-2 text-[11.5px] font-medium text-[#d8c18a]">
+            <div className="mt-3.5 inline-flex items-center justify-center gap-1.5 rounded-full border border-[#f3c861]/30 bg-[#071a38] px-4 py-2 text-[11.5px] font-medium text-[#d0def5]">
               <Lock className="w-3.5 h-3.5 text-[#f5cf6e] shrink-0" />
               <span>Your certificate is pending Admin issue</span>
             </div>
@@ -195,7 +195,7 @@ export function ProfileScreen({
       <div className="h-[84px] lg:h-0 shrink-0" aria-hidden="true" />
 
       {/* Bottom 3 Action Pills: Like · Vote · Share */}
-      <div className="fixed lg:sticky bottom-0 left-0 right-0 z-30 bg-[#080502]/95 backdrop-blur-xl border-t border-[#f3c861]/35 px-3.5 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:mt-auto">
+      <div className="fixed lg:sticky bottom-0 left-0 right-0 z-30 bg-[#061630]/96 backdrop-blur-xl border-t border-[#f3c861]/40 px-3.5 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:mt-auto">
         <div className="max-w-[540px] mx-auto grid grid-cols-3 gap-2.5">
           <button
             type="button"

@@ -82,7 +82,7 @@ export function initNativeShell(onBackPressed: () => boolean): () => void {
 
     try {
       await StatusBar.setStyle({ style: Style.Dark });
-      await StatusBar.setBackgroundColor({ color: '#050402' });
+      await StatusBar.setBackgroundColor({ color: '#061630' });
     } catch {
       // Ignore if unsupported
     }

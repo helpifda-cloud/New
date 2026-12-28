@@ -63,7 +63,7 @@ export function ProfilePhotoFrame({
 
       {/* Base Portrait Container */}
       <div
-        className={`relative w-full h-full overflow-hidden bg-[#120d06] ${
+        className={`relative w-full h-full overflow-hidden bg-[#081d3f] ${
           frameId === 'diamond-arch'
             ? 'rounded-t-[130px] rounded-b-[24px] p-[3px] bg-gradient-to-b from-[#fff5cf] via-[#e2aa3d] to-[#8a5b10] shadow-[0_0_28px_rgba(243,200,97,0.36)]'
             : frameId === 'laurel-crest'

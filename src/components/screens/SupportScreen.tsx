@@ -90,9 +90,9 @@ export function SupportScreen({
         <div className="flex-1 text-center sm:text-left">
           <div className="inline-flex items-center gap-2.5">
             <Headphones className="w-10 h-10 text-[#f7cf6a]" />
-            <h1 className="gold-text-script text-[52px] sm:text-[60px] leading-[0.82]">Support</h1>
+            <h1 className="gold-text-script text-[52px] sm:text-[60px] leading-[1.15] py-1 pr-2">Support</h1>
           </div>
-          <p className="text-[13.5px] italic text-[#fff2cc] font-serif mt-1">
+          <p className="text-[13.5px] italic text-[#fff2cc] font-serif">
             We&apos;re Here to Help You
           </p>
         </div>

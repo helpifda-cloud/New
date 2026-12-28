@@ -1,4 +1,4 @@
-import { r as WebPlugin } from "./index-CHaFKRRn.js";
+import { r as WebPlugin } from "./index-umGP8yNn.js";
 // node_modules/@capacitor/splash-screen/dist/esm/web.js
 var SplashScreenWeb = class extends WebPlugin {
 	async show(_options) {}

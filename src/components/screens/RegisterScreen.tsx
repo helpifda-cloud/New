@@ -148,18 +148,19 @@ export function RegisterScreen({
         className="hidden"
       />
 
-      {/* Top Bar */}
-      <div className="sticky top-0 z-30 flex items-center justify-between px-3.5 safe-pt pb-2 bg-[#050402]/90 backdrop-blur-xl border-b border-[#f3c861]/20">
+      {/* Top Bar — fixed on mobile with explicit spacer so header NEVER cuts content */}
+      <div className="fixed lg:sticky top-0 left-0 right-0 z-40 flex items-center justify-between px-3.5 safe-pt pb-2.5 bg-[#061630] border-b border-[#f3c861]/35 shadow-[0_8px_24px_rgba(2,10,26,0.62)] min-h-[72px]">
         <button
           type="button"
           onClick={onBack}
-          className="gold-outline-btn rounded-full px-4 min-h-[42px] text-[13px] font-semibold cursor-pointer active:scale-95"
+          className="gold-outline-btn rounded-full px-4 min-h-[42px] text-[13px] font-semibold cursor-pointer active:scale-95 shrink-0"
         >
           ← Back
         </button>
         <BrandLockup compact />
-        <div className="w-[72px]" />
+        <div className="w-[72px] shrink-0" />
       </div>
+      <div className="header-spacer shrink-0" aria-hidden="true" />
 
       {/* Main Split Header & Form */}
       <div className="px-3 pt-3 grid grid-cols-1 sm:grid-cols-12 gap-3 items-start flex-1">
@@ -195,11 +196,11 @@ export function RegisterScreen({
 
         {/* Right Form Column */}
         <form onSubmit={handleSubmit} className="sm:col-span-8 flex flex-col gap-3">
-          <div className="text-center">
-            <h1 className="gold-text-script text-[42px] sm:text-[48px] leading-[0.85]">
+          <div className="text-center pt-1 pb-1">
+            <h1 className="gold-text-script text-[42px] sm:text-[48px] leading-[1.15] py-1 px-2">
               Registration Form
             </h1>
-            <p className="text-[13px] italic text-[#fff2cc] font-serif mt-1">
+            <p className="text-[13px] italic text-[#fff2cc] font-serif">
               Be a Part of Our Prestigious Event
             </p>
           </div>
@@ -220,7 +221,7 @@ export function RegisterScreen({
                   <button
                     type="button"
                     onClick={() => photoInputRef.current?.click()}
-                    className="w-full h-full rounded-2xl border-2 border-dashed border-[#f3c861]/70 bg-[#120d06] flex flex-col items-center justify-center gap-2 text-[#fce597] hover:border-[#fff0ba] active:scale-95 transition-all cursor-pointer"
+                    className="w-full h-full rounded-2xl border-2 border-dashed border-[#f3c861]/75 bg-[#071c3d] flex flex-col items-center justify-center gap-2 text-[#fce597] hover:border-[#fff0ba] active:scale-95 transition-all cursor-pointer"
                   >
                     <Camera className="w-7 h-7 text-[#f5cf6e]" />
                     <span className="text-[11px] font-bold text-center px-2 leading-tight">
@@ -334,9 +335,9 @@ export function RegisterScreen({
                       onChange={(e) => setAge(e.target.value)}
                       className="w-full bg-transparent text-[13px] text-white focus:outline-none cursor-pointer"
                     >
-                      <option value="" className="bg-[#120d06]">Select Age</option>
+                      <option value="" className="bg-[#091f42]">Select Age</option>
                       {['16–20', '21–25', '26–30', '31–40', '40+'].map((a) => (
-                        <option key={a} value={a} className="bg-[#120d06]">
+                        <option key={a} value={a} className="bg-[#091f42]">
                           {a}
                         </option>
                       ))}
@@ -367,9 +368,9 @@ export function RegisterScreen({
                       onChange={(e) => setGender(e.target.value)}
                       className="w-full bg-transparent text-[13px] text-white focus:outline-none cursor-pointer"
                     >
-                      <option value="" className="bg-[#120d06]">Select Gender</option>
+                      <option value="" className="bg-[#091f42]">Select Gender</option>
                       {['Female', 'Male', 'Non-Binary', 'Prefer not to say'].map((g) => (
-                        <option key={g} value={g} className="bg-[#120d06]">
+                        <option key={g} value={g} className="bg-[#091f42]">
                           {g}
                         </option>
                       ))}
@@ -473,7 +474,7 @@ export function RegisterScreen({
               </div>
             </div>
 
-            <div className="rounded-xl border border-[#f3c861]/35 bg-[#120d06]/90 px-3 py-2 text-[11.5px] text-[#f4e3b8] leading-snug">
+            <div className="rounded-xl border border-[#f3c861]/35 bg-[#081d3f]/90 px-3 py-2 text-[11.5px] text-[#e6eefc] leading-snug">
               <strong className="text-[#ffe599]">Certificate Notice:</strong> Your official Certificate of Participation will be verified and issued by the COUTURE D&apos;OR Admin after registration.
             </div>
 

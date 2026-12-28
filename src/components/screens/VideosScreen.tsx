@@ -182,15 +182,17 @@ export function VideosScreen({
       />
 
       {/* Videos Hero */}
-      <div className="relative px-4 pt-1 pb-2 flex items-center justify-between gap-2">
+      <div className="relative px-4 pt-3 pb-2 flex items-center justify-between gap-2">
         <div className="flex-1 text-center sm:text-left">
           <div className="inline-flex items-center gap-2.5">
             <div className="w-11 h-11 rounded-full gold-outline-btn flex items-center justify-center shrink-0">
               <Play className="w-5 h-5 text-[#f7cf6a] fill-[#f7cf6a] ml-0.5" />
             </div>
-            <h1 className="gold-text-script text-[52px] sm:text-[60px] leading-[0.82]">Videos</h1>
+            <h1 className="gold-text-script text-[52px] sm:text-[60px] leading-[1.15] py-1 pr-2">
+              Videos
+            </h1>
           </div>
-          <p className="text-[13px] italic text-[#fff2cc] font-serif mt-1.5">
+          <p className="text-[13px] italic text-[#fff2cc] font-serif">
             Vertical 9:16 Runway Reels &amp; Highlights
           </p>
         </div>
@@ -282,7 +284,7 @@ export function VideosScreen({
                   className={`min-h-[34px] px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer transition-all ${
                     active
                       ? 'gold-btn'
-                      : 'bg-[#1a1306] border border-[#f5cf6e]/60 text-[#ffe9a8]'
+                      : 'bg-[#0b2349] border border-[#f5cf6e]/60 text-[#ffe9a8]'
                   }`}
                 >
                   <Disc3
@@ -303,7 +305,7 @@ export function VideosScreen({
                   className={`min-h-[34px] px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer transition-all ${
                     active
                       ? 'gold-btn'
-                      : 'bg-[#120d06] border border-[#f3c861]/35 text-[#f4e3b8] hover:border-[#f3c861]'
+                      : 'bg-[#081c3a] border border-[#f3c861]/35 text-[#e6eefc] hover:border-[#f3c861]'
                   }`}
                 >
                   <Disc3
@@ -320,7 +322,7 @@ export function VideosScreen({
               className={`min-h-[34px] px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer transition-all ${
                 selectedTrackId === 'none'
                   ? 'gold-btn'
-                  : 'bg-[#120d06] border border-[#f3c861]/35 text-[#f4e3b8]'
+                  : 'bg-[#081c3a] border border-[#f3c861]/35 text-[#e6eefc]'
               }`}
             >
               <VolumeX className="w-3.5 h-3.5 shrink-0" />
@@ -511,7 +513,7 @@ export function VideosScreen({
 
               {/* Expandable User Music Selector (Select ONLY — No Upload) */}
               {musicSheetOpen && (
-                <div className="rounded-2xl bg-[#0e0a05]/95 border border-[#f5cf6e]/55 p-3 space-y-2.5 backdrop-blur-md">
+                <div className="rounded-2xl bg-[#071a38]/95 border border-[#f5cf6e]/55 p-3 space-y-2.5 backdrop-blur-md">
                   <div className="flex items-center gap-2.5">
                     <span className="text-[10.5px] text-[#e7d4a2] w-11">Volume</span>
                     <input

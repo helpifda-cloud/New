@@ -46,8 +46,8 @@ export function EventsScreen({ unreadCount, onOpenMenu, onNavigate, onOpenNotifi
           />
         </div>
         <div className="col-span-7 text-center">
-          <h1 className="gold-text-script text-[52px] sm:text-[66px] leading-[0.88]">Events</h1>
-          <p className="text-[14px] sm:text-[15.5px] italic text-[#fff4d6] font-serif mt-2">
+          <h1 className="gold-text-script text-[52px] sm:text-[66px] leading-[1.15] py-1">Events</h1>
+          <p className="text-[14px] sm:text-[15.5px] italic text-[#fff4d6] font-serif">
             Be a Part of Our Prestigious Events
           </p>
         </div>
@@ -71,10 +71,10 @@ export function EventsScreen({ unreadCount, onOpenMenu, onNavigate, onOpenNotifi
                 alt="Couture D'Or Runway Show"
                 className="w-full h-full object-cover object-top"
               />
-              <div className="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-[#0d0904] via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-[#091f42] via-transparent to-transparent" />
             </div>
 
-            <div className="sm:col-span-6 p-5 flex flex-col justify-center items-center text-center bg-gradient-to-b sm:bg-gradient-to-br from-[#0e0a05] to-[#1a1207]">
+            <div className="sm:col-span-6 p-5 flex flex-col justify-center items-center text-center bg-gradient-to-b sm:bg-gradient-to-br from-[#091f42] to-[#123466]">
               <p className="text-[10.5px] font-semibold tracking-[0.16em] text-[#fce597]">
                 INTERNATIONAL FASHION EVENT
               </p>
@@ -106,7 +106,7 @@ export function EventsScreen({ unreadCount, onOpenMenu, onNavigate, onOpenNotifi
           </div>
 
           {/* Live Countdown Strip */}
-          <div className="border-t border-[#f3c861]/60 bg-gradient-to-b from-[#171107] to-[#0a0703] px-3 py-4">
+          <div className="border-t border-[#f3c861]/55 bg-gradient-to-b from-[#0f2c5c] to-[#061630] px-3 py-4">
             <div className="grid grid-cols-4 divide-x divide-[#f3c861]/40 text-center tabular-nums">
               {[
                 { val: days, label: 'Days', icon: CalendarDays },

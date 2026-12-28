@@ -32,7 +32,7 @@ type AdminTab = 'certificates' | 'frames' | 'music' | 'registrations';
 
 interface AdminPanelScreenProps {
   participants: Participant[];
-  currentUserParticipantId: string;
+  currentUserParticipantId: string | null;
   activeFrameId: ProfileFrameId;
   customFramePng: string | null;
   adminTracks: AdminMusicTrack[];
@@ -41,7 +41,7 @@ interface AdminPanelScreenProps {
   onNavigate: (screen: ScreenId) => void;
   onOpenNotifications: () => void;
   onUpdateParticipant: (id: string, patch: Partial<Participant>) => void;
-  onSetCurrentUser: (id: string) => void;
+  onSetCurrentUser: (id: string | null) => void;
   onSelectFrame: (frameId: ProfileFrameId) => void;
   onUploadCustomFrame: (dataUrl: string | null) => void;
   onAddAdminTrack: (track: AdminMusicTrack) => void;
@@ -185,7 +185,7 @@ export function AdminPanelScreen({
             onSubmit={handleUnlock}
             className="gold-card-glow rounded-[26px] p-6 max-w-sm w-full text-center space-y-4"
           >
-            <div className="w-16 h-16 rounded-full bg-[#1a1206] border-2 border-[#f5cf6e] flex items-center justify-center mx-auto">
+            <div className="w-16 h-16 rounded-full bg-[#092042] border-2 border-[#f5cf6e] flex items-center justify-center mx-auto">
               <Lock className="w-7 h-7 text-[#f5cf6e]" />
             </div>
             <h1 className="gold-text text-[22px] font-bold" style={{ fontFamily: 'var(--font-display)' }}>
@@ -199,7 +199,7 @@ export function AdminPanelScreen({
               value={pinInput}
               onChange={(e) => setPinInput(e.target.value)}
               placeholder="Enter PIN (2026)"
-              className="w-full rounded-xl bg-[#0d0904] border border-[#f3c861]/55 px-4 py-2.5 text-center text-white tracking-[0.25em] focus:outline-none focus:border-[#fff0ba]"
+              className="w-full rounded-xl bg-[#071a38] border border-[#f3c861]/55 px-4 py-2.5 text-center text-white tracking-[0.25em] focus:outline-none focus:border-[#fff0ba]"
             />
             {pinError && <p className="text-[12px] text-red-300">{pinError}</p>}
             <button
@@ -316,7 +316,7 @@ export function AdminPanelScreen({
                     type="button"
                     onClick={() => setSelectedId(p.id)}
                     className={`shrink-0 px-3 py-1.5 rounded-full text-[11.5px] font-semibold inline-flex items-center gap-1.5 cursor-pointer ${
-                      active ? 'gold-btn' : 'bg-[#120d06] border border-[#f3c861]/35 text-[#f4e3b8]'
+                      active ? 'gold-btn' : 'bg-[#081d3f] border border-[#f3c861]/35 text-[#e6eefc]'
                     }`}
                   >
                     {p.certificateIssued ? (
@@ -394,7 +394,7 @@ export function AdminPanelScreen({
                   type="text"
                   value={selected.name}
                   onChange={(e) => onUpdateParticipant(selected.id, { name: e.target.value })}
-                  className="mt-1 w-full rounded-xl bg-[#0c0803] border border-[#f3c861]/50 px-3.5 py-2.5 text-white focus:outline-none focus:border-[#fff0ba]"
+                  className="mt-1 w-full rounded-xl bg-[#071a38] border border-[#f3c861]/50 px-3.5 py-2.5 text-white focus:outline-none focus:border-[#fff0ba]"
                 />
               </label>
 
@@ -407,10 +407,10 @@ export function AdminPanelScreen({
                       category: e.target.value as ParticipantCategory,
                     })
                   }
-                  className="mt-1 w-full rounded-xl bg-[#0c0803] border border-[#f3c861]/50 px-3.5 py-2.5 text-white focus:outline-none focus:border-[#fff0ba] cursor-pointer"
+                  className="mt-1 w-full rounded-xl bg-[#071a38] border border-[#f3c861]/50 px-3.5 py-2.5 text-white focus:outline-none focus:border-[#fff0ba] cursor-pointer"
                 >
                   {['Model', 'Fashion', 'Designer'].map((c) => (
-                    <option key={c} value={c} className="bg-[#120d06]">
+                    <option key={c} value={c} className="bg-[#091f42]">
                       {c}
                     </option>
                   ))}
@@ -425,7 +425,7 @@ export function AdminPanelScreen({
                   onChange={(e) =>
                     onUpdateParticipant(selected.id, { certificateLocation: e.target.value })
                   }
-                  className="mt-1 w-full rounded-xl bg-[#0c0803] border border-[#f3c861]/50 px-3.5 py-2.5 text-white focus:outline-none focus:border-[#fff0ba]"
+                  className="mt-1 w-full rounded-xl bg-[#071a38] border border-[#f3c861]/50 px-3.5 py-2.5 text-white focus:outline-none focus:border-[#fff0ba]"
                 />
               </label>
 
@@ -435,7 +435,7 @@ export function AdminPanelScreen({
                   type="text"
                   value={selected.certId}
                   onChange={(e) => onUpdateParticipant(selected.id, { certId: e.target.value })}
-                  className="mt-1 w-full rounded-xl bg-[#0c0803] border border-[#f3c861]/50 px-3.5 py-2.5 text-white tabular-nums focus:outline-none focus:border-[#fff0ba]"
+                  className="mt-1 w-full rounded-xl bg-[#071a38] border border-[#f3c861]/50 px-3.5 py-2.5 text-white tabular-nums focus:outline-none focus:border-[#fff0ba]"
                 />
               </label>
             </div>
@@ -570,7 +570,7 @@ export function AdminPanelScreen({
               value={trackTitle}
               onChange={(e) => setTrackTitle(e.target.value)}
               placeholder="Track Name (e.g. Royal Finale Theme)"
-              className="w-full rounded-xl bg-[#0c0803] border border-[#f3c861]/50 px-3.5 py-2.5 text-white placeholder:text-[#a8956a] focus:outline-none focus:border-[#fff0ba]"
+              className="w-full rounded-xl bg-[#071a38] border border-[#f3c861]/50 px-3.5 py-2.5 text-white placeholder:text-[#a8bee0] focus:outline-none focus:border-[#fff0ba]"
             />
             <button
               type="button"
@@ -596,7 +596,7 @@ export function AdminPanelScreen({
                 {adminTracks.map((t) => (
                   <div
                     key={t.id}
-                    className="rounded-xl bg-[#120d06] border border-[#f5cf6e]/40 p-2.5 flex items-center gap-2.5"
+                    className="rounded-xl bg-[#081d3f] border border-[#f5cf6e]/40 p-2.5 flex items-center gap-2.5"
                   >
                     <button
                       type="button"
@@ -642,7 +642,7 @@ export function AdminPanelScreen({
             {RUNWAY_TRACKS.map((t) => (
               <div
                 key={t.id}
-                className="rounded-xl bg-[#0e0a05] border border-[#f3c861]/25 p-2.5 flex items-center gap-2.5"
+                className="rounded-xl bg-[#081c3a] border border-[#f3c861]/25 p-2.5 flex items-center gap-2.5"
               >
                 <button
                   type="button"
@@ -668,16 +668,32 @@ export function AdminPanelScreen({
       {/* ===== TAB 4: PARTICIPANTS & NEW REGISTRATIONS ===== */}
       {tab === 'registrations' && (
         <div className="px-3.5 pb-4 space-y-3 flex-1">
-          <div className="gold-card rounded-2xl p-3 flex items-center justify-between text-[12px]">
+          <div className="gold-card rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2 text-[12px]">
             <span className="text-[#e7d4a2]">
               Active Logged-in User:{' '}
               <strong className="text-[#ffe99e]">
-                {participants.find((p) => p.id === currentUserParticipantId)?.name}
+                {currentUserParticipantId
+                  ? participants.find((p) => p.id === currentUserParticipantId)?.name || 'Guest (Not Registered)'
+                  : 'Guest (Not Registered)'}
               </strong>
             </span>
-            <span className="gold-btn rounded-full px-2.5 py-0.5 text-[10px] font-extrabold">
-              {registeredOnly.length} New
-            </span>
+            <div className="flex items-center gap-1.5">
+              {currentUserParticipantId && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onSetCurrentUser(null);
+                    onToast('Switched to Guest view (certificates locked).');
+                  }}
+                  className="rounded-full border border-[#f3c861]/40 px-2.5 py-0.5 text-[10px] font-semibold text-[#e6eefc] hover:text-white cursor-pointer"
+                >
+                  Sign Out
+                </button>
+              )}
+              <span className="gold-btn rounded-full px-2.5 py-0.5 text-[10px] font-extrabold">
+                {registeredOnly.length} New
+              </span>
+            </div>
           </div>
 
           {participants.map((p) => {

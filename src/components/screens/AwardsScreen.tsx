@@ -43,8 +43,8 @@ export function AwardsScreen({ unreadCount, onBack, onNavigate, onOpenNotificati
       {/* Hero Header */}
       <section className="relative px-4 pt-3 pb-3 grid grid-cols-12 items-center">
         <div className="col-span-8 pr-2">
-          <h1 className="gold-text-script text-[52px] sm:text-[64px] leading-[0.85]">Awards</h1>
-          <p className="text-[10.5px] font-semibold tracking-[0.2em] text-[#fce597] mt-1.5">
+          <h1 className="gold-text-script text-[52px] sm:text-[64px] leading-[1.15] py-1 pr-2">Awards</h1>
+          <p className="text-[10.5px] font-semibold tracking-[0.2em] text-[#fce597]">
             DREAM · DESIGN · SHINE
           </p>
           <p className="text-[14px] sm:text-[15.5px] italic text-[#fff4d6] font-serif leading-snug mt-1">

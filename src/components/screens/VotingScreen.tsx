@@ -150,7 +150,7 @@ export function VotingScreen({
             ].map((u) => (
               <div
                 key={u.label}
-                className="text-center rounded-xl bg-[#140e06]/80 border border-[#f3c861]/25 sm:border-0 sm:bg-transparent py-1.5 sm:py-0 px-2 sm:min-w-[44px]"
+                className="text-center rounded-xl bg-[#071a38]/85 border border-[#f3c861]/30 sm:border-0 sm:bg-transparent py-1.5 sm:py-0 px-2 sm:min-w-[44px]"
               >
                 <div className="text-[18px] font-bold text-[#ffe599] leading-none">
                   {String(u.val).padStart(2, '0')}
@@ -198,10 +198,10 @@ export function VotingScreen({
                 <span className="absolute top-0 left-0 gold-btn px-2.5 py-1 rounded-br-xl text-[12.5px] font-extrabold tabular-nums">
                   {p.rank === 1 ? '👑 #1' : `#${p.rank}`}
                 </span>
-                <div className="absolute inset-y-0 right-0 w-10 bg-gradient-to-r from-transparent to-[#0d0904]" />
+                <div className="absolute inset-y-0 right-0 w-10 bg-gradient-to-r from-transparent to-[#091f42]" />
               </button>
 
-              <div className="col-span-6 p-3 flex flex-col justify-center items-center text-center bg-gradient-to-br from-[#0e0a05] to-[#1a1207]">
+              <div className="col-span-6 p-3 flex flex-col justify-center items-center text-center bg-gradient-to-br from-[#091f42] to-[#123466]">
                 <button
                   type="button"
                   onClick={() => onSelectParticipant(p.id)}
@@ -220,7 +220,7 @@ export function VotingScreen({
                 </div>
 
                 {/* Live Vote Share Progress Bar */}
-                <div className="w-full h-1.5 rounded-full bg-[#241b0c] overflow-hidden mt-1.5 border border-[#f3c861]/25">
+                <div className="w-full h-1.5 rounded-full bg-[#071a38] overflow-hidden mt-1.5 border border-[#f3c861]/30">
                   <div
                     className="h-full rounded-full gold-shimmer-bar transition-all duration-500"
                     style={{ width: `${Math.min(100, sharePct * 2.5)}%` }}
@@ -232,7 +232,7 @@ export function VotingScreen({
                   onClick={() => onVote(p.id)}
                   className={`mt-3 w-full min-h-[44px] rounded-full py-2 px-3 text-[12.5px] font-extrabold inline-flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition-all ${
                     hasVoted
-                      ? 'bg-[#2a210c] border border-[#f5cf6e] text-[#ffe99e]'
+                      ? 'bg-[#0c264d] border border-[#f5cf6e] text-[#ffe99e]'
                       : 'gold-btn gold-shimmer-cta'
                   }`}
                 >

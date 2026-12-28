@@ -77,7 +77,7 @@ const ALL_NAV_ITEMS: NavEntry[] = [
   { id: 'admin', label: 'Admin Studio', icon: ShieldCheck },
 ];
 
-const STORAGE_KEY = 'couture_dor_prototype_v2';
+const STORAGE_KEY = 'couture_dor_prototype_v3';
 
 interface StoredState {
   votesById: Record<string, number>;
@@ -85,7 +85,7 @@ interface StoredState {
   likedIds: string[];
   activeFrameId: ProfileFrameId;
   customFramePng: string | null;
-  currentUserParticipantId: string;
+  currentUserParticipantId: string | null;
   participantPatches: Record<string, Partial<Participant>>;
   registeredParticipants: Participant[];
 }
@@ -101,7 +101,7 @@ export default function App() {
   const [likedIds, setLikedIds] = useState<string[]>([]);
   const [notifications, setNotifications] = useState<NotificationItem[]>(INITIAL_NOTIFICATIONS);
 
-  const [currentUserParticipantId, setCurrentUserParticipantId] = useState<string>('selina');
+  const [currentUserParticipantId, setCurrentUserParticipantId] = useState<string | null>(null);
   const [activeFrameId, setActiveFrameId] = useState<ProfileFrameId>('royal-baroque');
   const [customFramePng, setCustomFramePng] = useState<string | null>(null);
   const [adminTracks, setAdminTracks] = useState<AdminMusicTrack[]>([]);
@@ -152,7 +152,7 @@ export default function App() {
       if (typeof saved.customFramePng === 'string' || saved.customFramePng === null) {
         setCustomFramePng(saved.customFramePng);
       }
-      if (saved.currentUserParticipantId) {
+      if (typeof saved.currentUserParticipantId === 'string' || saved.currentUserParticipantId === null) {
         setCurrentUserParticipantId(saved.currentUserParticipantId);
       }
     } catch {
@@ -430,8 +430,9 @@ export default function App() {
   const unreadCount = notifications.filter((n) => !n.read).length;
   const activeParticipant =
     participants.find((p) => p.id === selectedParticipantId) || participants[0];
-  const ownParticipant =
-    participants.find((p) => p.id === currentUserParticipantId) || participants[0];
+  const ownParticipant = currentUserParticipantId
+    ? participants.find((p) => p.id === currentUserParticipantId) || null
+    : null;
 
   const renderScreen = () => {
     switch (screen) {
@@ -462,7 +463,7 @@ export default function App() {
         return (
           <ProfileScreen
             participant={activeParticipant}
-            isOwnProfile={activeParticipant.id === ownParticipant.id}
+            isOwnProfile={Boolean(ownParticipant && activeParticipant.id === ownParticipant.id)}
             activeFrameId={activeFrameId}
             customFramePng={customFramePng}
             liked={likedIds.includes(activeParticipant.id)}
@@ -621,16 +622,16 @@ export default function App() {
       <GoldStardust count={16} />
       <GoldConfettiBurst burstKey={burstKey} />
       {/* Desktop Navigation Sidebar */}
-      <aside className="hidden lg:flex w-[264px] shrink-0 flex-col border-r border-[#f3c861]/25 bg-[#080603]/95 backdrop-blur-md sticky top-0 h-screen z-10">
+      <aside className="hidden lg:flex w-[264px] shrink-0 flex-col border-r border-[#f3c861]/30 bg-[#071a38]/96 backdrop-blur-md sticky top-0 h-screen z-10">
         <button
           type="button"
           onClick={() => setSplashOpen(true)}
-          className="p-4 flex items-center gap-3 border-b border-[#f3c861]/20 hover:bg-[#f3c861]/5 transition-colors cursor-pointer text-left"
+          className="p-4 flex items-center gap-3 border-b border-[#f3c861]/25 hover:bg-[#f3c861]/5 transition-colors cursor-pointer text-left"
         >
           <SafeImage
-            src="/assets/extracted/brand-logo.jpg"
+            src="/assets/extracted/brand-logo-crisp.png"
             alt="Couture D'Or Emblem"
-            className="w-12 h-12 rounded-xl border border-[#f5cf6e]/70 object-cover shrink-0"
+            className="w-12 h-12 rounded-xl border border-[#f5cf6e]/80 bg-white p-0.5 object-contain shrink-0"
           />
           <div className="min-w-0">
             <div
@@ -647,7 +648,7 @@ export default function App() {
 
         {/* Preview Mode Switcher */}
         <div className="px-3 pt-3 pb-2">
-          <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#130e06] border border-[#f3c861]/25">
+          <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#0a2248] border border-[#f3c861]/30">
             <button
               type="button"
               onClick={() => setPreviewMode('desktop')}
@@ -711,8 +712,8 @@ export default function App() {
           id="couture-screen-scroll"
           className={
             previewMode === 'mobile'
-              ? 'w-full lg:max-w-[430px] min-h-dvh lg:min-h-0 lg:h-[calc(100dvh-32px)] lg:max-h-[860px] lg:rounded-[40px] lg:border-[3px] lg:border-[#f3c861]/80 lg:shadow-[0_0_60px_rgba(243,200,97,0.28)] lg:overflow-y-auto overflow-x-clip flex flex-col bg-[#050402]'
-              : 'w-full lg:max-w-[920px] min-h-dvh lg:min-h-[calc(100dvh-32px)] lg:rounded-[30px] lg:border lg:border-[#f3c861]/55 lg:shadow-[0_0_50px_rgba(243,200,97,0.18)] lg:overflow-y-auto overflow-x-clip flex flex-col bg-[#050402]'
+              ? 'w-full lg:max-w-[430px] min-h-dvh lg:min-h-0 lg:h-[calc(100dvh-32px)] lg:max-h-[860px] lg:rounded-[40px] lg:border-[3px] lg:border-[#f3c861]/80 lg:shadow-[0_0_60px_rgba(243,200,97,0.28)] lg:overflow-y-auto overflow-x-clip flex flex-col bg-[#061630]'
+              : 'w-full lg:max-w-[920px] min-h-dvh lg:min-h-[calc(100dvh-32px)] lg:rounded-[30px] lg:border lg:border-[#f3c861]/55 lg:shadow-[0_0_50px_rgba(243,200,97,0.18)] lg:overflow-y-auto overflow-x-clip flex flex-col bg-[#061630]'
           }
         >
           {renderScreen()}
@@ -722,11 +723,11 @@ export default function App() {
       {/* Slide-out Menu Drawer */}
       {menuOpen && (
         <div
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex"
+          className="fixed inset-0 z-50 bg-[#030b1a]/80 backdrop-blur-sm flex"
           onClick={() => setMenuOpen(false)}
         >
           <div
-            className="w-[290px] max-w-[85vw] h-full bg-[#090603] border-r-2 border-[#f3c861]/70 flex flex-col shadow-[0_0_40px_rgba(243,200,97,0.3)]"
+            className="w-[290px] max-w-[85vw] h-full bg-[#071a38] border-r-2 border-[#f3c861]/75 flex flex-col shadow-[0_0_40px_rgba(243,200,97,0.3)]"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="p-4 flex items-center justify-between border-b border-[#f3c861]/25">
@@ -739,9 +740,9 @@ export default function App() {
                 className="flex items-center gap-2.5 cursor-pointer"
               >
                 <SafeImage
-                  src="/assets/extracted/brand-logo.jpg"
+                  src="/assets/extracted/brand-logo-crisp.png"
                   alt="Couture D'Or"
-                  className="w-10 h-10 rounded-lg border border-[#f5cf6e]"
+                  className="w-10 h-10 rounded-lg border border-[#f5cf6e] bg-white p-0.5 object-contain"
                 />
                 <span
                   className="gold-text text-[16px] font-bold tracking-[0.06em]"
@@ -834,23 +835,23 @@ export default function App() {
       {/* Brand Emblem Splash Modal (WA0019) */}
       {splashOpen && (
         <div
-          className="fixed inset-0 z-50 bg-black/92 backdrop-blur-md flex items-center justify-center p-6"
+          className="fixed inset-0 z-50 bg-[#041126]/94 backdrop-blur-md flex items-center justify-center p-6"
           onClick={() => setSplashOpen(false)}
         >
           <div className="max-w-sm w-full text-center relative" onClick={(e) => e.stopPropagation()}>
-            <div className="relative w-72 h-72 mx-auto flex items-center justify-center">
+            <div className="relative w-68 h-68 mx-auto flex items-center justify-center">
               <div
                 aria-hidden="true"
-                className="absolute -inset-4 rounded-full border border-dashed border-[#f5cf6e]/55 gold-spin-slow"
+                className="absolute -inset-4 rounded-full border border-dashed border-[#f5cf6e]/60 gold-spin-slow"
               />
               <div
                 aria-hidden="true"
-                className="absolute -inset-1 rounded-[54px] bg-gradient-to-tr from-[#f5cf6e]/40 via-transparent to-[#fff4c4]/40 blur-xl"
+                className="absolute -inset-1 rounded-[54px] bg-gradient-to-tr from-[#f5cf6e]/35 via-transparent to-[#fff4c4]/35 blur-xl"
               />
               <SafeImage
-                src="/assets/extracted/brand-logo.jpg"
+                src="/assets/extracted/brand-logo-crisp.png"
                 alt="COUTURE D'OR Official Emblem"
-                className="relative w-72 h-72 rounded-[48px] border-2 border-[#f5cf6e] shadow-[0_0_55px_rgba(243,200,97,0.5)] object-cover"
+                className="relative w-68 h-68 rounded-[44px] border-2 border-[#f5cf6e] bg-white p-4 shadow-[0_0_55px_rgba(243,200,97,0.45)] object-contain"
               />
             </div>
             <p
@@ -980,7 +981,7 @@ export default function App() {
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-3.5 space-y-2.5 bg-[#090603]">
+            <div className="flex-1 overflow-y-auto p-3.5 space-y-2.5 bg-[#071a38]">
               {chatMessages.map((m, idx) => (
                 <div
                   key={idx}
@@ -995,7 +996,7 @@ export default function App() {
               ))}
             </div>
 
-            <div className="px-3 pt-2 pb-1 bg-[#0b0804] flex items-center gap-1.5 overflow-x-auto">
+            <div className="px-3 pt-2 pb-1 bg-[#081d3f] flex items-center gap-1.5 overflow-x-auto">
               {['Registration Fee?', 'How to Vote?', 'Certificate Help'].map((q) => (
                 <button
                   key={q}
@@ -1013,14 +1014,14 @@ export default function App() {
                 e.preventDefault();
                 sendChatMessage();
               }}
-              className="p-3 bg-[#0b0804] border-t border-[#f3c861]/25 flex items-center gap-2"
+              className="p-3 bg-[#081d3f] border-t border-[#f3c861]/25 flex items-center gap-2"
             >
               <input
                 type="text"
                 value={chatInput}
                 onChange={(e) => setChatInput(e.target.value)}
                 placeholder="Type your message..."
-                className="flex-1 rounded-full bg-[#151008] border border-[#f3c861]/45 px-4 py-2 text-[13px] text-white placeholder:text-[#b29e70] focus:outline-none focus:border-[#ffe599]"
+                className="flex-1 rounded-full bg-[#0d2752] border border-[#f3c861]/45 px-4 py-2 text-[13px] text-white placeholder:text-[#a8bee0] focus:outline-none focus:border-[#ffe599]"
               />
               <button
                 type="submit"
