@@ -283,7 +283,7 @@ a {
 
 /* Matches fixed mobile header height + safe-area inset so content NEVER clips under header */
 .header-spacer {
-  height: calc(74px + max(12px, env(safe-area-inset-top)));
+  height: calc(78px + max(12px, env(safe-area-inset-top)));
 }
 
 @media (min-width: 1024px) {

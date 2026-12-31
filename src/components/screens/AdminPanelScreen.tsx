@@ -5,12 +5,16 @@ import {
   CheckCircle2,
   Disc3,
   Frame,
+  IndianRupee,
+  Link2,
   Lock,
   Music2,
   Pause,
   Play,
+  Plus,
   ShieldCheck,
   Trash2,
+  Trophy,
   Unlock,
   Upload,
   UserCheck,
@@ -18,6 +22,8 @@ import {
 } from 'lucide-react';
 import type {
   AdminMusicTrack,
+  AwardCategory,
+  CertificateSettings,
   Participant,
   ParticipantCategory,
   ProfileFrameId,
@@ -28,19 +34,25 @@ import { BottomNav, SafeImage, ScreenHeader } from '../CoutureChrome';
 import { CertificateDocument } from '../CertificateDocument';
 import { PROFILE_FRAME_PRESETS, ProfilePhotoFrame } from '../ProfilePhotoFrame';
 
-type AdminTab = 'certificates' | 'frames' | 'music' | 'registrations';
+type AdminTab = 'certificates' | 'frames' | 'music' | 'config' | 'registrations';
 
 interface AdminPanelScreenProps {
   participants: Participant[];
   currentUserParticipantId: string | null;
   activeFrameId: ProfileFrameId;
   customFramePng: string | null;
+  certSettings: CertificateSettings;
+  registrationFees: Record<string, number>;
+  awards: AwardCategory[];
   adminTracks: AdminMusicTrack[];
   unreadCount: number;
   onOpenMenu: () => void;
   onNavigate: (screen: ScreenId) => void;
   onOpenNotifications: () => void;
   onUpdateParticipant: (id: string, patch: Partial<Participant>) => void;
+  onUpdateCertSettings: (patch: Partial<CertificateSettings>) => void;
+  onUpdateFee: (category: string, fee: number) => void;
+  onUpdateAwards: (awards: AwardCategory[]) => void;
   onSetCurrentUser: (id: string | null) => void;
   onSelectFrame: (frameId: ProfileFrameId) => void;
   onUploadCustomFrame: (dataUrl: string | null) => void;
@@ -49,17 +61,25 @@ interface AdminPanelScreenProps {
   onToast: (msg: string) => void;
 }
 
+const FEE_CATEGORIES = ['Model', 'Fashion Designer', 'Fashion', 'Talent', 'Others'];
+
 export function AdminPanelScreen({
   participants,
   currentUserParticipantId,
   activeFrameId,
   customFramePng,
+  certSettings,
+  registrationFees,
+  awards,
   adminTracks,
   unreadCount,
   onOpenMenu,
   onNavigate,
   onOpenNotifications,
   onUpdateParticipant,
+  onUpdateCertSettings,
+  onUpdateFee,
+  onUpdateAwards,
   onSetCurrentUser,
   onSelectFrame,
   onUploadCustomFrame,
@@ -71,11 +91,13 @@ export function AdminPanelScreen({
   const [selectedId, setSelectedId] = useState<string>(participants[0]?.id || 'selina');
   const [trackTitle, setTrackTitle] = useState('');
   const [previewingId, setPreviewingId] = useState<string | null>(null);
-  const [locked, setLocked] = useState(false);
+  const [locked, setLocked] = useState(true);
   const [pinInput, setPinInput] = useState('');
   const [pinError, setPinError] = useState('');
 
   const certPhotoRef = useRef<HTMLInputElement | null>(null);
+  const orgSignRef = useRef<HTMLInputElement | null>(null);
+  const dirSignRef = useRef<HTMLInputElement | null>(null);
   const framePngRef = useRef<HTMLInputElement | null>(null);
   const audioUploadRef = useRef<HTMLInputElement | null>(null);
 
@@ -87,45 +109,62 @@ export function AdminPanelScreen({
     };
   }, []);
 
-  const handleCertPhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file || !selected) return;
+  const readImageDataUrl = (file: File, cb: (url: string) => void) => {
     if (!file.type.startsWith('image/')) {
-      onToast('Please choose a valid image file.');
+      onToast('Please choose a valid image file (PNG, JPG, WEBP).');
       return;
     }
     const reader = new FileReader();
     reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        onUpdateParticipant(selected.id, { certificatePhoto: reader.result });
-        onToast(`Updated certificate photo for ${selected.name}!`);
-      }
+      if (typeof reader.result === 'string') cb(reader.result);
     };
     reader.readAsDataURL(file);
+  };
+
+  const handleCertPhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
     e.target.value = '';
+    if (!file || !selected) return;
+    readImageDataUrl(file, (url) => {
+      onUpdateParticipant(selected.id, { certificatePhoto: url });
+      onToast(`Updated certificate photo for ${selected.name}!`);
+    });
+  };
+
+  const handleOrgSignUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    readImageDataUrl(file, (url) => {
+      onUpdateCertSettings({ organizerSignImage: url });
+      onToast('Organizer signature PNG uploaded!');
+    });
+  };
+
+  const handleDirSignUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    readImageDataUrl(file, (url) => {
+      onUpdateCertSettings({ directorSignImage: url });
+      onToast('Director signature PNG uploaded!');
+    });
   };
 
   const handleFramePngUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (!file) return;
-    if (!file.type.startsWith('image/')) {
-      onToast('Please select a PNG or transparent image file.');
-      return;
-    }
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        onUploadCustomFrame(reader.result);
-        onSelectFrame('custom-png');
-        onToast('Custom PNG profile frame applied!');
-      }
-    };
-    reader.readAsDataURL(file);
     e.target.value = '';
+    if (!file) return;
+    readImageDataUrl(file, (url) => {
+      onUploadCustomFrame(url);
+      onSelectFrame('custom-png');
+      onToast('Custom PNG profile frame applied!');
+    });
   };
 
   const handleAudioUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    e.target.value = '';
     if (!file) return;
     const url = URL.createObjectURL(file);
     const fallbackName = file.name.replace(/\.[^/.]+$/, '');
@@ -138,7 +177,6 @@ export function AdminPanelScreen({
     onAddAdminTrack(newTrack);
     setTrackTitle('');
     onToast(`Uploaded "${newTrack.name}" — now selectable in User Videos!`);
-    e.target.value = '';
   };
 
   const togglePreview = (id: string, url?: string) => {
@@ -167,6 +205,31 @@ export function AdminPanelScreen({
     }
   };
 
+  const handleAwardFieldChange = (
+    awardId: string,
+    field: keyof AwardCategory,
+    value: string,
+  ) => {
+    onUpdateAwards(
+      awards.map((a) => (a.id === awardId ? { ...a, [field]: value } : a)),
+    );
+  };
+
+  const handleAddAwardCategory = () => {
+    const nextAward: AwardCategory = {
+      id: `award-${Date.now()}`,
+      title: 'New Couture Honor',
+      shortTitle: 'New Honor',
+      firstPrize: '₹1,00,000',
+      secondPrize: '₹50,000',
+      thirdPrize: '₹25,000',
+      criteria: 'Honoring excellence and runway distinction at COUTURE D\'OR 2026.',
+      iconType: 'rising',
+    };
+    onUpdateAwards([...awards, nextAward]);
+    onToast('New Award Category added!');
+  };
+
   const registeredOnly = participants.filter((p) => p.isUserRegistered);
 
   if (locked) {
@@ -188,17 +251,22 @@ export function AdminPanelScreen({
             <div className="w-16 h-16 rounded-full bg-[#092042] border-2 border-[#f5cf6e] flex items-center justify-center mx-auto">
               <Lock className="w-7 h-7 text-[#f5cf6e]" />
             </div>
-            <h1 className="gold-text text-[22px] font-bold" style={{ fontFamily: 'var(--font-display)' }}>
-              Admin Panel Locked
+            <h1
+              className="gold-text text-[22px] font-bold"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
+              Admin Studio Locked
             </h1>
             <p className="text-[12.5px] text-[#e7d4a2]">
-              Enter Admin PIN (demo: <strong className="text-[#ffe99e]">2026</strong>) to manage certificates, frames, and music.
+              Authorized COUTURE D&apos;OR Admin access only. Enter PIN (
+              <strong className="text-[#ffe99e]">2026</strong>) to manage registrations,
+              certificates, frames, music, fees &amp; awards.
             </p>
             <input
               type="password"
               value={pinInput}
               onChange={(e) => setPinInput(e.target.value)}
-              placeholder="Enter PIN (2026)"
+              placeholder="Enter Admin PIN"
               className="w-full rounded-xl bg-[#071a38] border border-[#f3c861]/55 px-4 py-2.5 text-center text-white tracking-[0.25em] focus:outline-none focus:border-[#fff0ba]"
             />
             {pinError && <p className="text-[12px] text-red-300">{pinError}</p>}
@@ -207,7 +275,7 @@ export function AdminPanelScreen({
               className="w-full min-h-[44px] gold-btn rounded-full py-2.5 font-extrabold text-[13.5px] inline-flex items-center justify-center gap-2 cursor-pointer"
             >
               <Unlock className="w-4 h-4" />
-              Unlock Admin Panel
+              Unlock Admin Studio
             </button>
           </form>
         </div>
@@ -223,6 +291,20 @@ export function AdminPanelScreen({
         type="file"
         accept="image/*"
         onChange={handleCertPhotoUpload}
+        className="hidden"
+      />
+      <input
+        ref={orgSignRef}
+        type="file"
+        accept="image/png,image/*"
+        onChange={handleOrgSignUpload}
+        className="hidden"
+      />
+      <input
+        ref={dirSignRef}
+        type="file"
+        accept="image/png,image/*"
+        onChange={handleDirSignUpload}
         className="hidden"
       />
       <input
@@ -262,7 +344,7 @@ export function AdminPanelScreen({
             </h1>
           </div>
           <p className="text-[11.5px] text-[#e7d4a2]">
-            Control certificates, profile PNG frames &amp; video music uploads
+            Registrations inbox, certificates, frames, music, fees &amp; awards
           </p>
         </div>
         <button
@@ -279,10 +361,11 @@ export function AdminPanelScreen({
       <div className="px-3.5 pb-3 overflow-x-auto no-scrollbar">
         <div className="flex items-center gap-2 min-w-max">
           {[
+            { id: 'registrations' as AdminTab, label: `Registrations (${registeredOnly.length} New)`, icon: Users },
             { id: 'certificates' as AdminTab, label: 'Certificates', icon: Award },
+            { id: 'config' as AdminTab, label: 'Fees & Awards', icon: Trophy },
             { id: 'frames' as AdminTab, label: 'Profile Frames', icon: Frame },
             { id: 'music' as AdminTab, label: 'Music Upload', icon: Music2 },
-            { id: 'registrations' as AdminTab, label: `Users (${participants.length})`, icon: Users },
           ].map(({ id, label, icon: Icon }) => (
             <button
               key={id}
@@ -302,6 +385,38 @@ export function AdminPanelScreen({
       {/* ===== TAB 1: CERTIFICATES EDITOR & ISSUER ===== */}
       {tab === 'certificates' && selected && (
         <div className="px-3.5 pb-4 space-y-3.5 flex-1">
+          {/* Auto-Issue Toggle Card */}
+          <div className="gold-card rounded-2xl p-3.5 flex items-center justify-between gap-3">
+            <div className="min-w-0">
+              <div className="text-[13px] font-bold text-[#ffe99e]">
+                Automatic Certificate Issuance
+              </div>
+              <p className="text-[11px] text-[#e7d4a2] leading-snug">
+                When ON, newly registered participants automatically receive their certificate with
+                your Organizer &amp; Director signatures.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                const next = !certSettings.autoIssueOnRegister;
+                onUpdateCertSettings({ autoIssueOnRegister: next });
+                onToast(
+                  next
+                    ? 'Auto-Issue enabled for new registrations!'
+                    : 'Manual Admin approval enabled for certificates.',
+                );
+              }}
+              className={`shrink-0 rounded-full px-4 py-2 text-[11.5px] font-extrabold cursor-pointer transition-all ${
+                certSettings.autoIssueOnRegister
+                  ? 'gold-btn'
+                  : 'border border-[#f3c861]/45 bg-[#071a38] text-[#e7d4a2]'
+              }`}
+            >
+              {certSettings.autoIssueOnRegister ? 'ON (Auto)' : 'OFF (Manual)'}
+            </button>
+          </div>
+
           {/* Participant Selector */}
           <div className="gold-card rounded-2xl p-3 space-y-2">
             <span className="text-[11px] font-bold text-[#fce597] uppercase tracking-wider">
@@ -331,16 +446,18 @@ export function AdminPanelScreen({
             </div>
           </div>
 
-          {/* Exact Live Certificate Preview */}
+          {/* Live Certificate Preview */}
           <CertificateDocument
             name={selected.name}
             category={selected.category}
             location={selected.certificateLocation || selected.city || 'New Delhi, India'}
             certId={selected.certId}
             photoUrl={selected.certificatePhoto || selected.image}
+            certificateLink={selected.certificateLink}
+            certSettings={certSettings}
           />
 
-          {/* Issue / Revoke + Edit Form */}
+          {/* Per-Participant Edit & Issue Form */}
           <div className="gold-card-glow rounded-2xl p-4 space-y-3.5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-[#f3c861]/25">
               <div>
@@ -438,6 +555,22 @@ export function AdminPanelScreen({
                   className="mt-1 w-full rounded-xl bg-[#071a38] border border-[#f3c861]/50 px-3.5 py-2.5 text-white tabular-nums focus:outline-none focus:border-[#fff0ba]"
                 />
               </label>
+
+              <label className="sm:col-span-2 block">
+                <span className="text-[11.5px] font-bold text-[#fce597] inline-flex items-center gap-1.5">
+                  <Link2 className="w-3.5 h-3.5 text-[#f5cf6e]" />
+                  Official Certificate Link (Optional external URL)
+                </span>
+                <input
+                  type="url"
+                  value={selected.certificateLink || ''}
+                  onChange={(e) =>
+                    onUpdateParticipant(selected.id, { certificateLink: e.target.value })
+                  }
+                  placeholder="https://couturedor.com/certificates/CD-2026-001"
+                  className="mt-1 w-full rounded-xl bg-[#071a38] border border-[#f3c861]/50 px-3.5 py-2.5 text-white placeholder:text-[#7f96bb] focus:outline-none focus:border-[#fff0ba]"
+                />
+              </label>
             </div>
 
             <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -457,21 +590,118 @@ export function AdminPanelScreen({
                 }}
                 className="min-h-[44px] rounded-full border border-[#f3c861]/35 px-4 py-2 text-[12px] font-semibold text-[#e7d4a2] hover:text-white cursor-pointer"
               >
-                Test as {selected.name.split(' ')[0]} →
+                Preview as {selected.name.split(' ')[0]} →
               </button>
+            </div>
+          </div>
+
+          {/* Organizer & Director Roles & Signatures Setup */}
+          <div className="gold-card rounded-2xl p-4 space-y-3.5">
+            <h3 className="text-[14px] font-bold text-[#ffe99e]">
+              Organizer &amp; Director Signatures (Certificate Template)
+            </h3>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {/* Organizer */}
+              <div className="rounded-xl bg-[#071a38] border border-[#f3c861]/35 p-3 space-y-2.5">
+                <div className="text-[12px] font-bold text-[#fce597]">Organizer Details</div>
+                <label className="block">
+                  <span className="text-[10.5px] text-[#d9c28a]">Organizer Title / Role</span>
+                  <input
+                    type="text"
+                    value={certSettings.organizerRole}
+                    onChange={(e) => onUpdateCertSettings({ organizerRole: e.target.value })}
+                    placeholder="Organizer"
+                    className="mt-1 w-full rounded-lg bg-[#0a2248] border border-[#f3c861]/40 px-3 py-2 text-[12.5px] text-white focus:outline-none"
+                  />
+                </label>
+                <label className="block">
+                  <span className="text-[10.5px] text-[#d9c28a]">Org. Signature Name (Text)</span>
+                  <input
+                    type="text"
+                    value={certSettings.organizerSignText}
+                    onChange={(e) => onUpdateCertSettings({ organizerSignText: e.target.value })}
+                    placeholder="Mehta"
+                    className="mt-1 w-full rounded-lg bg-[#0a2248] border border-[#f3c861]/40 px-3 py-2 text-[12.5px] text-white focus:outline-none"
+                  />
+                </label>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => orgSignRef.current?.click()}
+                    className="gold-outline-btn rounded-full px-3 py-1.5 text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <Upload className="w-3.5 h-3.5 text-[#f5cf6e]" />
+                    {certSettings.organizerSignImage ? 'Change Org. Sign PNG' : 'Upload Org. Sign PNG'}
+                  </button>
+                  {certSettings.organizerSignImage && (
+                    <button
+                      type="button"
+                      onClick={() => onUpdateCertSettings({ organizerSignImage: null })}
+                      className="rounded-full border border-red-500/50 px-2.5 py-1 text-[10.5px] text-red-200 cursor-pointer"
+                    >
+                      Remove PNG
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {/* Director */}
+              <div className="rounded-xl bg-[#071a38] border border-[#f3c861]/35 p-3 space-y-2.5">
+                <div className="text-[12px] font-bold text-[#fce597]">Director Details</div>
+                <label className="block">
+                  <span className="text-[10.5px] text-[#d9c28a]">Director Title / Role</span>
+                  <input
+                    type="text"
+                    value={certSettings.directorRole}
+                    onChange={(e) => onUpdateCertSettings({ directorRole: e.target.value })}
+                    placeholder="Event Director"
+                    className="mt-1 w-full rounded-lg bg-[#0a2248] border border-[#f3c861]/40 px-3 py-2 text-[12.5px] text-white focus:outline-none"
+                  />
+                </label>
+                <label className="block">
+                  <span className="text-[10.5px] text-[#d9c28a]">Dir. Signature Name (Text)</span>
+                  <input
+                    type="text"
+                    value={certSettings.directorSignText}
+                    onChange={(e) => onUpdateCertSettings({ directorSignText: e.target.value })}
+                    placeholder="A. Arora"
+                    className="mt-1 w-full rounded-lg bg-[#0a2248] border border-[#f3c861]/40 px-3 py-2 text-[12.5px] text-white focus:outline-none"
+                  />
+                </label>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => dirSignRef.current?.click()}
+                    className="gold-outline-btn rounded-full px-3 py-1.5 text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <Upload className="w-3.5 h-3.5 text-[#f5cf6e]" />
+                    {certSettings.directorSignImage ? 'Change Dir. Sign PNG' : 'Upload Dir. Sign PNG'}
+                  </button>
+                  {certSettings.directorSignImage && (
+                    <button
+                      type="button"
+                      onClick={() => onUpdateCertSettings({ directorSignImage: null })}
+                      className="rounded-full border border-red-500/50 px-2.5 py-1 text-[10.5px] text-red-200 cursor-pointer"
+                    >
+                      Remove PNG
+                    </button>
+                  )}
+                </div>
+              </div>
             </div>
           </div>
         </div>
       )}
 
-      {/* ===== TAB 2: PROFILE PHOTO FRAMES (BUILT-IN + CUSTOM PNG UPLOAD) ===== */}
+      {/* ===== TAB 2: PROFILE PHOTO FRAMES (RECTANGLE + CUSTOM PNG) ===== */}
       {tab === 'frames' && (
         <div className="px-3.5 pb-4 space-y-4 flex-1">
           <div className="gold-card-glow rounded-[24px] p-5 flex flex-col items-center text-center">
-            <span className="text-[11px] font-bold text-[#fce597] uppercase tracking-wider mb-4">
-              Live Profile Frame Preview
+            <span className="text-[11px] font-bold text-[#fce597] uppercase tracking-wider mb-3">
+              Live Rectangular Profile Frame Preview
             </span>
-            <div className="w-[210px] h-[250px] pt-2">
+            <div className="w-[210px] h-[260px] pt-1">
               <ProfilePhotoFrame
                 src={selected?.image || '/assets/extracted/p-selina.jpg'}
                 alt="Frame Preview"
@@ -521,10 +751,11 @@ export function AdminPanelScreen({
           <div className="gold-card rounded-2xl p-4 space-y-2.5">
             <h3 className="text-[14px] font-bold text-[#ffe99e] flex items-center gap-2">
               <Upload className="w-4 h-4 text-[#f5cf6e]" />
-              Upload Custom Transparent PNG Frame
+              Upload Custom Rectangular PNG Frame
             </h3>
             <p className="text-[12px] text-[#e7d4a2] leading-snug">
-              Upload any custom gold/ornate PNG frame with a transparent center. It will immediately overlay on every participant profile portrait.
+              Upload your transparent rectangular PNG frame here. It overlays cleanly onto every
+              participant&apos;s portrait frame.
             </p>
             <div className="flex flex-wrap items-center gap-2">
               <button
@@ -540,7 +771,7 @@ export function AdminPanelScreen({
                   type="button"
                   onClick={() => {
                     onUploadCustomFrame(null);
-                    onSelectFrame('royal-baroque');
+                    onSelectFrame('rectangle-gold');
                     onToast('Custom PNG frame removed.');
                   }}
                   className="min-h-[44px] rounded-full border border-red-500/50 bg-red-950/40 px-4 py-2 text-[12px] font-semibold text-red-200 inline-flex items-center gap-1.5 cursor-pointer"
@@ -563,7 +794,8 @@ export function AdminPanelScreen({
               Upload Runway Soundtrack (Admin Only)
             </h3>
             <p className="text-[12px] text-[#e7d4a2] leading-snug">
-              Only Admins can upload MP3 / WAV / M4A audio files. Users can only select &amp; play tracks inside the vertical 9:16 Videos player.
+              Only Admins can upload MP3 / WAV / M4A audio files. Users select &amp; play tracks
+              inside the vertical 9:16 Videos player.
             </p>
             <input
               type="text"
@@ -582,7 +814,6 @@ export function AdminPanelScreen({
             </button>
           </div>
 
-          {/* Admin Uploaded Tracks */}
           <div className="gold-card rounded-2xl p-4 space-y-2.5">
             <h4 className="text-[12.5px] font-bold text-[#fce597] uppercase tracking-wider">
               Admin Uploaded Tracks ({adminTracks.length})
@@ -634,7 +865,6 @@ export function AdminPanelScreen({
             )}
           </div>
 
-          {/* Built-in Runway Library */}
           <div className="gold-card rounded-2xl p-4 space-y-2">
             <h4 className="text-[12.5px] font-bold text-[#fce597] uppercase tracking-wider">
               Built-in Curated Library ({RUNWAY_TRACKS.length})
@@ -657,7 +887,9 @@ export function AdminPanelScreen({
                 </button>
                 <div className="flex-1 min-w-0">
                   <div className="text-[12.5px] font-bold text-white truncate">{t.title}</div>
-                  <div className="text-[10.5px] text-[#d5be87]">{t.mood} · {t.bpm} BPM</div>
+                  <div className="text-[10.5px] text-[#d5be87]">
+                    {t.mood} · {t.bpm} BPM
+                  </div>
                 </div>
               </div>
             ))}
@@ -665,16 +897,166 @@ export function AdminPanelScreen({
         </div>
       )}
 
-      {/* ===== TAB 4: PARTICIPANTS & NEW REGISTRATIONS ===== */}
+      {/* ===== TAB 4: CATEGORY FEES & AWARDS CONFIG ===== */}
+      {tab === 'config' && (
+        <div className="px-3.5 pb-4 space-y-4 flex-1">
+          {/* Registration Fees per Category */}
+          <div className="gold-card-glow rounded-2xl p-4 space-y-3">
+            <div className="flex items-center gap-2">
+              <IndianRupee className="w-5 h-5 text-[#f5cf6e]" />
+              <h3 className="text-[15px] font-bold text-[#ffe99e]">
+                Category Registration Fees (Live on Form)
+              </h3>
+            </div>
+            <p className="text-[12px] text-[#e7d4a2]">
+              Set custom registration fee amounts (₹) per category. Changes reflect immediately on
+              the Registration Form.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {FEE_CATEGORIES.map((cat) => (
+                <label
+                  key={cat}
+                  className="rounded-xl bg-[#071a38] border border-[#f3c861]/40 px-3.5 py-2.5 flex items-center justify-between gap-3"
+                >
+                  <span className="text-[13px] font-bold text-white">{cat}</span>
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-[#f5cf6e] font-bold">₹</span>
+                    <input
+                      type="number"
+                      min={0}
+                      step={50}
+                      value={registrationFees[cat] ?? 1000}
+                      onChange={(e) => {
+                        const val = Math.max(0, Number(e.target.value) || 0);
+                        onUpdateFee(cat, val);
+                      }}
+                      className="w-24 rounded-lg bg-[#0a2248] border border-[#f3c861]/45 px-2.5 py-1.5 text-right text-[13px] font-bold text-white tabular-nums focus:outline-none focus:border-[#fff0ba]"
+                    />
+                  </div>
+                </label>
+              ))}
+            </div>
+          </div>
+
+          {/* Award Categories & Prizes Editor */}
+          <div className="gold-card rounded-2xl p-4 space-y-3">
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+              <div className="flex items-center gap-2">
+                <Trophy className="w-5 h-5 text-[#f5cf6e]" />
+                <h3 className="text-[15px] font-bold text-[#ffe99e]">
+                  Award Categories &amp; Prizes ({awards.length})
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={handleAddAwardCategory}
+                className="gold-btn rounded-full px-3.5 py-1.5 text-[11.5px] font-extrabold inline-flex items-center gap-1 cursor-pointer active:scale-95"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                Add Award
+              </button>
+            </div>
+
+            <div className="space-y-3">
+              {awards.map((award, idx) => (
+                <div
+                  key={award.id}
+                  className="rounded-xl bg-[#071a38] border border-[#f3c861]/35 p-3 space-y-2.5"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-bold text-[#fce597] uppercase tracking-wider">
+                      Award #{idx + 1}
+                    </span>
+                    {awards.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onUpdateAwards(awards.filter((a) => a.id !== award.id));
+                          onToast('Award category removed.');
+                        }}
+                        className="text-[11px] text-red-300 hover:underline cursor-pointer"
+                      >
+                        Remove
+                      </button>
+                    )}
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <input
+                      type="text"
+                      value={award.title}
+                      onChange={(e) => handleAwardFieldChange(award.id, 'title', e.target.value)}
+                      placeholder="Full Award Title"
+                      className="rounded-lg bg-[#0a2248] border border-[#f3c861]/40 px-3 py-2 text-[12.5px] font-semibold text-white focus:outline-none"
+                    />
+                    <input
+                      type="text"
+                      value={award.shortTitle}
+                      onChange={(e) =>
+                        handleAwardFieldChange(award.id, 'shortTitle', e.target.value)
+                      }
+                      placeholder="Tab Short Title"
+                      className="rounded-lg bg-[#0a2248] border border-[#f3c861]/40 px-3 py-2 text-[12.5px] text-white focus:outline-none"
+                    />
+                  </div>
+                  <div className="grid grid-cols-3 gap-2">
+                    <label className="block">
+                      <span className="text-[10px] text-[#e7d4a2]">1st Prize</span>
+                      <input
+                        type="text"
+                        value={award.firstPrize}
+                        onChange={(e) =>
+                          handleAwardFieldChange(award.id, 'firstPrize', e.target.value)
+                        }
+                        className="mt-0.5 w-full rounded-lg bg-[#0a2248] border border-[#f3c861]/40 px-2.5 py-1.5 text-[12px] font-bold text-[#ffe99e] focus:outline-none"
+                      />
+                    </label>
+                    <label className="block">
+                      <span className="text-[10px] text-[#e7d4a2]">2nd Prize</span>
+                      <input
+                        type="text"
+                        value={award.secondPrize}
+                        onChange={(e) =>
+                          handleAwardFieldChange(award.id, 'secondPrize', e.target.value)
+                        }
+                        className="mt-0.5 w-full rounded-lg bg-[#0a2248] border border-[#f3c861]/40 px-2.5 py-1.5 text-[12px] font-bold text-white focus:outline-none"
+                      />
+                    </label>
+                    <label className="block">
+                      <span className="text-[10px] text-[#e7d4a2]">3rd Prize</span>
+                      <input
+                        type="text"
+                        value={award.thirdPrize}
+                        onChange={(e) =>
+                          handleAwardFieldChange(award.id, 'thirdPrize', e.target.value)
+                        }
+                        className="mt-0.5 w-full rounded-lg bg-[#0a2248] border border-[#f3c861]/40 px-2.5 py-1.5 text-[12px] font-bold text-white focus:outline-none"
+                      />
+                    </label>
+                  </div>
+                  <textarea
+                    rows={2}
+                    value={award.criteria}
+                    onChange={(e) => handleAwardFieldChange(award.id, 'criteria', e.target.value)}
+                    placeholder="Award judging criteria..."
+                    className="w-full rounded-lg bg-[#0a2248] border border-[#f3c861]/40 px-3 py-2 text-[12px] text-[#f4e4bc] focus:outline-none resize-none"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ===== TAB 5: REGISTRATIONS INBOX & PARTICIPANTS ===== */}
       {tab === 'registrations' && (
         <div className="px-3.5 pb-4 space-y-3 flex-1">
           <div className="gold-card rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2 text-[12px]">
             <span className="text-[#e7d4a2]">
-              Active Logged-in User:{' '}
+              Active Preview User:{' '}
               <strong className="text-[#ffe99e]">
                 {currentUserParticipantId
-                  ? participants.find((p) => p.id === currentUserParticipantId)?.name || 'Guest (Not Registered)'
-                  : 'Guest (Not Registered)'}
+                  ? participants.find((p) => p.id === currentUserParticipantId)?.name || 'Guest'
+                  : 'Guest (Not Signed In)'}
               </strong>
             </span>
             <div className="flex items-center gap-1.5">
@@ -691,7 +1073,7 @@ export function AdminPanelScreen({
                 </button>
               )}
               <span className="gold-btn rounded-full px-2.5 py-0.5 text-[10px] font-extrabold">
-                {registeredOnly.length} New
+                {registeredOnly.length} New Submissions
               </span>
             </div>
           </div>
@@ -699,29 +1081,36 @@ export function AdminPanelScreen({
           {participants.map((p) => {
             const isActiveUser = p.id === currentUserParticipantId;
             return (
-              <div key={p.id} className="gold-card rounded-2xl p-3 flex items-center gap-3">
+              <div key={p.id} className="gold-card rounded-2xl p-3.5 flex items-start gap-3">
                 <SafeImage
                   src={p.certificatePhoto || p.image}
                   alt={p.name}
-                  className="w-14 h-16 rounded-xl object-cover object-top border border-[#f5cf6e]/65 shrink-0"
+                  className="w-15 h-18 rounded-xl object-cover object-top border border-[#f5cf6e]/65 shrink-0"
                 />
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="text-[13.5px] font-bold text-white truncate">{p.name}</span>
+                    <span className="text-[14px] font-bold text-white truncate">{p.name}</span>
                     {p.isUserRegistered && (
                       <span className="gold-btn rounded-full px-2 py-0.5 text-[9px] font-extrabold">
-                        NEW
+                        NEW SUBMISSION
                       </span>
                     )}
                   </div>
-                  <div className="text-[11px] text-[#e7d4a2] truncate">
-                    {p.category} · {p.city}
+                  <div className="text-[11.5px] text-[#ffe99e] mt-0.5">
+                    {p.registrationCategory || p.category} · {p.city}
+                    {p.feePaid ? ` · Paid ₹${p.feePaid.toLocaleString('en-IN')} (${p.paymentMethod})` : ''}
                   </div>
-                  <div className="text-[10.5px] text-[#d5be87] truncate tabular-nums">
-                    {p.certId} · {p.certificateIssued ? '✅ Cert Issued' : '🔒 Pending'}
+                  <div className="text-[11px] text-[#d5be87] mt-0.5 break-all">
+                    {p.email}
+                    {p.phone ? ` · ${p.phone}` : ''}
+                    {p.gallery ? ` · ${p.gallery.length} photos` : ''}
+                  </div>
+                  <div className="text-[10.5px] text-[#c7d7f0] mt-0.5 tabular-nums">
+                    ID: {p.certId} · {p.certificateIssued ? '✅ Cert Issued' : '🔒 Pending Approval'}
+                    {p.registeredAt ? ` · ${p.registeredAt}` : ''}
                   </div>
 
-                  <div className="mt-2 flex flex-wrap gap-1.5">
+                  <div className="mt-2.5 flex flex-wrap gap-1.5">
                     <button
                       type="button"
                       onClick={() => {

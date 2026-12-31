@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   CreditCard,
   Crown,
+  ImagePlus,
   Lock,
   Mail,
   MapPin,
@@ -21,8 +22,13 @@ import {
   Trash2,
   Upload,
   User,
+  X,
 } from 'lucide-react';
-import type { ProfileFrameId, ScreenId } from '../../data/coutureData';
+import {
+  DEFAULT_REGISTRATION_FEES,
+  type ProfileFrameId,
+  type ScreenId,
+} from '../../data/coutureData';
 import { BrandLockup, SafeImage } from '../CoutureChrome';
 import { ProfilePhotoFrame } from '../ProfilePhotoFrame';
 
@@ -37,13 +43,16 @@ export interface RegistrationPayload {
   category: string;
   message: string;
   paymentMethod: string;
+  feePaid: number;
   certId: string;
   photoUrl?: string;
+  galleryUrls?: string[];
 }
 
 interface RegisterScreenProps {
   activeFrameId: ProfileFrameId;
   customFramePng?: string | null;
+  registrationFees?: Record<string, number>;
   onBack: () => void;
   onComplete: (payload: RegistrationPayload) => void;
   onNavigate: (screen: ScreenId) => void;
@@ -67,9 +76,22 @@ const PAYMENT_METHODS = [
   { id: 'PayPal', label: 'PayPal', bg: 'bg-[#0b2957] text-[#7cc6ff]' },
 ];
 
+function readFileAsDataUrl(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') resolve(reader.result);
+      else reject(new Error('Invalid image'));
+    };
+    reader.onerror = () => reject(new Error('Failed to read image'));
+    reader.readAsDataURL(file);
+  });
+}
+
 export function RegisterScreen({
   activeFrameId,
   customFramePng,
+  registrationFees = DEFAULT_REGISTRATION_FEES,
   onBack,
   onComplete,
 }: RegisterScreenProps) {
@@ -84,12 +106,18 @@ export function RegisterScreen({
   const [message, setMessage] = useState('');
   const [paymentMethod, setPaymentMethod] = useState('Razorpay');
   const [photoUrl, setPhotoUrl] = useState<string>('');
+  const [galleryUrls, setGalleryUrls] = useState<string[]>([]);
   const [error, setError] = useState('');
   const [processing, setProcessing] = useState(false);
-  const photoInputRef = useRef<HTMLInputElement | null>(null);
 
-  const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const photoInputRef = useRef<HTMLInputElement | null>(null);
+  const galleryInputRef = useRef<HTMLInputElement | null>(null);
+
+  const selectedFee = registrationFees[category] ?? DEFAULT_REGISTRATION_FEES[category] ?? 1000;
+
+  const handlePhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    e.target.value = '';
     if (!file) return;
     if (!file.type.startsWith('image/')) {
       setError('Please select a valid image file (JPG, PNG, or WEBP).');
@@ -99,15 +127,53 @@ export function RegisterScreen({
       setError('Photo size must be under 4 MB.');
       return;
     }
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        setPhotoUrl(reader.result);
-        setError('');
-      }
-    };
-    reader.readAsDataURL(file);
+    try {
+      const dataUrl = await readFileAsDataUrl(file);
+      setPhotoUrl(dataUrl);
+      setError('');
+    } catch {
+      setError('Could not load the selected photo. Please try another.');
+    }
+  };
+
+  const handleGalleryUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || []);
     e.target.value = '';
+    if (files.length === 0) return;
+
+    const remainingSlots = Math.max(0, 4 - galleryUrls.length);
+    if (remainingSlots === 0) {
+      setError('Maximum 4 portfolio gallery photos allowed.');
+      return;
+    }
+
+    const toProcess = files.slice(0, remainingSlots);
+    const loaded: string[] = [];
+
+    for (const file of toProcess) {
+      if (!file.type.startsWith('image/')) {
+        setError('Only JPG, PNG, or WEBP images can be added to your portfolio.');
+        continue;
+      }
+      if (file.size > 4 * 1024 * 1024) {
+        setError('Each portfolio photo must be under 4 MB.');
+        continue;
+      }
+      try {
+        loaded.push(await readFileAsDataUrl(file));
+      } catch {
+        // Ignore single file error
+      }
+    }
+
+    if (loaded.length > 0) {
+      setGalleryUrls((prev) => [...prev, ...loaded].slice(0, 4));
+      setError('');
+    }
+  };
+
+  const removeGalleryPhoto = (index: number) => {
+    setGalleryUrls((prev) => prev.filter((_, idx) => idx !== index));
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -132,10 +198,12 @@ export function RegisterScreen({
         category,
         message: message.trim(),
         paymentMethod,
+        feePaid: selectedFee,
         certId,
-        photoUrl: photoUrl || undefined,
+        photoUrl: photoUrl || galleryUrls[0] || undefined,
+        galleryUrls,
       });
-    }, 900);
+    }, 850);
   };
 
   return (
@@ -147,8 +215,16 @@ export function RegisterScreen({
         onChange={handlePhotoUpload}
         className="hidden"
       />
+      <input
+        ref={galleryInputRef}
+        type="file"
+        accept="image/*"
+        multiple
+        onChange={handleGalleryUpload}
+        className="hidden"
+      />
 
-      {/* Top Bar — fixed on mobile with explicit spacer so header NEVER cuts content */}
+      {/* Top Bar */}
       <div className="fixed lg:sticky top-0 left-0 right-0 z-40 flex items-center justify-between px-3.5 safe-pt pb-2.5 bg-[#061630] border-b border-[#f3c861]/35 shadow-[0_8px_24px_rgba(2,10,26,0.62)] min-h-[72px]">
         <button
           type="button"
@@ -171,20 +247,9 @@ export function RegisterScreen({
             alt="Couture D'Or Ambassador"
             className="w-full max-h-[300px] object-cover object-top rounded-3xl mask-fade-edges"
           />
-          <div className="flex items-center gap-2 -mt-6 relative z-10">
-            <SafeImage
-              src="/assets/extracted/hero-trophy-register.jpg"
-              alt="Golden Trophy"
-              className="h-28 w-auto object-contain mask-fade-edges gold-float"
-            />
-            <p className="gold-text-script text-[32px] leading-[0.88] text-left">
-              Dream
-              <br />
-              Design
-              <br />
-              Shine
-            </p>
-          </div>
+          <p className="gold-text-script text-[32px] leading-[0.95] text-center mt-2">
+            Dream · Design · Shine
+          </p>
           <div className="mt-3 flex flex-col items-center">
             <SafeImage
               src="/assets/extracted/cert-seal.jpg"
@@ -206,9 +271,9 @@ export function RegisterScreen({
           </div>
 
           <div className="gold-card-glow rounded-[22px] p-3.5 sm:p-4 space-y-4">
-            {/* Participant Profile Photo Upload (Used for Profile & Certificate) */}
+            {/* Main Profile & Certificate Photo Upload */}
             <div className="gold-card rounded-2xl p-3.5 flex flex-col sm:flex-row items-center gap-4">
-              <div className="w-[120px] h-[140px] shrink-0 pt-2">
+              <div className="w-[120px] h-[146px] shrink-0">
                 {photoUrl ? (
                   <ProfilePhotoFrame
                     src={photoUrl}
@@ -221,11 +286,11 @@ export function RegisterScreen({
                   <button
                     type="button"
                     onClick={() => photoInputRef.current?.click()}
-                    className="w-full h-full rounded-2xl border-2 border-dashed border-[#f3c861]/75 bg-[#071c3d] flex flex-col items-center justify-center gap-2 text-[#fce597] hover:border-[#fff0ba] active:scale-95 transition-all cursor-pointer"
+                    className="w-full h-full rounded-[14px] border-2 border-dashed border-[#f3c861]/75 bg-[#071c3d] flex flex-col items-center justify-center gap-2 text-[#fce597] hover:border-[#fff0ba] active:scale-95 transition-all cursor-pointer"
                   >
                     <Camera className="w-7 h-7 text-[#f5cf6e]" />
                     <span className="text-[11px] font-bold text-center px-2 leading-tight">
-                      Add Photo
+                      Main Photo
                     </span>
                   </button>
                 )}
@@ -237,7 +302,7 @@ export function RegisterScreen({
                   Profile &amp; Certificate Photo
                 </div>
                 <p className="text-[12px] text-[#f2dfb0] leading-snug">
-                  Upload a clear portrait photo. This photo will appear on your official participant profile and issued certificate.
+                  Upload your main portrait photo for your official profile and participation certificate.
                 </p>
                 <div className="mt-2.5 flex flex-wrap items-center justify-center sm:justify-start gap-2">
                   <button
@@ -246,7 +311,7 @@ export function RegisterScreen({
                     className="min-h-[40px] gold-outline-btn rounded-full px-4 py-1.5 text-[12px] font-bold inline-flex items-center gap-1.5 cursor-pointer active:scale-95"
                   >
                     <Upload className="w-3.5 h-3.5 text-[#f5cf6e]" />
-                    {photoUrl ? 'Change Photo' : 'Upload Photo'}
+                    {photoUrl ? 'Change Photo' : 'Upload Main Photo'}
                   </button>
                   {photoUrl && (
                     <button
@@ -259,6 +324,66 @@ export function RegisterScreen({
                     </button>
                   )}
                 </div>
+              </div>
+            </div>
+
+            {/* Portfolio Multi-Photo Upload (3–4 Photos) */}
+            <div className="gold-card rounded-2xl p-3.5 space-y-2.5">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <div className="inline-flex items-center gap-1.5 gold-btn rounded-full px-3.5 py-1 text-[11px] font-bold">
+                  <ImagePlus className="w-3.5 h-3.5" />
+                  Portfolio Gallery Photos ({galleryUrls.length}/4)
+                </div>
+                {galleryUrls.length < 4 && (
+                  <button
+                    type="button"
+                    onClick={() => galleryInputRef.current?.click()}
+                    className="min-h-[36px] gold-outline-btn rounded-full px-3.5 py-1 text-[11.5px] font-bold inline-flex items-center gap-1.5 cursor-pointer active:scale-95"
+                  >
+                    <Upload className="w-3.5 h-3.5 text-[#f5cf6e]" />
+                    Add 3–4 Photos
+                  </button>
+                )}
+              </div>
+
+              <p className="text-[11.5px] text-[#e7d4a2] leading-snug">
+                Upload up to 4 runway or lookbook photos to showcase in your Participant Profile gallery.
+              </p>
+
+              <div className="grid grid-cols-4 gap-2">
+                {[0, 1, 2, 3].map((slotIndex) => {
+                  const img = galleryUrls[slotIndex];
+                  return img ? (
+                    <div
+                      key={slotIndex}
+                      className="relative aspect-[3/4] rounded-xl overflow-hidden border border-[#f5cf6e]/70 bg-[#071c3d]"
+                    >
+                      <SafeImage
+                        src={img}
+                        alt={`Portfolio look ${slotIndex + 1}`}
+                        className="w-full h-full object-cover object-top"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => removeGalleryPhoto(slotIndex)}
+                        aria-label={`Remove photo ${slotIndex + 1}`}
+                        className="absolute top-1 right-1 w-6 h-6 rounded-full bg-black/80 border border-red-400/70 text-red-200 flex items-center justify-center cursor-pointer"
+                      >
+                        <X className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      key={slotIndex}
+                      type="button"
+                      onClick={() => galleryInputRef.current?.click()}
+                      className="aspect-[3/4] rounded-xl border border-dashed border-[#f3c861]/55 bg-[#071c3d]/80 flex flex-col items-center justify-center gap-1 text-[#fce597]/85 hover:border-[#fff0ba] active:scale-95 cursor-pointer"
+                    >
+                      <ImagePlus className="w-5 h-5 text-[#f5cf6e]" />
+                      <span className="text-[10px] font-semibold">Photo {slotIndex + 1}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
@@ -380,22 +505,23 @@ export function RegisterScreen({
               </div>
             </div>
 
-            {/* Select Category */}
+            {/* Select Category with Dynamic Per-Category Fees */}
             <div>
               <div className="inline-flex items-center gap-1.5 gold-btn rounded-full px-4 py-1 text-[12px] font-bold mb-2.5">
                 <Star className="w-3.5 h-3.5 fill-[#160e02]" />
                 Select Category *
               </div>
 
-              <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
                 {CATEGORIES.map(({ id, label, icon: Icon }) => {
                   const active = category === id;
+                  const catFee = registrationFees[id] ?? DEFAULT_REGISTRATION_FEES[id] ?? 1000;
                   return (
                     <button
                       key={id}
                       type="button"
                       onClick={() => setCategory(id)}
-                      className={`relative rounded-xl px-2 py-3 min-h-[68px] flex flex-col items-center justify-center text-center gap-1.5 cursor-pointer transition-all active:scale-95 ${
+                      className={`relative rounded-xl px-2 py-2.5 min-h-[76px] flex flex-col items-center justify-center text-center gap-1 cursor-pointer transition-all active:scale-95 ${
                         active
                           ? 'gold-btn shadow-[0_0_16px_rgba(243,200,97,0.5)]'
                           : 'gold-card text-[#fff1c9] hover:border-[#f3c861]'
@@ -406,8 +532,15 @@ export function RegisterScreen({
                           <Check className="w-2.5 h-2.5" strokeWidth={3} />
                         </span>
                       )}
-                      <Icon className="w-5 h-5" />
+                      <Icon className="w-4.5 h-4.5" />
                       <span className="text-[11px] font-bold leading-tight">{label}</span>
+                      <span
+                        className={`text-[10px] font-extrabold tabular-nums ${
+                          active ? 'text-[#160e02]' : 'text-[#ffe599]'
+                        }`}
+                      >
+                        ₹{catFee.toLocaleString('en-IN')}
+                      </span>
                     </button>
                   );
                 })}
@@ -463,19 +596,21 @@ export function RegisterScreen({
 
               <div className="gold-card rounded-xl px-4 py-3 flex items-center justify-between gap-2">
                 <div>
-                  <p className="text-[13px] font-bold text-white">Registration Fee</p>
+                  <p className="text-[13px] font-bold text-white">{category} Registration Fee</p>
                   <p className="text-[11px] text-[#e7d4a2]">
                     Pay securely using {paymentMethod}
                   </p>
                 </div>
                 <div className="text-[22px] font-extrabold text-[#ffe599] tabular-nums whitespace-nowrap">
-                  ₹1,000 /-
+                  ₹{selectedFee.toLocaleString('en-IN')} /-
                 </div>
               </div>
             </div>
 
             <div className="rounded-xl border border-[#f3c861]/35 bg-[#081d3f]/90 px-3 py-2 text-[11.5px] text-[#e6eefc] leading-snug">
-              <strong className="text-[#ffe599]">Certificate Notice:</strong> Your official Certificate of Participation will be verified and issued by the COUTURE D&apos;OR Admin after registration.
+              <strong className="text-[#ffe599]">Private Submission Notice:</strong> Your details
+              go securely to the COUTURE D&apos;OR Admin Team. Your official certificate appears
+              privately on your account once issued.
             </div>
 
             {error && (
@@ -490,7 +625,9 @@ export function RegisterScreen({
               className="w-full gold-btn gold-shimmer-cta rounded-full py-3.5 px-6 min-h-[50px] text-[15px] font-extrabold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70 active:scale-[0.99]"
             >
               <Lock className="w-4 h-4" />
-              {processing ? 'Processing Payment...' : 'Pay & Register Now →'}
+              {processing
+                ? 'Processing Payment...'
+                : `Pay ₹${selectedFee.toLocaleString('en-IN')} & Register Now →`}
             </button>
           </div>
         </form>

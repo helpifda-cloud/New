@@ -18,11 +18,40 @@ export type ScreenId =
 export type ParticipantCategory = 'Fashion' | 'Model' | 'Designer';
 
 export type ProfileFrameId =
+  | 'rectangle-gold'
   | 'royal-baroque'
   | 'diamond-arch'
   | 'laurel-crest'
   | 'classic-gold'
   | 'custom-png';
+
+export interface CertificateSettings {
+  autoIssueOnRegister: boolean;
+  organizerRole: string;
+  organizerSignText: string;
+  organizerSignImage: string | null;
+  directorRole: string;
+  directorSignText: string;
+  directorSignImage: string | null;
+}
+
+export const DEFAULT_CERTIFICATE_SETTINGS: CertificateSettings = {
+  autoIssueOnRegister: false,
+  organizerRole: 'Organizer',
+  organizerSignText: 'Mehta',
+  organizerSignImage: null,
+  directorRole: 'Event Director',
+  directorSignText: 'A. Arora',
+  directorSignImage: null,
+};
+
+export const DEFAULT_REGISTRATION_FEES: Record<string, number> = {
+  Model: 1000,
+  'Fashion Designer': 2500,
+  Fashion: 1500,
+  Talent: 1200,
+  Others: 1000,
+};
 
 export interface AdminMusicTrack {
   id: string;
@@ -51,6 +80,11 @@ export interface Participant {
   certificateIssued?: boolean;
   certificateLocation?: string;
   certificatePhoto?: string;
+  certificateLink?: string;
+  registrationCategory?: string;
+  feePaid?: number;
+  paymentMethod?: string;
+  registeredAt?: string;
   isUserRegistered?: boolean;
 }
 
@@ -579,14 +613,6 @@ export const INITIAL_NOTIFICATIONS: NotificationItem[] = [
     time: '2 hours ago',
     read: true,
     targetScreen: 'events',
-  },
-  {
-    id: 'n3',
-    title: 'Certificate Ready',
-    message: 'Selina Siddiqui (CD-2026-001) certificate of participation is ready to preview & download.',
-    time: 'Yesterday',
-    read: true,
-    targetScreen: 'certificate',
   },
 ];
 

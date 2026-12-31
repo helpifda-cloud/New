@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { Award, Crown, Scissors, Sparkles, Star } from 'lucide-react';
-import { AWARD_CATEGORIES, type AwardCategory, type ScreenId } from '../../data/coutureData';
-import { BottomNav, LaurelSide, SafeImage, ScreenHeader, TaglineBar } from '../CoutureChrome';
+import { type AwardCategory, type ScreenId } from '../../data/coutureData';
+import { BottomNav, CrownMark, LaurelSide, ScreenHeader, TaglineBar } from '../CoutureChrome';
 
 interface AwardsScreenProps {
+  awards: AwardCategory[];
   unreadCount: number;
   onBack: () => void;
   onNavigate: (screen: ScreenId) => void;
@@ -25,9 +26,15 @@ function AwardIcon({ type, className = 'w-7 h-7' }: { type: AwardCategory['iconT
   }
 }
 
-export function AwardsScreen({ unreadCount, onBack, onNavigate, onOpenNotifications }: AwardsScreenProps) {
-  const [selectedId, setSelectedId] = useState<string>(AWARD_CATEGORIES[0].id);
-  const selected = AWARD_CATEGORIES.find((a) => a.id === selectedId) || AWARD_CATEGORIES[0];
+export function AwardsScreen({
+  awards,
+  unreadCount,
+  onBack,
+  onNavigate,
+  onOpenNotifications,
+}: AwardsScreenProps) {
+  const [selectedId, setSelectedId] = useState<string>(awards[0]?.id || '');
+  const selected = awards.find((a) => a.id === selectedId) || awards[0];
 
   return (
     <div className="min-h-full flex flex-col luxury-stage-bg gold-ribbon-wave screen-enter">
@@ -40,23 +47,23 @@ export function AwardsScreen({ unreadCount, onBack, onNavigate, onOpenNotificati
         onOpenNotifications={onOpenNotifications}
       />
 
-      {/* Hero Header */}
-      <section className="relative px-4 pt-3 pb-3 grid grid-cols-12 items-center">
-        <div className="col-span-8 pr-2">
-          <h1 className="gold-text-script text-[52px] sm:text-[64px] leading-[1.15] py-1 pr-2">Awards</h1>
-          <p className="text-[10.5px] font-semibold tracking-[0.2em] text-[#fce597]">
+      {/* Hero Header — Clean centered Royal Crown & Laurels (no awkward statue box) */}
+      <section className="px-4 pt-3 pb-3 text-center">
+        <div className="gold-card-glow rounded-[22px] px-4 py-4 flex flex-col items-center">
+          <CrownMark className="w-12 h-7 mb-1" />
+          <div className="inline-flex items-center justify-center gap-2">
+            <LaurelSide className="w-5 h-10" />
+            <h1 className="gold-text-script text-[50px] sm:text-[62px] leading-[1.12] py-1 px-2">
+              Awards
+            </h1>
+            <LaurelSide flip className="w-5 h-10" />
+          </div>
+          <p className="text-[10.5px] font-semibold tracking-[0.22em] text-[#fce597]">
             DREAM · DESIGN · SHINE
           </p>
-          <p className="text-[14px] sm:text-[15.5px] italic text-[#fff4d6] font-serif leading-snug mt-1">
+          <p className="text-[13.5px] sm:text-[15px] italic text-[#fff4d6] font-serif leading-snug mt-1">
             Honoring Talent, Inspiring Fashion
           </p>
-        </div>
-        <div className="col-span-4 flex justify-end">
-          <SafeImage
-            src="/assets/extracted/hero-queen-awards-trophy.jpg"
-            alt="Couture D'Or Golden Star Trophy"
-            className="h-[135px] sm:h-[185px] w-auto object-contain mask-fade-edges drop-shadow-[0_0_24px_rgba(243,200,97,0.5)]"
-          />
         </div>
       </section>
 
@@ -76,7 +83,7 @@ export function AwardsScreen({ unreadCount, onBack, onNavigate, onOpenNotificati
         </div>
 
         <div className="flex sm:grid sm:grid-cols-5 gap-2.5 overflow-x-auto no-scrollbar pb-1">
-          {AWARD_CATEGORIES.map((cat) => {
+          {awards.map((cat) => {
             const active = cat.id === selectedId;
             return (
               <button
@@ -148,7 +155,7 @@ export function AwardsScreen({ unreadCount, onBack, onNavigate, onOpenNotificati
 
         {/* All Categories Clean Overview List on Mobile, 5-Col Table on Tablet+ */}
         <div className="sm:hidden space-y-2">
-          {AWARD_CATEGORIES.map((cat) => (
+          {awards.map((cat) => (
             <button
               key={cat.id}
               type="button"
@@ -177,7 +184,7 @@ export function AwardsScreen({ unreadCount, onBack, onNavigate, onOpenNotificati
 
         <div className="hidden sm:block gold-card rounded-[22px] py-4 px-2">
           <div className="grid grid-cols-5 divide-x divide-[#f3c861]/30">
-            {AWARD_CATEGORIES.map((cat) => {
+            {awards.map((cat) => {
               const active = cat.id === selectedId;
               return (
                 <button

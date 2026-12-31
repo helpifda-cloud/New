@@ -49,7 +49,7 @@ export function ParticipantsScreen({
     <div className="min-h-full flex flex-col luxury-stage-bg gold-ribbon-wave screen-enter">
       <ScreenHeader
         mode="back"
-        compactBrand={false}
+        compactBrand={true}
         unreadCount={unreadCount}
         onMenu={() => {}}
         onBack={onBack}
@@ -57,7 +57,7 @@ export function ParticipantsScreen({
       />
 
       {/* Page Heading */}
-      <div className="flex items-center justify-center gap-2.5 pt-2 pb-3 px-4">
+      <div className="flex items-center justify-center gap-2.5 pt-3 pb-3 px-4">
         <Users className="w-8 h-8 text-[#f7cf6a] drop-shadow-[0_0_12px_rgba(243,200,97,0.5)]" />
         <h1
           className="gold-text text-[30px] sm:text-[34px] font-bold tracking-[0.04em]"

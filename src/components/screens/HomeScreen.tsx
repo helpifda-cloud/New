@@ -23,6 +23,7 @@ import { RoyalMarquee } from '../LuxuryEffects';
 
 interface HomeScreenProps {
   participants: Participant[];
+  ownParticipant: Participant | null;
   unreadCount: number;
   onNavigate: (screen: ScreenId) => void;
   onSelectParticipant: (id: string) => void;
@@ -81,6 +82,7 @@ const SPOTLIGHT_SLIDES: SpotlightSlide[] = [
 
 export function HomeScreen({
   participants,
+  ownParticipant,
   unreadCount,
   onNavigate,
   onSelectParticipant,
@@ -150,76 +152,59 @@ export function HomeScreen({
         onBrandClick={onOpenSplash}
       />
 
-      {/* Responsive Full-Bleed Haute-Couture Hero */}
-      <section className="relative px-4 pt-5 pb-6 overflow-hidden min-h-[268px] sm:min-h-[310px] flex items-center">
-        {/* Diagonal spotlight beam */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 gold-spotlight-beam pointer-events-none"
-        />
-
-        {/* Background Queen image positioned gracefully on right */}
-        <div className="absolute inset-y-0 right-0 w-[64%] sm:w-[56%] pointer-events-none">
-          <SafeImage
-            src="/assets/extracted/hero-queen-home.jpg"
-            alt="Couture D'Or Royal Queen"
-            className="w-full h-full object-cover object-top"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#061630] via-[#061630]/55 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#061630] via-transparent to-[#061630]/35" />
-        </div>
-
-        <SafeImage
-          src="/assets/extracted/hero-trophy-home.jpg"
-          alt="Couture D'Or Golden Trophy"
-          className="hidden sm:block absolute right-3 bottom-0 h-[86%] w-auto object-contain mask-fade-edges pointer-events-none gold-float drop-shadow-[0_0_28px_rgba(243,200,97,0.52)]"
-        />
-
-        <div className="relative z-10 max-w-[68%] sm:max-w-[54%] stagger-in">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#f5cf6e]/55 bg-[#081d3e]/88 backdrop-blur-sm mb-2">
-            <Sparkles className="w-3 h-3 text-[#ffe599]" />
-            <span className="text-[9.5px] font-bold tracking-[0.2em] text-[#fce597] uppercase">
-              Season 2026
-            </span>
+      {/* Responsive 16:9 Full-Bleed Haute-Couture Hero Banner */}
+      <section className="px-3.5 pt-2.5 pb-1">
+        <div className="relative w-full aspect-[16/9] min-h-[198px] sm:min-h-[260px] rounded-[22px] overflow-hidden border border-[#f5cf6e]/45 shadow-[0_12px_32px_rgba(2,10,26,0.55)] flex items-center bg-[#061630]">
+          {/* Background Queen image positioned gracefully on right */}
+          <div className="absolute inset-y-0 right-0 w-[62%] sm:w-[56%] pointer-events-none">
+            <SafeImage
+              src="/assets/extracted/hero-queen-home.jpg"
+              alt="Couture D'Or Royal Queen"
+              className="w-full h-full object-cover object-top"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#061630] via-[#061630]/65 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#061630]/80 via-transparent to-[#061630]/25" />
           </div>
 
-          <p className="gold-text-script text-[36px] sm:text-[46px] leading-[1.08] pb-0.5 pr-2">
-            Welcome to
-          </p>
-          <h1
-            className="gold-text text-[34px] sm:text-[44px] font-bold leading-[0.96] tracking-[0.04em] drop-shadow-[0_4px_20px_rgba(0,0,0,0.65)]"
-            style={{ fontFamily: 'var(--font-display)' }}
-          >
-            COUTURE
-            <br />
-            D&apos;OR
-          </h1>
-          <div className="flex items-center gap-1.5 my-2.5 max-w-[175px]">
-            <div className="flex-1 h-[1px] bg-gradient-to-r from-transparent to-[#f3c861]" />
-            <div className="w-2.5 h-2.5 rotate-45 bg-[#fff2c2] border border-[#c88d24] shadow-[0_0_10px_rgba(245,207,110,0.8)]" />
-            <div className="flex-1 h-[1px] bg-gradient-to-l from-transparent to-[#f3c861]" />
-          </div>
-          <p className="text-[14.5px] sm:text-[18px] italic text-[#fff4d6] leading-snug font-serif">
-            Where Fashion Meets Excellence
-          </p>
+          <div className="relative z-10 px-4 py-3 max-w-[68%] sm:max-w-[56%] stagger-in">
+            <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border border-[#f5cf6e]/55 bg-[#081d3e]/90 backdrop-blur-sm mb-1">
+              <Sparkles className="w-2.5 h-2.5 text-[#ffe599]" />
+              <span className="text-[8.5px] sm:text-[9.5px] font-bold tracking-[0.18em] text-[#fce597] uppercase">
+                Season 2026
+              </span>
+            </div>
 
-          <div className="mt-4 flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => onNavigate('register')}
-              className="gold-btn gold-shimmer-cta rounded-full px-5 py-2.5 min-h-[44px] text-[13px] font-extrabold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer active:scale-95"
+            <p className="gold-text-script text-[26px] sm:text-[38px] leading-[1.02] pb-0.5 pr-2">
+              Welcome to
+            </p>
+            <h1
+              className="gold-text text-[23px] sm:text-[38px] font-bold leading-[0.98] tracking-[0.04em] drop-shadow-[0_4px_16px_rgba(0,0,0,0.65)]"
+              style={{ fontFamily: 'var(--font-display)' }}
             >
-              Register Now
-              <ChevronRight className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('voting')}
-              className="gold-outline-btn rounded-full px-4 py-2.5 min-h-[44px] text-[12.5px] font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer active:scale-95"
-            >
-              <Vote className="w-3.5 h-3.5 text-[#f5cf6e]" />
-              Live Vote
-            </button>
+              COUTURE D&apos;OR
+            </h1>
+            <p className="text-[11px] sm:text-[15px] italic text-[#fff4d6] leading-snug font-serif mt-0.5">
+              Where Fashion Meets Excellence
+            </p>
+
+            <div className="mt-2.5 flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => onNavigate('register')}
+                className="gold-btn gold-shimmer-cta rounded-full px-3.5 sm:px-5 py-1.5 sm:py-2.5 min-h-[36px] sm:min-h-[42px] text-[11.5px] sm:text-[13px] font-extrabold inline-flex items-center gap-1 whitespace-nowrap cursor-pointer active:scale-95"
+              >
+                Register Now
+                <ChevronRight className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('voting')}
+                className="gold-outline-btn rounded-full px-3 sm:px-4 py-1.5 sm:py-2.5 min-h-[36px] sm:min-h-[42px] text-[11.5px] sm:text-[12.5px] font-bold inline-flex items-center gap-1 whitespace-nowrap cursor-pointer active:scale-95"
+              >
+                <Vote className="w-3.5 h-3.5 text-[#f5cf6e]" />
+                Live Vote
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -470,26 +455,49 @@ export function HomeScreen({
         </div>
       </section>
 
-      {/* Luxury Quick Pass Card */}
+      {/* Participant Pass Card — ONLY shows Certificate link when logged-in; guests see Login/Register CTA */}
       <section className="px-3.5 pt-3 pb-1">
-        <button
-          type="button"
-          onClick={() => onNavigate('certificate')}
-          className="w-full gold-card rounded-2xl p-3.5 flex items-center gap-3 text-left hover:border-[#fff0ba] active:scale-[0.985] transition-all cursor-pointer"
-        >
-          <div className="w-11 h-11 rounded-xl gold-btn flex items-center justify-center shrink-0">
-            <CalendarDays className="w-5 h-5 text-[#160e02]" />
-          </div>
-          <div className="flex-1 min-w-0">
-            <div className="text-[13.5px] font-bold text-[#fff4d4] truncate">
-              Official Participation Certificate
+        {ownParticipant ? (
+          <button
+            type="button"
+            onClick={() => onNavigate('certificate')}
+            className="w-full gold-card rounded-2xl p-3.5 flex items-center gap-3 text-left hover:border-[#fff0ba] active:scale-[0.985] transition-all cursor-pointer"
+          >
+            <div className="w-11 h-11 rounded-xl gold-btn flex items-center justify-center shrink-0">
+              <Award className="w-5 h-5 text-[#071936]" />
             </div>
-            <div className="text-[11.5px] text-[#d8c18a] truncate">
-              Personalize, verify with QR & download your gold pass
+            <div className="flex-1 min-w-0">
+              <div className="text-[13.5px] font-bold text-[#fff4d4] truncate">
+                My Certificate ({ownParticipant.name})
+              </div>
+              <div className="text-[11.5px] text-[#c7d7f0] truncate">
+                {ownParticipant.certificateIssued
+                  ? 'Issued! Tap to view, verify & download your certificate'
+                  : 'Pending Admin verification — tap to check status'}
+              </div>
             </div>
-          </div>
-          <ChevronRight className="w-4.5 h-4.5 text-[#f5cf6e] shrink-0" />
-        </button>
+            <ChevronRight className="w-4.5 h-4.5 text-[#f5cf6e] shrink-0" />
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={() => onNavigate('register')}
+            className="w-full gold-card rounded-2xl p-3.5 flex items-center gap-3 text-left hover:border-[#fff0ba] active:scale-[0.985] transition-all cursor-pointer"
+          >
+            <div className="w-11 h-11 rounded-xl gold-btn flex items-center justify-center shrink-0">
+              <CalendarDays className="w-5 h-5 text-[#071936]" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <div className="text-[13.5px] font-bold text-[#fff4d4] truncate">
+                Join COUTURE D&apos;OR 2026
+              </div>
+              <div className="text-[11.5px] text-[#c7d7f0] truncate">
+                Register now to get your official participant pass &amp; certificate
+              </div>
+            </div>
+            <ChevronRight className="w-4.5 h-4.5 text-[#f5cf6e] shrink-0" />
+          </button>
+        )}
       </section>
 
       <TaglineBar />

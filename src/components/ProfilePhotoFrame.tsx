@@ -10,6 +10,16 @@ export interface FramePreset {
 
 export const PROFILE_FRAME_PRESETS: FramePreset[] = [
   {
+    id: 'rectangle-gold',
+    name: 'Rectangle Gold',
+    description: 'Clean rectangular 24K gold double frame ready for portrait or custom PNG',
+  },
+  {
+    id: 'classic-gold',
+    name: 'Classic Foil',
+    description: 'Minimalist double-line metallic 24K gold bevel',
+  },
+  {
     id: 'royal-baroque',
     name: 'Royal Baroque',
     description: 'Ornate gold double arch with crown crest & corner gems',
@@ -25,14 +35,9 @@ export const PROFILE_FRAME_PRESETS: FramePreset[] = [
     description: 'Gala portrait border wrapped in twin gold laurels',
   },
   {
-    id: 'classic-gold',
-    name: 'Classic Foil',
-    description: 'Minimalist double-line metallic 24K gold bevel',
-  },
-  {
     id: 'custom-png',
     name: 'Custom PNG',
-    description: 'Admin-uploaded transparent PNG overlay frame',
+    description: 'Admin-uploaded transparent rectangular PNG overlay frame',
   },
 ];
 
@@ -52,42 +57,48 @@ export function ProfilePhotoFrame({
   className = '',
 }: ProfilePhotoFrameProps) {
   const showCustomPng = frameId === 'custom-png' && Boolean(customFramePng);
+  const isRectangle =
+    frameId === 'rectangle-gold' || frameId === 'classic-gold' || frameId === 'custom-png';
 
   return (
     <div className={`relative select-none ${className}`}>
       {/* Ambient gold backlight behind portrait */}
       <div
         aria-hidden="true"
-        className="absolute -inset-2 rounded-[36px] bg-gradient-to-b from-[#f7cf6a]/30 via-[#b87b16]/15 to-transparent blur-xl pointer-events-none"
+        className="absolute -inset-1.5 rounded-[24px] bg-gradient-to-b from-[#f7cf6a]/25 via-[#b87b16]/12 to-transparent blur-lg pointer-events-none"
       />
 
       {/* Base Portrait Container */}
       <div
         className={`relative w-full h-full overflow-hidden bg-[#081d3f] ${
-          frameId === 'diamond-arch'
-            ? 'rounded-t-[130px] rounded-b-[24px] p-[3px] bg-gradient-to-b from-[#fff5cf] via-[#e2aa3d] to-[#8a5b10] shadow-[0_0_28px_rgba(243,200,97,0.36)]'
-            : frameId === 'laurel-crest'
-              ? 'rounded-full p-[3.5px] bg-gradient-to-b from-[#fff5cf] via-[#f0bc4d] to-[#9b6a15] shadow-[0_0_30px_rgba(243,200,97,0.4)]'
-              : frameId === 'classic-gold'
-                ? 'rounded-[22px] p-[3px] bg-gradient-to-b from-[#fff2bd] via-[#e2aa3d] to-[#9b6a15] shadow-[0_0_24px_rgba(243,200,97,0.3)]'
-                : frameId === 'custom-png'
-                  ? 'rounded-[20px] p-0 shadow-[0_0_24px_rgba(243,200,97,0.28)]'
-                  : 'rounded-tl-[26px] rounded-tr-[110px] rounded-br-[26px] rounded-bl-[26px] p-[3px] bg-gradient-to-b from-[#fff4c4] via-[#e2aa3d] to-[#8f6012] shadow-[0_0_32px_rgba(243,200,97,0.42)]'
+          frameId === 'rectangle-gold'
+            ? 'rounded-[14px] p-[3px] bg-gradient-to-b from-[#fff5cf] via-[#e2aa3d] to-[#8f6012] shadow-[0_0_24px_rgba(243,200,97,0.34)]'
+            : frameId === 'diamond-arch'
+              ? 'rounded-t-[130px] rounded-b-[24px] p-[3px] bg-gradient-to-b from-[#fff5cf] via-[#e2aa3d] to-[#8a5b10] shadow-[0_0_28px_rgba(243,200,97,0.36)]'
+              : frameId === 'laurel-crest'
+                ? 'rounded-full p-[3.5px] bg-gradient-to-b from-[#fff5cf] via-[#f0bc4d] to-[#9b6a15] shadow-[0_0_30px_rgba(243,200,97,0.4)]'
+                : frameId === 'classic-gold'
+                  ? 'rounded-[18px] p-[3px] bg-gradient-to-b from-[#fff2bd] via-[#e2aa3d] to-[#9b6a15] shadow-[0_0_24px_rgba(243,200,97,0.3)]'
+                  : frameId === 'custom-png'
+                    ? 'rounded-[14px] p-0 shadow-[0_0_24px_rgba(243,200,97,0.28)]'
+                    : 'rounded-tl-[26px] rounded-tr-[110px] rounded-br-[26px] rounded-bl-[26px] p-[3px] bg-gradient-to-b from-[#fff4c4] via-[#e2aa3d] to-[#8f6012] shadow-[0_0_32px_rgba(243,200,97,0.42)]'
         }`}
       >
         <SafeImage
           src={src}
           alt={alt}
           className={`w-full h-full object-cover object-top ${
-            frameId === 'diamond-arch'
-              ? 'rounded-t-[127px] rounded-b-[21px]'
-              : frameId === 'laurel-crest'
-                ? 'rounded-full'
-                : frameId === 'classic-gold'
-                  ? 'rounded-[19px]'
-                  : frameId === 'custom-png'
-                    ? 'rounded-[18px]'
-                    : 'rounded-tl-[23px] rounded-tr-[107px] rounded-br-[23px] rounded-bl-[23px]'
+            frameId === 'rectangle-gold'
+              ? 'rounded-[11px]'
+              : frameId === 'diamond-arch'
+                ? 'rounded-t-[127px] rounded-b-[21px]'
+                : frameId === 'laurel-crest'
+                  ? 'rounded-full'
+                  : frameId === 'classic-gold'
+                    ? 'rounded-[15px]'
+                    : frameId === 'custom-png'
+                      ? 'rounded-[12px]'
+                      : 'rounded-tl-[23px] rounded-tr-[107px] rounded-br-[23px] rounded-bl-[23px]'
           }`}
         />
 
@@ -96,22 +107,45 @@ export function ProfilePhotoFrame({
           <div
             aria-hidden="true"
             className={`pointer-events-none absolute inset-[7px] border border-[#fff3c2]/55 ${
-              frameId === 'diamond-arch'
-                ? 'rounded-t-[122px] rounded-b-[17px]'
-                : frameId === 'laurel-crest'
-                  ? 'rounded-full'
-                  : frameId === 'classic-gold'
-                    ? 'rounded-[15px]'
-                    : 'rounded-tl-[18px] rounded-tr-[102px] rounded-br-[18px] rounded-bl-[18px]'
+              frameId === 'rectangle-gold'
+                ? 'rounded-[8px]'
+                : frameId === 'diamond-arch'
+                  ? 'rounded-t-[122px] rounded-b-[17px]'
+                  : frameId === 'laurel-crest'
+                    ? 'rounded-full'
+                    : frameId === 'classic-gold'
+                      ? 'rounded-[12px]'
+                      : 'rounded-tl-[18px] rounded-tr-[102px] rounded-br-[18px] rounded-bl-[18px]'
             }`}
           />
         )}
       </div>
 
-      {/* Ornate SVG Overlays */}
+      {/* Rectangle Gold Clean Corner Hairlines */}
+      {isRectangle && !showCustomPng && (
+        <>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-0.5 -left-0.5 w-5 h-5 border-t-2 border-l-2 border-[#fff2c2] rounded-tl-[12px]"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-0.5 -right-0.5 w-5 h-5 border-t-2 border-r-2 border-[#fff2c2] rounded-tr-[12px]"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-0.5 -left-0.5 w-5 h-5 border-b-2 border-l-2 border-[#fff2c2] rounded-bl-[12px]"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-0.5 -right-0.5 w-5 h-5 border-b-2 border-r-2 border-[#fff2c2] rounded-br-[12px]"
+          />
+        </>
+      )}
+
+      {/* Ornate SVG Overlays for Legacy Decorative Styles */}
       {frameId === 'royal-baroque' && (
         <>
-          {/* Top-center royal crown crest */}
           <svg
             viewBox="0 0 120 50"
             className="pointer-events-none absolute -top-5 left-1/2 -translate-x-1/2 w-[92px] h-auto drop-shadow-[0_4px_12px_rgba(245,207,110,0.65)]"
@@ -131,31 +165,52 @@ export function ProfilePhotoFrame({
               strokeWidth="1.5"
               strokeLinejoin="round"
             />
-            <rect x="18" y="38" width="84" height="7" rx="3.5" fill="url(#pfCrown)" stroke="#70490b" strokeWidth="1" />
+            <rect
+              x="18"
+              y="38"
+              width="84"
+              height="7"
+              rx="3.5"
+              fill="url(#pfCrown)"
+              stroke="#70490b"
+              strokeWidth="1"
+            />
             <circle cx="60" cy="6" r="4" fill="#fff9dc" />
             <circle cx="24" cy="13" r="3" fill="#ffe799" />
             <circle cx="96" cy="13" r="3" fill="#ffe799" />
             <polygon points="60,21 65,28 60,34 55,28" fill="#fffdf2" />
           </svg>
 
-          {/* Bottom-left diamond corner flourish */}
           <svg
             viewBox="0 0 60 60"
             className="pointer-events-none absolute -bottom-2 -left-2 w-12 h-12 drop-shadow-[0_0_8px_rgba(245,207,110,0.65)]"
             aria-hidden="true"
           >
-            <path d="M6 12 L6 54 L48 54" fill="none" stroke="#ffe599" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+            <path
+              d="M6 12 L6 54 L48 54"
+              fill="none"
+              stroke="#ffe599"
+              strokeWidth="3.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
             <path d="M12 24 L12 48 L36 48" fill="none" stroke="#f3c861" strokeWidth="1.5" />
             <polygon points="6,54 14,46 18,50 10,58" fill="#fff8d6" />
           </svg>
 
-          {/* Bottom-right diamond corner flourish */}
           <svg
             viewBox="0 0 60 60"
             className="pointer-events-none absolute -bottom-2 -right-2 w-12 h-12 -scale-x-100 drop-shadow-[0_0_8px_rgba(245,207,110,0.65)]"
             aria-hidden="true"
           >
-            <path d="M6 12 L6 54 L48 54" fill="none" stroke="#ffe599" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+            <path
+              d="M6 12 L6 54 L48 54"
+              fill="none"
+              stroke="#ffe599"
+              strokeWidth="3.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
             <path d="M12 24 L12 48 L36 48" fill="none" stroke="#f3c861" strokeWidth="1.5" />
             <polygon points="6,54 14,46 18,50 10,58" fill="#fff8d6" />
           </svg>
@@ -188,7 +243,15 @@ export function ProfilePhotoFrame({
               <stop offset="100%" stopColor="#a87018" />
             </linearGradient>
           </defs>
-          <circle cx="120" cy="120" r="110" fill="none" stroke="url(#laurelRingGrad)" strokeWidth="2" strokeDasharray="6 6" />
+          <circle
+            cx="120"
+            cy="120"
+            r="110"
+            fill="none"
+            stroke="url(#laurelRingGrad)"
+            strokeWidth="2"
+            strokeDasharray="6 6"
+          />
           {[140, 155, 170, 185, 200, 215, 230].map((deg) => {
             const rad = (deg * Math.PI) / 180;
             const x = 120 + Math.cos(rad) * 108;
@@ -225,21 +288,12 @@ export function ProfilePhotoFrame({
         </svg>
       )}
 
-      {frameId === 'classic-gold' && (
-        <>
-          <span aria-hidden="true" className="pointer-events-none absolute -top-1 -left-1 w-5 h-5 border-t-2 border-l-2 border-[#fff2c2] rounded-tl-md" />
-          <span aria-hidden="true" className="pointer-events-none absolute -top-1 -right-1 w-5 h-5 border-t-2 border-r-2 border-[#fff2c2] rounded-tr-md" />
-          <span aria-hidden="true" className="pointer-events-none absolute -bottom-1 -left-1 w-5 h-5 border-b-2 border-l-2 border-[#fff2c2] rounded-bl-md" />
-          <span aria-hidden="true" className="pointer-events-none absolute -bottom-1 -right-1 w-5 h-5 border-b-2 border-r-2 border-[#fff2c2] rounded-br-md" />
-        </>
-      )}
-
-      {/* Custom Admin-Uploaded Transparent PNG Frame Overlay */}
+      {/* Custom Admin-Uploaded Transparent Rectangular PNG Frame Overlay */}
       {showCustomPng && customFramePng && (
         <img
           src={customFramePng}
           alt="Custom profile frame"
-          className="pointer-events-none absolute -inset-3 w-[calc(100%+24px)] h-[calc(100%+24px)] object-fill z-20"
+          className="pointer-events-none absolute -inset-1.5 w-[calc(100%+12px)] h-[calc(100%+12px)] object-fill z-20"
         />
       )}
     </div>

@@ -1,5 +1,18 @@
-import React, { useState } from 'react';
-import { Award, Check, Heart, Lock, Mail, MapPin, Ruler, Share2, Star, User } from 'lucide-react';
+import React, { useRef, useState } from 'react';
+import {
+  Award,
+  Check,
+  Heart,
+  ImagePlus,
+  Lock,
+  Mail,
+  MapPin,
+  Ruler,
+  Share2,
+  Star,
+  User,
+  X,
+} from 'lucide-react';
 import type { Participant, ProfileFrameId, ScreenId } from '../../data/coutureData';
 import { SafeImage, ScreenHeader } from '../CoutureChrome';
 import { ProfilePhotoFrame } from '../ProfilePhotoFrame';
@@ -18,6 +31,7 @@ interface ProfileScreenProps {
   onShare: (participant: Participant) => void;
   onOpenCertificate: (participant: Participant) => void;
   onOpenPhoto: (image: string, title: string) => void;
+  onUpdateGallery?: (participantId: string, gallery: string[]) => void;
   onNavigate: (screen: ScreenId) => void;
   onOpenNotifications: () => void;
 }
@@ -36,9 +50,11 @@ export function ProfileScreen({
   onShare,
   onOpenCertificate,
   onOpenPhoto,
+  onUpdateGallery,
   onOpenNotifications,
 }: ProfileScreenProps) {
   const [pulseVote, setPulseVote] = useState(false);
+  const galleryUploadRef = useRef<HTMLInputElement | null>(null);
 
   const heroImage =
     participant.id === 'selina' ? '/assets/extracted/profile-selina-hero.jpg' : participant.image;
@@ -49,8 +65,52 @@ export function ProfileScreen({
     setTimeout(() => setPulseVote(false), 380);
   };
 
+  const handleGalleryAdd = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (!onUpdateGallery) return;
+    const files = Array.from(e.target.files || []);
+    e.target.value = '';
+    if (files.length === 0) return;
+
+    const current = participant.gallery || [];
+    const remaining = Math.max(0, 4 - current.length);
+    if (remaining === 0) return;
+
+    const nextImages: string[] = [];
+    for (const file of files.slice(0, remaining)) {
+      if (!file.type.startsWith('image/') || file.size > 4 * 1024 * 1024) continue;
+      const dataUrl = await new Promise<string | null>((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : null);
+        reader.onerror = () => resolve(null);
+        reader.readAsDataURL(file);
+      });
+      if (dataUrl) nextImages.push(dataUrl);
+    }
+
+    if (nextImages.length > 0) {
+      onUpdateGallery(participant.id, [...current, ...nextImages].slice(0, 4));
+    }
+  };
+
+  const handleRemoveGallery = (index: number) => {
+    if (!onUpdateGallery || participant.gallery.length <= 1) return;
+    onUpdateGallery(
+      participant.id,
+      participant.gallery.filter((_, idx) => idx !== index),
+    );
+  };
+
   return (
     <div className="min-h-full flex flex-col luxury-stage-bg gold-ribbon-wave screen-enter">
+      <input
+        ref={galleryUploadRef}
+        type="file"
+        accept="image/*"
+        multiple
+        onChange={handleGalleryAdd}
+        className="hidden"
+      />
+
       <ScreenHeader
         mode="back"
         compactBrand={true}
@@ -61,7 +121,7 @@ export function ProfileScreen({
       />
 
       {/* Section Title */}
-      <div className="flex items-center justify-center gap-2.5 px-4 pt-2 pb-5">
+      <div className="flex items-center justify-center gap-2.5 px-4 pt-2 pb-4">
         <div className="h-[1px] w-8 sm:w-10 bg-gradient-to-r from-transparent to-[#f3c861]" />
         <div className="w-1.5 h-1.5 rotate-45 bg-[#f5cf6e]" />
         <h1
@@ -74,13 +134,13 @@ export function ProfileScreen({
         <div className="h-[1px] w-8 sm:w-10 bg-gradient-to-l from-transparent to-[#f3c861]" />
       </div>
 
-      {/* Main Framed Portrait + Details */}
-      <div className="px-4 grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-4 items-center">
-        <div className="sm:col-span-6 flex justify-center pt-2">
+      {/* Main Framed Portrait + Details — generous gap so frame never overlaps participant name */}
+      <div className="px-4 grid grid-cols-1 sm:grid-cols-12 gap-6 sm:gap-5 items-center">
+        <div className="sm:col-span-6 flex justify-center pt-1 pb-2">
           <button
             type="button"
             onClick={() => onOpenPhoto(heroImage, participant.name)}
-            className="w-full max-w-[238px] sm:max-w-[260px] h-[278px] sm:h-[305px] cursor-pointer active:scale-[0.98] transition-transform"
+            className="w-full max-w-[238px] sm:max-w-[258px] h-[284px] sm:h-[308px] cursor-pointer active:scale-[0.98] transition-transform"
           >
             <ProfilePhotoFrame
               src={heroImage}
@@ -93,7 +153,7 @@ export function ProfileScreen({
         </div>
 
         <div className="sm:col-span-6 flex flex-col items-center sm:items-start text-center sm:text-left">
-          <h2 className="text-[28px] sm:text-[32px] font-bold text-[#fff8ea] leading-[1.08] font-serif">
+          <h2 className="text-[28px] sm:text-[32px] font-bold text-[#fff8ea] leading-[1.1] font-serif">
             {participant.name}
           </h2>
           <div className="w-full max-w-[260px] sm:max-w-none flex items-center gap-1.5 my-2">
@@ -136,7 +196,7 @@ export function ProfileScreen({
         </p>
       </div>
 
-      {/* About Me Card — Certificate button is ONLY visible to the owning participant if Admin issued it! */}
+      {/* About Me Card — Certificate button ONLY visible to the owning participant if Admin issued it */}
       <div className="px-4 relative mt-2">
         <div className="relative gold-card rounded-[24px] pt-7 pb-4 px-4 sm:px-5 text-center">
           <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-6 py-1 rounded-full gold-outline-btn text-[14px] font-bold text-[#fce597] font-serif whitespace-nowrap">
@@ -166,27 +226,56 @@ export function ProfileScreen({
         </div>
       </div>
 
-      {/* Mini Gallery */}
+      {/* Portfolio Gallery (Supports 3-4 Photos + Own Profile Photo Adder) */}
       <div className="px-4 mt-5 pb-4">
-        <div className="flex justify-center mb-3">
+        <div className="flex items-center justify-center gap-2.5 mb-3 flex-wrap">
           <span className="px-7 py-1 rounded-full gold-outline-btn text-[14px] font-bold text-[#fce597] font-serif">
-            Gallery
+            Gallery ({participant.gallery.length}/4)
           </span>
-        </div>
-        <div className="grid grid-cols-3 gap-2.5">
-          {participant.gallery.map((img, i) => (
+          {isOwnProfile && onUpdateGallery && participant.gallery.length < 4 && (
             <button
-              key={`${participant.id}-gal-${i}`}
               type="button"
-              onClick={() => onOpenPhoto(img, `${participant.name} — Look ${i + 1}`)}
-              className="gold-card rounded-[14px] overflow-hidden aspect-square sm:aspect-[4/3.6] cursor-pointer group active:scale-[0.97] transition-transform"
+              onClick={() => galleryUploadRef.current?.click()}
+              className="gold-btn rounded-full px-3.5 py-1.5 text-[11.5px] font-extrabold inline-flex items-center gap-1.5 cursor-pointer active:scale-95"
             >
-              <SafeImage
-                src={img}
-                alt={`${participant.name} gallery ${i + 1}`}
-                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
-              />
+              <ImagePlus className="w-3.5 h-3.5" />
+              Add Photos
             </button>
+          )}
+        </div>
+
+        <div
+          className={`grid gap-2.5 ${
+            participant.gallery.length === 4 ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-3'
+          }`}
+        >
+          {participant.gallery.map((img, i) => (
+            <div
+              key={`${participant.id}-gal-${i}`}
+              className="relative gold-card rounded-[14px] overflow-hidden aspect-[3/4] group"
+            >
+              <button
+                type="button"
+                onClick={() => onOpenPhoto(img, `${participant.name} — Look ${i + 1}`)}
+                className="w-full h-full cursor-pointer active:scale-[0.97] transition-transform block"
+              >
+                <SafeImage
+                  src={img}
+                  alt={`${participant.name} gallery ${i + 1}`}
+                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
+                />
+              </button>
+              {isOwnProfile && onUpdateGallery && participant.gallery.length > 1 && (
+                <button
+                  type="button"
+                  onClick={() => handleRemoveGallery(i)}
+                  aria-label={`Remove gallery photo ${i + 1}`}
+                  className="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-black/80 border border-red-400/70 text-red-200 flex items-center justify-center cursor-pointer z-10"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
           ))}
         </div>
       </div>

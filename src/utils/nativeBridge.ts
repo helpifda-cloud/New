@@ -39,7 +39,53 @@ export async function triggerHaptic(kind: HapticKind = 'light'): Promise<void> {
   }
 }
 
-export async function nativeShare(title: string, text: string, url?: string): Promise<'native' | 'clipboard' | 'failed'> {
+export const APP_SHARE_BASE_URL =
+  'https://ais-pre-go24ctpggmkvgtda2tlnxa-137543318582.asia-northeast1.run.app';
+
+export function buildParticipantShareUrl(participantId: string): string {
+  if (typeof window !== 'undefined') {
+    const origin = window.location.origin;
+    if (origin.startsWith('http') && !origin.includes('localhost')) {
+      return `${origin}/?participant=${encodeURIComponent(participantId)}`;
+    }
+  }
+  return `${APP_SHARE_BASE_URL}/?participant=${encodeURIComponent(participantId)}`;
+}
+
+export async function copyTextSafely(text: string): Promise<boolean> {
+  try {
+    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    // Fall through to execCommand fallback
+  }
+  try {
+    if (typeof document !== 'undefined') {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (ok) return true;
+    }
+  } catch {
+    // Ignore fallback failure
+  }
+  return false;
+}
+
+export async function nativeShare(
+  title: string,
+  text: string,
+  url?: string,
+): Promise<'native' | 'clipboard' | 'failed'> {
+  const fullMessage = url ? `${text}\n${url}` : text;
   try {
     if (Capacitor.isNativePlatform()) {
       await Share.share({
@@ -55,23 +101,12 @@ export async function nativeShare(title: string, text: string, url?: string): Pr
       await navigator.share({ title, text, url });
       return 'native';
     }
-
-    if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      await navigator.clipboard.writeText(url ? `${text} ${url}` : text);
-      return 'clipboard';
-    }
   } catch {
-    // User cancelled share sheet or clipboard unavailable
-    try {
-      if (typeof navigator !== 'undefined' && navigator.clipboard) {
-        await navigator.clipboard.writeText(text);
-        return 'clipboard';
-      }
-    } catch {
-      return 'failed';
-    }
+    // Fallback below if OS share sheet dismissed or unsupported in WebView
   }
-  return 'failed';
+
+  const copied = await copyTextSafely(fullMessage);
+  return copied ? 'clipboard' : 'failed';
 }
 
 export function initNativeShell(onBackPressed: () => boolean): () => void {

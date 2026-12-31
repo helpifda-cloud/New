@@ -3,16 +3,21 @@ import {
   Award,
   Bell,
   CalendarDays,
+  Check,
   CheckCircle2,
   ClipboardList,
+  Copy,
   Handshake,
   Headphones,
   Home,
   Image as ImageIcon,
+  Lock,
+  MessageCircle,
   Monitor,
   PlaySquare,
   Scale,
   Send,
+  Share2,
   ShieldCheck,
   Smartphone,
   Sparkles,
@@ -24,9 +29,14 @@ import {
   X,
 } from 'lucide-react';
 import {
+  AWARD_CATEGORIES,
+  DEFAULT_CERTIFICATE_SETTINGS,
+  DEFAULT_REGISTRATION_FEES,
   INITIAL_NOTIFICATIONS,
   INITIAL_PARTICIPANTS,
   type AdminMusicTrack,
+  type AwardCategory,
+  type CertificateSettings,
   type NotificationItem,
   type Participant,
   type ParticipantCategory,
@@ -36,7 +46,13 @@ import {
 import { SafeImage } from './components/CoutureChrome';
 import { GoldConfettiBurst, GoldStardust } from './components/LuxuryEffects';
 import { OfflineIndicator, PWAInstallButton } from './components/PWAInstallButton';
-import { initNativeShell, nativeShare, triggerHaptic } from './utils/nativeBridge';
+import {
+  buildParticipantShareUrl,
+  copyTextSafely,
+  initNativeShell,
+  nativeShare,
+  triggerHaptic,
+} from './utils/nativeBridge';
 import { HomeScreen } from './components/screens/HomeScreen';
 import { ParticipantsScreen } from './components/screens/ParticipantsScreen';
 import { ProfileScreen } from './components/screens/ProfileScreen';
@@ -59,7 +75,7 @@ interface NavEntry {
   icon: React.ComponentType<{ className?: string }>;
 }
 
-const ALL_NAV_ITEMS: NavEntry[] = [
+const USER_NAV_ITEMS: NavEntry[] = [
   { id: 'home', label: 'Home', icon: Home },
   { id: 'participants', label: 'Participants', icon: Users },
   { id: 'profile', label: 'Participant Profile', icon: User },
@@ -68,16 +84,15 @@ const ALL_NAV_ITEMS: NavEntry[] = [
   { id: 'awards', label: 'Awards & Prizes', icon: Trophy },
   { id: 'events', label: 'Events', icon: CalendarDays },
   { id: 'register', label: 'Registration Form', icon: ClipboardList },
-  { id: 'certificate', label: 'Certificate', icon: Award },
+  { id: 'certificate', label: 'My Certificate', icon: Award },
   { id: 'jury', label: 'Jury Panel', icon: Scale },
   { id: 'sponsors', label: 'Sponsors', icon: Handshake },
   { id: 'gallery', label: 'Gallery', icon: ImageIcon },
   { id: 'videos', label: 'Videos', icon: PlaySquare },
   { id: 'support', label: 'Support', icon: Headphones },
-  { id: 'admin', label: 'Admin Studio', icon: ShieldCheck },
 ];
 
-const STORAGE_KEY = 'couture_dor_prototype_v3';
+const STORAGE_KEY = 'couture_dor_prototype_v4';
 
 interface StoredState {
   votesById: Record<string, number>;
@@ -88,6 +103,15 @@ interface StoredState {
   currentUserParticipantId: string | null;
   participantPatches: Record<string, Partial<Participant>>;
   registeredParticipants: Participant[];
+  certSettings?: CertificateSettings;
+  registrationFees?: Record<string, number>;
+  awards?: AwardCategory[];
+}
+
+interface ShareModalState {
+  title: string;
+  text: string;
+  url: string;
 }
 
 export default function App() {
@@ -102,8 +126,15 @@ export default function App() {
   const [notifications, setNotifications] = useState<NotificationItem[]>(INITIAL_NOTIFICATIONS);
 
   const [currentUserParticipantId, setCurrentUserParticipantId] = useState<string | null>(null);
-  const [activeFrameId, setActiveFrameId] = useState<ProfileFrameId>('royal-baroque');
+  const [activeFrameId, setActiveFrameId] = useState<ProfileFrameId>('rectangle-gold');
   const [customFramePng, setCustomFramePng] = useState<string | null>(null);
+  const [certSettings, setCertSettings] = useState<CertificateSettings>(
+    DEFAULT_CERTIFICATE_SETTINGS,
+  );
+  const [registrationFees, setRegistrationFees] = useState<Record<string, number>>(
+    DEFAULT_REGISTRATION_FEES,
+  );
+  const [awards, setAwards] = useState<AwardCategory[]>(AWARD_CATEGORIES);
   const [adminTracks, setAdminTracks] = useState<AdminMusicTrack[]>([]);
 
   const [menuOpen, setMenuOpen] = useState(false);
@@ -112,6 +143,8 @@ export default function App() {
   const [chatOpen, setChatOpen] = useState(false);
   const [lightbox, setLightbox] = useState<{ image: string; title: string; subtitle?: string } | null>(null);
   const [registrationSuccess, setRegistrationSuccess] = useState<RegistrationPayload | null>(null);
+  const [shareModal, setShareModal] = useState<ShareModalState | null>(null);
+  const [shareCopied, setShareCopied] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [burstKey, setBurstKey] = useState(0);
 
@@ -123,19 +156,21 @@ export default function App() {
     },
   ]);
 
-  // Restore saved prototype state from localStorage
+  // Restore saved state + handle ?participant=<id> deep-link
   useEffect(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return;
-      const saved = JSON.parse(raw) as Partial<StoredState>;
-      const extras = Array.isArray(saved.registeredParticipants) ? saved.registeredParticipants : [];
-      const patches = saved.participantPatches || {};
-      const votesById = saved.votesById || {};
+      let loadedParticipants = INITIAL_PARTICIPANTS;
 
-      setParticipants(() => {
-        const base = [...INITIAL_PARTICIPANTS, ...extras];
-        return base.map((p) => {
+      if (raw) {
+        const saved = JSON.parse(raw) as Partial<StoredState>;
+        const extras = Array.isArray(saved.registeredParticipants)
+          ? saved.registeredParticipants
+          : [];
+        const patches = saved.participantPatches || {};
+        const votesById = saved.votesById || {};
+
+        loadedParticipants = [...INITIAL_PARTICIPANTS, ...extras].map((p) => {
           const patch = patches[p.id];
           const v = votesById[p.id];
           return {
@@ -144,19 +179,41 @@ export default function App() {
             votes: typeof v === 'number' ? v : (patch?.votes ?? p.votes),
           };
         });
-      });
+        setParticipants(loadedParticipants);
 
-      if (Array.isArray(saved.votedIds)) setVotedIds(saved.votedIds);
-      if (Array.isArray(saved.likedIds)) setLikedIds(saved.likedIds);
-      if (saved.activeFrameId) setActiveFrameId(saved.activeFrameId);
-      if (typeof saved.customFramePng === 'string' || saved.customFramePng === null) {
-        setCustomFramePng(saved.customFramePng);
+        if (Array.isArray(saved.votedIds)) setVotedIds(saved.votedIds);
+        if (Array.isArray(saved.likedIds)) setLikedIds(saved.likedIds);
+        if (saved.activeFrameId) setActiveFrameId(saved.activeFrameId);
+        if (typeof saved.customFramePng === 'string' || saved.customFramePng === null) {
+          setCustomFramePng(saved.customFramePng);
+        }
+        if (
+          typeof saved.currentUserParticipantId === 'string' ||
+          saved.currentUserParticipantId === null
+        ) {
+          setCurrentUserParticipantId(saved.currentUserParticipantId);
+        }
+        if (saved.certSettings) {
+          setCertSettings({ ...DEFAULT_CERTIFICATE_SETTINGS, ...saved.certSettings });
+        }
+        if (saved.registrationFees) {
+          setRegistrationFees({ ...DEFAULT_REGISTRATION_FEES, ...saved.registrationFees });
+        }
+        if (Array.isArray(saved.awards) && saved.awards.length > 0) {
+          setAwards(saved.awards);
+        }
       }
-      if (typeof saved.currentUserParticipantId === 'string' || saved.currentUserParticipantId === null) {
-        setCurrentUserParticipantId(saved.currentUserParticipantId);
+
+      if (typeof window !== 'undefined') {
+        const params = new URLSearchParams(window.location.search);
+        const linkedPid = params.get('participant');
+        if (linkedPid && loadedParticipants.some((p) => p.id === linkedPid)) {
+          setSelectedParticipantId(linkedPid);
+          setScreen('profile');
+        }
       }
     } catch {
-      // Ignore storage errors
+      // Ignore storage/URL parsing errors
     }
   }, []);
 
@@ -180,6 +237,8 @@ export default function App() {
             certificateIssued: p.certificateIssued,
             certificateLocation: p.certificateLocation,
             certificatePhoto: p.certificatePhoto,
+            certificateLink: p.certificateLink,
+            gallery: p.gallery,
           };
         }
       }
@@ -193,10 +252,13 @@ export default function App() {
         currentUserParticipantId,
         participantPatches,
         registeredParticipants,
+        certSettings,
+        registrationFees,
+        awards,
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
     } catch {
-      // Ignore storage errors (e.g. quota exceeded with very large uploaded images)
+      // Ignore quota exceeded errors
     }
   }, [
     participants,
@@ -205,11 +267,18 @@ export default function App() {
     activeFrameId,
     customFramePng,
     currentUserParticipantId,
+    certSettings,
+    registrationFees,
+    awards,
   ]);
 
   // Wire native Android StatusBar, SplashScreen, and hardware Back Button
   useEffect(() => {
     return initNativeShell(() => {
+      if (shareModal) {
+        setShareModal(null);
+        return true;
+      }
       if (lightbox) {
         setLightbox(null);
         return true;
@@ -246,7 +315,17 @@ export default function App() {
       }
       return false;
     });
-  }, [lightbox, chatOpen, splashOpen, registrationSuccess, notifOpen, menuOpen, history, screen]);
+  }, [
+    shareModal,
+    lightbox,
+    chatOpen,
+    splashOpen,
+    registrationSuccess,
+    notifOpen,
+    menuOpen,
+    history,
+    screen,
+  ]);
 
   const showToast = (msg: string) => {
     setToast(msg);
@@ -320,21 +399,58 @@ export default function App() {
     showToast(already ? `Removed like from ${target.name}` : `You liked ${target.name}!`);
   };
 
-  const handleShareParticipant = async (p: Participant) => {
+  const handleShareParticipant = (p: Participant) => {
     void triggerHaptic('light');
-    const result = await nativeShare(
-      `COUTURE D'OR — ${p.name}`,
-      `Vote for ${p.name} (${p.category}) at COUTURE D'OR 2026!`,
-    );
-    if (result === 'clipboard') {
-      showToast(`Copied share text for ${p.name}!`);
-    } else if (result === 'failed') {
-      showToast(`Ready to share ${p.name}'s profile!`);
-    }
+    const url = buildParticipantShareUrl(p.id);
+    setShareCopied(false);
+    setShareModal({
+      title: `COUTURE D'OR — ${p.name}`,
+      text: `Vote for ${p.name} (${p.category}) at COUTURE D'OR 2026!`,
+      url,
+    });
+  };
+
+  const handleShareCertificate = (p: Participant) => {
+    void triggerHaptic('light');
+    const url = p.certificateLink || buildParticipantShareUrl(p.id);
+    setShareCopied(false);
+    setShareModal({
+      title: `COUTURE D'OR Certificate — ${p.name}`,
+      text: `Official COUTURE D'OR Certificate of Participation for ${p.name} (${p.category}) — ID: ${p.certId}`,
+      url,
+    });
   };
 
   const handleUpdateParticipant = (id: string, patch: Partial<Participant>) => {
     setParticipants((prev) => prev.map((p) => (p.id === id ? { ...p, ...patch } : p)));
+  };
+
+  const handleUpdateGallery = (participantId: string, gallery: string[]) => {
+    handleUpdateParticipant(participantId, { gallery });
+    showToast('Portfolio photos updated!');
+  };
+
+  const handleUpdateCertSettings = (patch: Partial<CertificateSettings>) => {
+    setCertSettings((prev) => ({ ...prev, ...patch }));
+  };
+
+  const handleUpdateFee = (category: string, fee: number) => {
+    setRegistrationFees((prev) => ({ ...prev, [category]: fee }));
+  };
+
+  const handleParticipantLoginByLookup = (query: string): boolean => {
+    const clean = query.trim().toLowerCase();
+    const digitsOnly = clean.replace(/\D/g, '');
+    const found = participants.find((p) => {
+      if (p.certId.toLowerCase() === clean) return true;
+      if (p.email.toLowerCase() === clean) return true;
+      if (digitsOnly && p.phone && p.phone.replace(/\D/g, '') === digitsOnly) return true;
+      return false;
+    });
+    if (!found) return false;
+    setCurrentUserParticipantId(found.id);
+    showToast(`Signed in as ${found.name}!`);
+    return true;
   };
 
   const handleAddAdminTrack = (track: AdminMusicTrack) => {
@@ -362,46 +478,50 @@ export default function App() {
           : 'Model';
 
     const newId = `reg-${Date.now()}`;
-    const uploadedImg = payload.photoUrl || '/assets/extracted/p-selina.jpg';
+    const uploadedMain =
+      payload.photoUrl || payload.galleryUrls?.[0] || '/assets/extracted/p-selina.jpg';
+    const mergedGallery = Array.from(
+      new Set([uploadedMain, ...(payload.galleryUrls || [])].filter(Boolean)),
+    ).slice(0, 4);
+
     const newParticipant: Participant = {
       id: newId,
       name: payload.fullName,
       category: normalizedCategory,
-      image: uploadedImg,
-      certificatePhoto: uploadedImg,
+      image: uploadedMain,
+      certificatePhoto: uploadedMain,
       certificateLocation: payload.city,
-      certificateIssued: false,
+      certificateIssued: certSettings.autoIssueOnRegister,
       isUserRegistered: true,
+      registrationCategory: payload.category,
+      feePaid: payload.feePaid,
+      paymentMethod: payload.paymentMethod,
+      registeredAt: new Date().toLocaleString('en-IN', {
+        day: '2-digit',
+        month: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+      }),
       age: Number(payload.age.split('–')[0]) || 22,
       height: payload.height || '5.7 ft',
       city: payload.city,
       email: payload.email,
       phone: payload.phone,
-      quote: payload.message || 'Proud participant of COUTURE D\'OR 2026.',
+      quote: payload.message || "Proud participant of COUTURE D'OR 2026.",
       about:
         payload.message ||
         `${payload.fullName} is a registered ${payload.category} participant for COUTURE D'OR 2026 from ${payload.city}.`,
       votes: 1,
       likes: 0,
-      gallery: [uploadedImg],
+      gallery: mergedGallery,
       certId: payload.certId,
     };
 
+    // Privacy: registration details are stored for Admin Studio Inbox only;
+    // NEVER leak applicant name / details to public header notifications.
     setParticipants((prev) => [newParticipant, ...prev]);
     setCurrentUserParticipantId(newId);
     setSelectedParticipantId(newId);
-
-    setNotifications((prev) => [
-      {
-        id: `reg-${Date.now()}`,
-        title: 'Registration Confirmed!',
-        message: `Welcome ${payload.fullName}! ID ${payload.certId} registered. Certificate awaits Admin issuance.`,
-        time: 'Just now',
-        read: false,
-        targetScreen: 'profile',
-      },
-      ...prev,
-    ]);
   };
 
   const sendChatMessage = (textOverride?: string) => {
@@ -411,16 +531,16 @@ export default function App() {
     setChatInput('');
     const lower = text.toLowerCase();
     let reply =
-      "Thank you for reaching out! Our concierge team has logged your query. You can also reach us on WhatsApp at +91 7088612003.";
+      'Thank you for reaching out! Our concierge team has logged your query. You can also reach us on WhatsApp at +91 7088612003.';
     if (lower.includes('register') || lower.includes('fee')) {
       reply =
-        'Registration for Couture D\'Or 2026 is ₹1,000/- via Razorpay, UPI, PhonePe, Paytm, Visa, Mastercard, or PayPal. Tap Registration Form in the menu to complete it!';
+        'Registration fees start from ₹1,000/- depending on your category (Model, Fashion Designer, Fashion, Talent, Others). Pay securely via Razorpay, UPI, PhonePe, Paytm, Visa, Mastercard, or PayPal!';
     } else if (lower.includes('vote') || lower.includes('result')) {
       reply =
         'You can vote for any contestant from the Live Voting screen. Votes reflect instantly in the Final Results leaderboard!';
     } else if (lower.includes('cert')) {
       reply =
-        'Open the Certificate screen to personalize your black-and-gold Certificate of Participation with QR verification and print or save it as PDF.';
+        'Registered participants can view their private Certificate of Participation inside My Certificate once issued by the COUTURE D\'OR Admin.';
     }
     window.setTimeout(() => {
       setChatMessages((prev) => [...prev, { from: 'team', text: reply }]);
@@ -440,6 +560,7 @@ export default function App() {
         return (
           <HomeScreen
             participants={participants}
+            ownParticipant={ownParticipant}
             unreadCount={unreadCount}
             onNavigate={navigate}
             onSelectParticipant={handleSelectParticipant}
@@ -475,6 +596,7 @@ export default function App() {
             onShare={handleShareParticipant}
             onOpenCertificate={() => navigate('certificate')}
             onOpenPhoto={(image, title) => setLightbox({ image, title })}
+            onUpdateGallery={handleUpdateGallery}
             onNavigate={navigate}
             onOpenNotifications={() => setNotifOpen(true)}
           />
@@ -506,6 +628,7 @@ export default function App() {
       case 'awards':
         return (
           <AwardsScreen
+            awards={awards}
             unreadCount={unreadCount}
             onBack={goBack}
             onNavigate={navigate}
@@ -526,6 +649,7 @@ export default function App() {
           <RegisterScreen
             activeFrameId={activeFrameId}
             customFramePng={customFramePng}
+            registrationFees={registrationFees}
             onBack={goBack}
             onComplete={handleRegistrationComplete}
             onNavigate={navigate}
@@ -535,10 +659,13 @@ export default function App() {
         return (
           <CertificateScreen
             ownParticipant={ownParticipant}
+            certSettings={certSettings}
             unreadCount={unreadCount}
             onOpenMenu={() => setMenuOpen(true)}
             onNavigate={navigate}
             onOpenNotifications={() => setNotifOpen(true)}
+            onLoginByLookup={handleParticipantLoginByLookup}
+            onShareCertificate={handleShareCertificate}
             onToast={showToast}
           />
         );
@@ -598,12 +725,18 @@ export default function App() {
             currentUserParticipantId={currentUserParticipantId}
             activeFrameId={activeFrameId}
             customFramePng={customFramePng}
+            certSettings={certSettings}
+            registrationFees={registrationFees}
+            awards={awards}
             adminTracks={adminTracks}
             unreadCount={unreadCount}
             onOpenMenu={() => setMenuOpen(true)}
             onNavigate={navigate}
             onOpenNotifications={() => setNotifOpen(true)}
             onUpdateParticipant={handleUpdateParticipant}
+            onUpdateCertSettings={handleUpdateCertSettings}
+            onUpdateFee={handleUpdateFee}
+            onUpdateAwards={setAwards}
             onSetCurrentUser={setCurrentUserParticipantId}
             onSelectFrame={setActiveFrameId}
             onUploadCustomFrame={setCustomFramePng}
@@ -621,6 +754,7 @@ export default function App() {
     <div className="min-h-screen w-full luxury-stage-bg flex relative">
       <GoldStardust count={16} />
       <GoldConfettiBurst burstKey={burstKey} />
+
       {/* Desktop Navigation Sidebar */}
       <aside className="hidden lg:flex w-[264px] shrink-0 flex-col border-r border-[#f3c861]/30 bg-[#071a38]/96 backdrop-blur-md sticky top-0 h-screen z-10">
         <button
@@ -672,9 +806,9 @@ export default function App() {
           </div>
         </div>
 
-        {/* All Screens Navigation */}
+        {/* Public User Screens Navigation */}
         <nav className="flex-1 overflow-y-auto px-3 py-2 space-y-0.5">
-          {ALL_NAV_ITEMS.map(({ id, label, icon: Icon }) => {
+          {USER_NAV_ITEMS.map(({ id, label, icon: Icon }) => {
             const active = screen === id;
             return (
               <button
@@ -702,6 +836,16 @@ export default function App() {
             className="w-full gold-outline-btn rounded-full py-2.5 px-4 text-[12px] font-bold cursor-pointer"
           >
             Register for Event →
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate('admin')}
+            className={`w-full flex items-center justify-center gap-1.5 py-1.5 rounded-full text-[11px] font-semibold transition-colors cursor-pointer ${
+              screen === 'admin' ? 'gold-btn' : 'text-[#b5c7e6] hover:text-[#ffe99e]'
+            }`}
+          >
+            <Lock className="w-3 h-3" />
+            Admin Login (PIN)
           </button>
         </div>
       </aside>
@@ -761,7 +905,7 @@ export default function App() {
               </button>
             </div>
             <div className="flex-1 overflow-y-auto p-3 space-y-1">
-              {ALL_NAV_ITEMS.map(({ id, label, icon: Icon }) => (
+              {USER_NAV_ITEMS.map(({ id, label, icon: Icon }) => (
                 <button
                   key={id}
                   type="button"
@@ -777,6 +921,16 @@ export default function App() {
             </div>
             <div className="p-3 border-t border-[#f3c861]/25 space-y-2 safe-pb">
               <PWAInstallButton />
+              <button
+                type="button"
+                onClick={() => navigate('admin')}
+                className={`w-full flex items-center justify-center gap-1.5 py-2 rounded-xl text-[11.5px] font-semibold border border-[#f3c861]/30 cursor-pointer ${
+                  screen === 'admin' ? 'gold-btn' : 'text-[#b5c7e6] hover:text-[#ffe99e]'
+                }`}
+              >
+                <ShieldCheck className="w-3.5 h-3.5" />
+                Admin Studio Login
+              </button>
             </div>
           </div>
         </div>
@@ -832,7 +986,90 @@ export default function App() {
         </div>
       )}
 
-      {/* Brand Emblem Splash Modal (WA0019) */}
+      {/* Share Sheet Modal (Guaranteed Working Link + WhatsApp + Native System Share) */}
+      {shareModal && (
+        <div
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-4"
+          onClick={() => setShareModal(null)}
+        >
+          <div
+            className="gold-card-glow rounded-[26px] max-w-sm w-full p-5 space-y-3.5"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 text-[#ffe99e] font-bold text-[15px]">
+                <Share2 className="w-4.5 h-4.5 text-[#f5cf6e]" />
+                <span>Share Profile Link</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShareModal(null)}
+                aria-label="Close share sheet"
+                className="w-8 h-8 rounded-full gold-outline-btn flex items-center justify-center cursor-pointer"
+              >
+                <X className="w-4 h-4 text-[#fce597]" />
+              </button>
+            </div>
+
+            <div className="gold-card rounded-xl p-3 space-y-1.5">
+              <p className="text-[12.5px] font-bold text-white">{shareModal.text}</p>
+              <p className="text-[11px] text-[#ffe599] break-all select-all">{shareModal.url}</p>
+            </div>
+
+            <div className="grid grid-cols-1 gap-2">
+              <button
+                type="button"
+                onClick={async () => {
+                  const res = await nativeShare(shareModal.title, shareModal.text, shareModal.url);
+                  if (res === 'native') {
+                    setShareModal(null);
+                  } else {
+                    setShareCopied(true);
+                    showToast('Share message & link copied to clipboard!');
+                  }
+                }}
+                className="w-full min-h-[44px] gold-btn gold-shimmer-cta rounded-full px-4 py-2.5 text-[13px] font-extrabold inline-flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+              >
+                <Share2 className="w-4 h-4" />
+                Share via Device Apps
+              </button>
+
+              <a
+                href={`https://wa.me/?text=${encodeURIComponent(`${shareModal.text}\n${shareModal.url}`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full min-h-[44px] rounded-full border border-emerald-400/60 bg-emerald-950/60 text-emerald-200 px-4 py-2.5 text-[13px] font-bold inline-flex items-center justify-center gap-2 active:scale-95"
+              >
+                <MessageCircle className="w-4 h-4" />
+                Share on WhatsApp
+              </a>
+
+              <button
+                type="button"
+                onClick={async () => {
+                  const ok = await copyTextSafely(`${shareModal.text}\n${shareModal.url}`);
+                  if (ok) {
+                    setShareCopied(true);
+                    showToast('Profile link copied!');
+                  } else {
+                    showToast(shareModal.url);
+                  }
+                }}
+                className="w-full min-h-[42px] gold-outline-btn rounded-full px-4 py-2 text-[12.5px] font-bold inline-flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+              >
+                {shareCopied ? (
+                  <Check className="w-4 h-4 text-[#f5cf6e]" />
+                ) : (
+                  <Copy className="w-4 h-4 text-[#f5cf6e]" />
+                )}
+                {shareCopied ? 'Link Copied!' : 'Copy Link & Message'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Brand Emblem Splash Modal */}
       {splashOpen && (
         <div
           className="fixed inset-0 z-50 bg-[#041126]/94 backdrop-blur-md flex items-center justify-center p-6"
@@ -906,7 +1143,7 @@ export default function App() {
         </div>
       )}
 
-      {/* Registration Success Modal */}
+      {/* Registration Success Modal (NO Admin Studio button or self-issue option!) */}
       {registrationSuccess && (
         <div
           className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
@@ -921,14 +1158,18 @@ export default function App() {
             <p className="text-[13px] text-[#fff3d2] mt-2 leading-relaxed">
               Welcome <strong className="text-white">{registrationSuccess.fullName}</strong>! Your
               registration for <strong>{registrationSuccess.category}</strong> via{' '}
-              {registrationSuccess.paymentMethod} (₹1,000/-) is complete.
+              {registrationSuccess.paymentMethod} (₹
+              {registrationSuccess.feePaid.toLocaleString('en-IN')}/-) has been submitted to the
+              COUTURE D&apos;OR Admin Team.
             </p>
             <div className="mt-3 gold-card rounded-xl py-2 px-3 text-[12px] tabular-nums">
               <span className="text-[#e7d4a2]">Participant Pass ID: </span>
               <strong className="text-[#ffe599]">{registrationSuccess.certId}</strong>
             </div>
             <p className="text-[11.5px] text-[#e7d4a2] mt-2 leading-snug">
-              Your certificate will appear privately in your profile once issued by the COUTURE D&apos;OR Admin.
+              {certSettings.autoIssueOnRegister
+                ? 'Your official Certificate of Participation is now unlocked inside My Certificate.'
+                : 'Your certificate will be unlocked inside My Certificate once verified and issued by Admin.'}
             </p>
             <div className="mt-4 flex flex-col gap-2">
               <button
@@ -943,13 +1184,10 @@ export default function App() {
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  setRegistrationSuccess(null);
-                  navigate('admin');
-                }}
+                onClick={() => setRegistrationSuccess(null)}
                 className="w-full gold-outline-btn rounded-full py-2 min-h-[42px] text-[12.5px] font-semibold cursor-pointer"
               >
-                Open Admin Studio (Issue Cert)
+                Done
               </button>
             </div>
           </div>

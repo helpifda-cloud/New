@@ -36,20 +36,24 @@ export function EventsScreen({ unreadCount, onOpenMenu, onNavigate, onOpenNotifi
         onOpenNotifications={onOpenNotifications}
       />
 
-      {/* Hero Section */}
-      <section className="relative px-4 pt-3 pb-3 grid grid-cols-12 items-center gap-2">
-        <div className="col-span-5">
+      {/* Full-Width 16:9 Cinematic Hero Thumbnail */}
+      <section className="px-3.5 pt-2.5 pb-3">
+        <div className="relative w-full aspect-[16/9] min-h-[186px] rounded-[22px] overflow-hidden border border-[#f5cf6e]/45 shadow-[0_10px_28px_rgba(2,10,26,0.55)] bg-[#061630]">
           <SafeImage
             src="/assets/extracted/hero-queen-events.jpg"
             alt="Couture D'Or Events Queen"
-            className="w-full h-[175px] sm:h-[235px] object-cover object-top rounded-2xl mask-fade-edges"
+            className="w-full h-full object-cover object-top"
           />
-        </div>
-        <div className="col-span-7 text-center">
-          <h1 className="gold-text-script text-[52px] sm:text-[66px] leading-[1.15] py-1">Events</h1>
-          <p className="text-[14px] sm:text-[15.5px] italic text-[#fff4d6] font-serif">
-            Be a Part of Our Prestigious Events
-          </p>
+          <div className="absolute inset-0 bg-gradient-to-r from-[#061630]/30 via-[#061630]/65 to-[#061630]/95" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#061630]/85 via-transparent to-transparent" />
+          <div className="absolute inset-0 flex flex-col items-end justify-center px-5 text-right">
+            <h1 className="gold-text-script text-[52px] sm:text-[66px] leading-[1.12] py-1 pr-2">
+              Events
+            </h1>
+            <p className="text-[13px] sm:text-[15.5px] italic text-[#fff4d6] font-serif max-w-[210px] sm:max-w-xs leading-snug">
+              Be a Part of Our Prestigious Events
+            </p>
+          </div>
         </div>
       </section>
 
