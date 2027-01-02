@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { MapPin, Star } from 'lucide-react';
 import {
+  CERTIFICATE_NAME_FONTS,
   DEFAULT_CERTIFICATE_SETTINGS,
   type CertificateSettings,
 } from '../data/coutureData';
@@ -37,6 +38,10 @@ export function CertificateDocument({
 }: CertificateDocumentProps) {
   const wrapperRef = useRef<HTMLDivElement | null>(null);
   const [scale, setScale] = useState(1);
+
+  const activeNameFont =
+    CERTIFICATE_NAME_FONTS.find((f) => f.id === certSettings.nameFontStyle) ||
+    CERTIFICATE_NAME_FONTS[0];
 
   useEffect(() => {
     const el = wrapperRef.current;
@@ -248,8 +253,15 @@ export function CertificateDocument({
             This is to certify that
           </p>
           <p
-            className="text-[48px] leading-[1.08] text-[#071936] mt-0.5 w-full max-w-[460px] truncate px-2 py-0.5"
-            style={{ fontFamily: 'var(--font-script)' }}
+            className="leading-[1.12] text-[#071936] mt-0.5 w-full max-w-[475px] truncate px-2 py-0.5"
+            style={{
+              fontFamily: activeNameFont.fontFamily,
+              fontStyle: activeNameFont.fontStyle,
+              fontWeight: activeNameFont.fontWeight,
+              fontSize: `${activeNameFont.fontSizePx}px`,
+              letterSpacing: activeNameFont.letterSpacing,
+              textTransform: activeNameFont.uppercase ? 'uppercase' : 'none',
+            }}
           >
             {name || 'Participant Name'}
           </p>

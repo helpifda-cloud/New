@@ -42,7 +42,9 @@ import {
   type ParticipantCategory,
   type ProfileFrameId,
   type ScreenId,
+  type VideoItem,
 } from './data/coutureData';
+import { deleteVideoBlob, getVideoBlob, saveVideoBlob } from './utils/videoStore';
 import { SafeImage } from './components/CoutureChrome';
 import { GoldConfettiBurst, GoldStardust } from './components/LuxuryEffects';
 import { OfflineIndicator, PWAInstallButton } from './components/PWAInstallButton';
@@ -106,6 +108,7 @@ interface StoredState {
   certSettings?: CertificateSettings;
   registrationFees?: Record<string, number>;
   awards?: AwardCategory[];
+  uploadedVideos?: VideoItem[];
 }
 
 interface ShareModalState {
@@ -136,6 +139,7 @@ export default function App() {
   );
   const [awards, setAwards] = useState<AwardCategory[]>(AWARD_CATEGORIES);
   const [adminTracks, setAdminTracks] = useState<AdminMusicTrack[]>([]);
+  const [uploadedVideos, setUploadedVideos] = useState<VideoItem[]>([]);
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
@@ -202,6 +206,40 @@ export default function App() {
         if (Array.isArray(saved.awards) && saved.awards.length > 0) {
           setAwards(saved.awards);
         }
+        if (Array.isArray(saved.uploadedVideos) && saved.uploadedVideos.length > 0) {
+          const restoredMeta = saved.uploadedVideos;
+          setUploadedVideos(restoredMeta);
+          // Rehydrate video blob URLs from IndexedDB asynchronously
+          void (async () => {
+            const hydrated = await Promise.all(
+              restoredMeta.map(async (v) => {
+                if (!v.videoBlobKey) return v;
+                const blob = await getVideoBlob(v.videoBlobKey);
+                if (!blob) return v;
+                return { ...v, videoUrl: URL.createObjectURL(blob) };
+              }),
+            );
+            setUploadedVideos(hydrated);
+          })();
+        }
+
+        // Rehydrate participant video blob URLs from IndexedDB
+        const videoParticipants = loadedParticipants.filter((p) => p.videoBlobKey);
+        if (videoParticipants.length > 0) {
+          void (async () => {
+            const urlMap: Record<string, string> = {};
+            for (const p of videoParticipants) {
+              if (!p.videoBlobKey) continue;
+              const blob = await getVideoBlob(p.videoBlobKey);
+              if (blob) urlMap[p.id] = URL.createObjectURL(blob);
+            }
+            if (Object.keys(urlMap).length > 0) {
+              setParticipants((prev) =>
+                prev.map((p) => (urlMap[p.id] ? { ...p, videoUrl: urlMap[p.id] } : p)),
+              );
+            }
+          })();
+        }
       }
 
       if (typeof window !== 'undefined') {
@@ -228,7 +266,9 @@ export default function App() {
       for (const p of participants) {
         votesById[p.id] = p.votes;
         if (!initialIds.has(p.id)) {
-          registeredParticipants.push(p);
+          // Strip ephemeral blob URL before writing to localStorage
+          const { videoUrl: _drop, ...safeP } = p;
+          registeredParticipants.push(safeP as Participant);
         } else {
           participantPatches[p.id] = {
             name: p.name,
@@ -239,9 +279,13 @@ export default function App() {
             certificatePhoto: p.certificatePhoto,
             certificateLink: p.certificateLink,
             gallery: p.gallery,
+            videoBlobKey: p.videoBlobKey,
+            videoName: p.videoName,
           };
         }
       }
+
+      const safeVideos = uploadedVideos.map(({ videoUrl: _drop, ...rest }) => rest);
 
       const payload: StoredState = {
         votesById,
@@ -255,6 +299,7 @@ export default function App() {
         certSettings,
         registrationFees,
         awards,
+        uploadedVideos: safeVideos,
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
     } catch {
@@ -270,6 +315,7 @@ export default function App() {
     certSettings,
     registrationFees,
     awards,
+    uploadedVideos,
   ]);
 
   // Wire native Android StatusBar, SplashScreen, and hardware Back Button
@@ -465,6 +511,78 @@ export default function App() {
     });
   };
 
+  const handleUploadVideo = async (
+    file: File,
+    meta: {
+      title: string;
+      category: VideoItem['category'];
+      description: string;
+      thumbnail: string;
+      duration: string;
+      objectUrl: string;
+    },
+  ) => {
+    const videoBlobKey = `reel-video-${Date.now()}`;
+    await saveVideoBlob(videoBlobKey, file);
+    const activeUser = currentUserParticipantId
+      ? participants.find((p) => p.id === currentUserParticipantId)
+      : null;
+
+    const newItem: VideoItem = {
+      id: `uv-${Date.now()}`,
+      title: meta.title,
+      category: meta.category,
+      thumbnail: meta.thumbnail,
+      duration: meta.duration,
+      date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
+      views: 'New',
+      description: meta.description,
+      videoUrl: meta.objectUrl,
+      videoBlobKey,
+      isUploaded: true,
+      uploadedBy: activeUser?.name,
+    };
+    setUploadedVideos((prev) => [newItem, ...prev]);
+  };
+
+  const handleDeleteUploadedVideo = (id: string) => {
+    setUploadedVideos((prev) => {
+      const found = prev.find((v) => v.id === id);
+      if (found?.videoUrl) URL.revokeObjectURL(found.videoUrl);
+      if (found?.videoBlobKey) void deleteVideoBlob(found.videoBlobKey);
+      return prev.filter((v) => v.id !== id);
+    });
+    showToast('Uploaded video removed.');
+  };
+
+  const handleUpdateParticipantVideo = async (
+    participantId: string,
+    file: File | null,
+    videoUrl?: string,
+    videoName?: string,
+  ) => {
+    const target = participants.find((p) => p.id === participantId);
+    if (!file) {
+      if (target?.videoUrl) URL.revokeObjectURL(target.videoUrl);
+      if (target?.videoBlobKey) await deleteVideoBlob(target.videoBlobKey);
+      handleUpdateParticipant(participantId, {
+        videoUrl: undefined,
+        videoBlobKey: undefined,
+        videoName: undefined,
+      });
+      showToast('Profile video removed.');
+      return;
+    }
+    const videoBlobKey = `profile-video-${participantId}-${Date.now()}`;
+    await saveVideoBlob(videoBlobKey, file);
+    handleUpdateParticipant(participantId, {
+      videoUrl,
+      videoBlobKey,
+      videoName: videoName || file.name,
+    });
+    showToast('Profile video uploaded!');
+  };
+
   const handleRegistrationComplete = (payload: RegistrationPayload) => {
     void triggerHaptic('success');
     setBurstKey((k) => k + 1);
@@ -494,6 +612,10 @@ export default function App() {
       certificateIssued: certSettings.autoIssueOnRegister,
       isUserRegistered: true,
       registrationCategory: payload.category,
+      categoryDetails: payload.categoryDetails,
+      videoUrl: payload.videoUrl,
+      videoBlobKey: payload.videoBlobKey,
+      videoName: payload.videoName,
       feePaid: payload.feePaid,
       paymentMethod: payload.paymentMethod,
       registeredAt: new Date().toLocaleString('en-IN', {
@@ -597,6 +719,7 @@ export default function App() {
             onOpenCertificate={() => navigate('certificate')}
             onOpenPhoto={(image, title) => setLightbox({ image, title })}
             onUpdateGallery={handleUpdateGallery}
+            onUpdateVideo={handleUpdateParticipantVideo}
             onNavigate={navigate}
             onOpenNotifications={() => setNotifOpen(true)}
           />
@@ -702,9 +825,13 @@ export default function App() {
           <VideosScreen
             unreadCount={unreadCount}
             adminTracks={adminTracks}
+            uploadedVideos={uploadedVideos}
+            onUploadVideo={handleUploadVideo}
+            onDeleteUploadedVideo={handleDeleteUploadedVideo}
             onOpenMenu={() => setMenuOpen(true)}
             onNavigate={navigate}
             onOpenNotifications={() => setNotifOpen(true)}
+            onToast={showToast}
           />
         );
       case 'support':
@@ -729,6 +856,7 @@ export default function App() {
             registrationFees={registrationFees}
             awards={awards}
             adminTracks={adminTracks}
+            uploadedVideos={uploadedVideos}
             unreadCount={unreadCount}
             onOpenMenu={() => setMenuOpen(true)}
             onNavigate={navigate}
@@ -742,6 +870,8 @@ export default function App() {
             onUploadCustomFrame={setCustomFramePng}
             onAddAdminTrack={handleAddAdminTrack}
             onDeleteAdminTrack={handleDeleteAdminTrack}
+            onUploadVideo={handleUploadVideo}
+            onDeleteUploadedVideo={handleDeleteUploadedVideo}
             onToast={showToast}
           />
         );

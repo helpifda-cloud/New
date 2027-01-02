@@ -4,6 +4,7 @@ import {
   Check,
   CheckCircle2,
   Disc3,
+  Film,
   Frame,
   IndianRupee,
   Link2,
@@ -15,20 +16,25 @@ import {
   ShieldCheck,
   Trash2,
   Trophy,
+  Type,
   Unlock,
   Upload,
   UserCheck,
   Users,
+  Video,
 } from 'lucide-react';
-import type {
-  AdminMusicTrack,
-  AwardCategory,
-  CertificateSettings,
-  Participant,
-  ParticipantCategory,
-  ProfileFrameId,
-  ScreenId,
+import {
+  CERTIFICATE_NAME_FONTS,
+  type AdminMusicTrack,
+  type AwardCategory,
+  type CertificateSettings,
+  type Participant,
+  type ParticipantCategory,
+  type ProfileFrameId,
+  type ScreenId,
+  type VideoItem,
 } from '../../data/coutureData';
+import { extractVideoMeta } from '../../utils/videoStore';
 import { RUNWAY_TRACKS, runwayAudio } from '../../utils/runwayAudio';
 import { BottomNav, SafeImage, ScreenHeader } from '../CoutureChrome';
 import { CertificateDocument } from '../CertificateDocument';
@@ -45,6 +51,7 @@ interface AdminPanelScreenProps {
   registrationFees: Record<string, number>;
   awards: AwardCategory[];
   adminTracks: AdminMusicTrack[];
+  uploadedVideos: VideoItem[];
   unreadCount: number;
   onOpenMenu: () => void;
   onNavigate: (screen: ScreenId) => void;
@@ -58,6 +65,8 @@ interface AdminPanelScreenProps {
   onUploadCustomFrame: (dataUrl: string | null) => void;
   onAddAdminTrack: (track: AdminMusicTrack) => void;
   onDeleteAdminTrack: (id: string) => void;
+  onUploadVideo: (file: File, meta: { title: string; category: VideoItem['category']; description: string; thumbnail: string; duration: string; objectUrl: string }) => Promise<void>;
+  onDeleteUploadedVideo: (id: string) => void;
   onToast: (msg: string) => void;
 }
 
@@ -72,6 +81,7 @@ export function AdminPanelScreen({
   registrationFees,
   awards,
   adminTracks,
+  uploadedVideos,
   unreadCount,
   onOpenMenu,
   onNavigate,
@@ -85,11 +95,16 @@ export function AdminPanelScreen({
   onUploadCustomFrame,
   onAddAdminTrack,
   onDeleteAdminTrack,
+  onUploadVideo,
+  onDeleteUploadedVideo,
   onToast,
 }: AdminPanelScreenProps) {
   const [tab, setTab] = useState<AdminTab>('certificates');
   const [selectedId, setSelectedId] = useState<string>(participants[0]?.id || 'selina');
   const [trackTitle, setTrackTitle] = useState('');
+  const [videoTitle, setVideoTitle] = useState('');
+  const [videoCategory, setVideoCategory] = useState<VideoItem['category']>('Fashion Show');
+  const [videoBusy, setVideoBusy] = useState(false);
   const [previewingId, setPreviewingId] = useState<string | null>(null);
   const [locked, setLocked] = useState(true);
   const [pinInput, setPinInput] = useState('');
@@ -100,6 +115,7 @@ export function AdminPanelScreen({
   const dirSignRef = useRef<HTMLInputElement | null>(null);
   const framePngRef = useRef<HTMLInputElement | null>(null);
   const audioUploadRef = useRef<HTMLInputElement | null>(null);
+  const adminVideoRef = useRef<HTMLInputElement | null>(null);
 
   const selected = participants.find((p) => p.id === selectedId) || participants[0];
 
@@ -177,6 +193,39 @@ export function AdminPanelScreen({
     onAddAdminTrack(newTrack);
     setTrackTitle('');
     onToast(`Uploaded "${newTrack.name}" — now selectable in User Videos!`);
+  };
+
+  const handleAdminVideoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    if (!file.type.startsWith('video/')) {
+      onToast('Please select a valid video file (MP4, MOV, or WEBM).');
+      return;
+    }
+    if (file.size > 60 * 1024 * 1024) {
+      onToast('Video must be under 60 MB.');
+      return;
+    }
+    setVideoBusy(true);
+    try {
+      const meta = await extractVideoMeta(file);
+      const title = videoTitle.trim() || file.name.replace(/\.[^/.]+$/, '').replace(/[-_]+/g, ' ');
+      await onUploadVideo(file, {
+        title,
+        category: videoCategory,
+        description: `Official COUTURE D'OR ${videoCategory} reel uploaded by Admin.`,
+        thumbnail: meta.thumbnail,
+        duration: meta.duration,
+        objectUrl: meta.objectUrl,
+      });
+      setVideoTitle('');
+      onToast(`Video "${title}" published to Reels!`);
+    } catch {
+      onToast('Failed to upload video. Try a smaller MP4 clip.');
+    } finally {
+      setVideoBusy(false);
+    }
   };
 
   const togglePreview = (id: string, url?: string) => {
@@ -321,6 +370,13 @@ export function AdminPanelScreen({
         onChange={handleAudioUpload}
         className="hidden"
       />
+      <input
+        ref={adminVideoRef}
+        type="file"
+        accept="video/mp4,video/webm,video/quicktime,video/*"
+        onChange={handleAdminVideoUpload}
+        className="hidden"
+      />
 
       <ScreenHeader
         mode="menu"
@@ -365,7 +421,7 @@ export function AdminPanelScreen({
             { id: 'certificates' as AdminTab, label: 'Certificates', icon: Award },
             { id: 'config' as AdminTab, label: 'Fees & Awards', icon: Trophy },
             { id: 'frames' as AdminTab, label: 'Profile Frames', icon: Frame },
-            { id: 'music' as AdminTab, label: 'Music Upload', icon: Music2 },
+            { id: 'music' as AdminTab, label: `Videos & Music (${uploadedVideos.length})`, icon: Film },
           ].map(({ id, label, icon: Icon }) => (
             <button
               key={id}
@@ -595,6 +651,68 @@ export function AdminPanelScreen({
             </div>
           </div>
 
+          {/* Certificate Name Font Style Selector */}
+          <div className="gold-card rounded-2xl p-4 space-y-3">
+            <div className="flex items-center gap-2">
+              <Type className="w-4.5 h-4.5 text-[#f5cf6e]" />
+              <h3 className="text-[14px] font-bold text-[#ffe99e]">
+                Certificate Name Font Style
+              </h3>
+            </div>
+            <p className="text-[11.5px] text-[#e7d4a2] leading-snug">
+              Choose the font style for the participant name on all issued certificates. Tap any
+              style to preview live above.
+            </p>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              {CERTIFICATE_NAME_FONTS.map((font) => {
+                const active = (certSettings.nameFontStyle || 'great-vibes') === font.id;
+                return (
+                  <button
+                    key={font.id}
+                    type="button"
+                    onClick={() => {
+                      onUpdateCertSettings({ nameFontStyle: font.id });
+                      onToast(`Certificate name font set to ${font.label}!`);
+                    }}
+                    className={`rounded-xl p-2.5 text-center transition-all cursor-pointer active:scale-95 border ${
+                      active
+                        ? 'bg-[#fff7df] border-[#f5cf6e] ring-2 ring-[#f5cf6e]/70 text-[#071936]'
+                        : 'bg-[#071a38] border-[#f3c861]/35 text-white hover:border-[#f5cf6e]'
+                    }`}
+                  >
+                    <div
+                      className="truncate px-1 leading-tight h-[34px] flex items-center justify-center"
+                      style={{
+                        fontFamily: font.fontFamily,
+                        fontStyle: font.fontStyle,
+                        fontWeight: font.fontWeight,
+                        fontSize: font.uppercase ? '14px' : font.id === 'playfair-italic' ? '18px' : '24px',
+                        letterSpacing: font.letterSpacing,
+                        textTransform: font.uppercase ? 'uppercase' : 'none',
+                      }}
+                    >
+                      {selected.name.split(' ')[0] || 'Selina'}
+                    </div>
+                    <div
+                      className={`text-[10.5px] font-bold mt-1 ${
+                        active ? 'text-[#071936]' : 'text-[#ffe99e]'
+                      }`}
+                    >
+                      {font.label}
+                    </div>
+                    <div
+                      className={`text-[9.5px] ${
+                        active ? 'text-[#3a4d6e]' : 'text-[#b5c7e6]'
+                      }`}
+                    >
+                      {font.tag}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
           {/* Organizer & Director Roles & Signatures Setup */}
           <div className="gold-card rounded-2xl p-4 space-y-3.5">
             <h3 className="text-[14px] font-bold text-[#ffe99e]">
@@ -785,9 +903,82 @@ export function AdminPanelScreen({
         </div>
       )}
 
-      {/* ===== TAB 3: MUSIC UPLOAD STUDIO (ADMIN ONLY) ===== */}
+      {/* ===== TAB 3: VIDEOS & MUSIC UPLOAD STUDIO (ADMIN) ===== */}
       {tab === 'music' && (
         <div className="px-3.5 pb-4 space-y-3.5 flex-1">
+          {/* Official Video Upload Box */}
+          <div className="gold-card-glow rounded-2xl p-4 space-y-3">
+            <h3 className="text-[14.5px] font-bold text-[#ffe99e] flex items-center gap-2">
+              <Video className="w-4.5 h-4.5 text-[#f5cf6e]" />
+              Upload Vertical 9:16 Video Reel
+            </h3>
+            <p className="text-[12px] text-[#e7d4a2] leading-snug">
+              Upload official runway, highlight, or backstage videos (MP4 / MOV / WEBM, max 60 MB).
+              They appear instantly at the top of the Videos screen.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input
+                type="text"
+                value={videoTitle}
+                onChange={(e) => setVideoTitle(e.target.value)}
+                placeholder="Video Title (e.g. Finale Runway Walk)"
+                className="w-full rounded-xl bg-[#071a38] border border-[#f3c861]/50 px-3.5 py-2.5 text-[13px] text-white placeholder:text-[#a8bee0] focus:outline-none focus:border-[#fff0ba]"
+              />
+              <select
+                value={videoCategory}
+                onChange={(e) => setVideoCategory(e.target.value as VideoItem['category'])}
+                className="w-full rounded-xl bg-[#071a38] border border-[#f3c861]/50 px-3.5 py-2.5 text-[13px] text-white focus:outline-none cursor-pointer"
+              >
+                <option value="Fashion Show" className="bg-[#091f42]">Fashion Show</option>
+                <option value="Event Highlights" className="bg-[#091f42]">Event Highlights</option>
+                <option value="Behind The Scenes" className="bg-[#091f42]">Behind The Scenes</option>
+              </select>
+            </div>
+            <button
+              type="button"
+              disabled={videoBusy}
+              onClick={() => adminVideoRef.current?.click()}
+              className="w-full min-h-[46px] gold-btn gold-shimmer-cta rounded-full px-5 py-2.5 text-[13.5px] font-extrabold inline-flex items-center justify-center gap-2 cursor-pointer active:scale-95 disabled:opacity-60"
+            >
+              <Upload className="w-4 h-4" />
+              {videoBusy ? 'Uploading Video...' : 'Select & Upload Video Reel'}
+            </button>
+
+            {uploadedVideos.length > 0 && (
+              <div className="space-y-2 pt-2 border-t border-[#f3c861]/25">
+                <div className="text-[11px] font-bold text-[#fce597] uppercase tracking-wider">
+                  Uploaded Reels ({uploadedVideos.length})
+                </div>
+                {uploadedVideos.map((v) => (
+                  <div
+                    key={v.id}
+                    className="rounded-xl bg-[#081d3f] border border-[#f5cf6e]/40 p-2.5 flex items-center gap-2.5"
+                  >
+                    <SafeImage
+                      src={v.thumbnail}
+                      alt={v.title}
+                      className="w-10 h-16 rounded-lg object-cover shrink-0 border border-[#f5cf6e]/45"
+                    />
+                    <div className="flex-1 min-w-0">
+                      <div className="text-[12.5px] font-bold text-white truncate">{v.title}</div>
+                      <div className="text-[10.5px] text-[#d5be87]">
+                        {v.category} · {v.duration}
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => onDeleteUploadedVideo(v.id)}
+                      aria-label={`Delete ${v.title}`}
+                      className="w-9 h-9 rounded-full border border-red-500/45 bg-red-950/40 text-red-200 flex items-center justify-center shrink-0 cursor-pointer"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
           <div className="gold-card-glow rounded-2xl p-4 space-y-3">
             <h3 className="text-[14.5px] font-bold text-[#ffe99e] flex items-center gap-2">
               <Music2 className="w-4.5 h-4.5 text-[#f5cf6e]" />
@@ -1109,6 +1300,38 @@ export function AdminPanelScreen({
                     ID: {p.certId} · {p.certificateIssued ? '✅ Cert Issued' : '🔒 Pending Approval'}
                     {p.registeredAt ? ` · ${p.registeredAt}` : ''}
                   </div>
+
+                  {p.categoryDetails && Object.keys(p.categoryDetails).length > 0 && (
+                    <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[10.5px]">
+                      {Object.entries(p.categoryDetails).map(([k, v]) => (
+                        <div
+                          key={k}
+                          className="rounded-lg bg-[#071a38] border border-[#f3c861]/25 px-2.5 py-1 text-[#e6eefc] truncate"
+                        >
+                          <span className="text-[#fce597] font-semibold">{k}:</span> {v}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {p.videoUrl && (
+                    <div className="mt-2 flex items-center gap-2.5 rounded-xl bg-[#071a38] border border-[#f5cf6e]/40 p-2">
+                      <video
+                        src={p.videoUrl}
+                        controls
+                        playsInline
+                        className="w-16 aspect-[9/16] rounded-lg bg-black object-cover shrink-0"
+                      />
+                      <div className="min-w-0">
+                        <div className="text-[11px] font-bold text-[#ffe99e]">
+                          Uploaded Audition Video
+                        </div>
+                        <div className="text-[10px] text-[#c7d7f0] truncate">
+                          {p.videoName || 'Participant Video'}
+                        </div>
+                      </div>
+                    </div>
+                  )}
 
                   <div className="mt-2.5 flex flex-wrap gap-1.5">
                     <button

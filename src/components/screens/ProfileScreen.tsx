@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import {
   Award,
   Check,
+  Film,
   Heart,
   ImagePlus,
   Lock,
@@ -10,10 +11,14 @@ import {
   Ruler,
   Share2,
   Star,
+  Trash2,
+  Upload,
   User,
+  Video,
   X,
 } from 'lucide-react';
 import type { Participant, ProfileFrameId, ScreenId } from '../../data/coutureData';
+import { extractVideoMeta } from '../../utils/videoStore';
 import { SafeImage, ScreenHeader } from '../CoutureChrome';
 import { ProfilePhotoFrame } from '../ProfilePhotoFrame';
 
@@ -32,6 +37,7 @@ interface ProfileScreenProps {
   onOpenCertificate: (participant: Participant) => void;
   onOpenPhoto: (image: string, title: string) => void;
   onUpdateGallery?: (participantId: string, gallery: string[]) => void;
+  onUpdateVideo?: (participantId: string, file: File | null, videoUrl?: string, videoName?: string) => Promise<void>;
   onNavigate: (screen: ScreenId) => void;
   onOpenNotifications: () => void;
 }
@@ -51,10 +57,13 @@ export function ProfileScreen({
   onOpenCertificate,
   onOpenPhoto,
   onUpdateGallery,
+  onUpdateVideo,
   onOpenNotifications,
 }: ProfileScreenProps) {
   const [pulseVote, setPulseVote] = useState(false);
+  const [videoBusy, setVideoBusy] = useState(false);
   const galleryUploadRef = useRef<HTMLInputElement | null>(null);
+  const videoUploadRef = useRef<HTMLInputElement | null>(null);
 
   const heroImage =
     participant.id === 'selina' ? '/assets/extracted/profile-selina-hero.jpg' : participant.image;
@@ -100,6 +109,24 @@ export function ProfileScreen({
     );
   };
 
+  const handleVideoFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file || !onUpdateVideo) return;
+    if (!file.type.startsWith('video/') || file.size > 60 * 1024 * 1024) return;
+    setVideoBusy(true);
+    try {
+      const meta = await extractVideoMeta(file);
+      await onUpdateVideo(participant.id, file, meta.objectUrl, file.name);
+    } finally {
+      setVideoBusy(false);
+    }
+  };
+
+  const categoryDetailEntries = Object.entries(participant.categoryDetails || {}).filter(
+    ([, v]) => Boolean(v && v.trim()),
+  );
+
   return (
     <div className="min-h-full flex flex-col luxury-stage-bg gold-ribbon-wave screen-enter">
       <input
@@ -108,6 +135,13 @@ export function ProfileScreen({
         accept="image/*"
         multiple
         onChange={handleGalleryAdd}
+        className="hidden"
+      />
+      <input
+        ref={videoUploadRef}
+        type="file"
+        accept="video/mp4,video/webm,video/quicktime,video/*"
+        onChange={handleVideoFileSelect}
         className="hidden"
       />
 
@@ -134,7 +168,7 @@ export function ProfileScreen({
         <div className="h-[1px] w-8 sm:w-10 bg-gradient-to-l from-transparent to-[#f3c861]" />
       </div>
 
-      {/* Main Framed Portrait + Details — generous gap so frame never overlaps participant name */}
+      {/* Main Framed Portrait + Details */}
       <div className="px-4 grid grid-cols-1 sm:grid-cols-12 gap-6 sm:gap-5 items-center">
         <div className="sm:col-span-6 flex justify-center pt-1 pb-2">
           <button
@@ -163,7 +197,7 @@ export function ProfileScreen({
           </div>
 
           <span className="inline-block px-5 py-1.5 rounded-full gold-outline-btn text-[12.5px] font-semibold text-[#fce597] mb-3">
-            {participant.category}
+            {participant.registrationCategory || participant.category}
           </span>
 
           <ul className="grid grid-cols-2 sm:grid-cols-1 gap-x-3 gap-y-2.5 text-[13px] text-[#fff2d4] w-full gold-card sm:bg-transparent sm:border-0 sm:shadow-none rounded-2xl p-3.5 sm:p-0 text-left">
@@ -187,6 +221,20 @@ export function ProfileScreen({
         </div>
       </div>
 
+      {/* Category-specific submitted highlights (if registered with dynamic fields) */}
+      {categoryDetailEntries.length > 0 && (
+        <div className="px-4 mt-4">
+          <div className="gold-card rounded-2xl p-3.5 grid grid-cols-2 gap-2 text-[12px]">
+            {categoryDetailEntries.map(([k, v]) => (
+              <div key={k} className="rounded-xl bg-[#071a38] border border-[#f3c861]/25 px-3 py-2 min-w-0">
+                <div className="text-[10px] text-[#e7d4a2] truncate">{k}</div>
+                <div className="text-[12px] font-bold text-white truncate mt-0.5">{v}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* Quote */}
       <div className="px-5 pt-4 pb-3 text-center">
         <p className="text-[13.5px] italic text-[#fceec4] font-serif leading-relaxed">
@@ -196,7 +244,7 @@ export function ProfileScreen({
         </p>
       </div>
 
-      {/* About Me Card — Certificate button ONLY visible to the owning participant if Admin issued it */}
+      {/* About Me Card */}
       <div className="px-4 relative mt-2">
         <div className="relative gold-card rounded-[24px] pt-7 pb-4 px-4 sm:px-5 text-center">
           <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-6 py-1 rounded-full gold-outline-btn text-[14px] font-bold text-[#fce597] font-serif whitespace-nowrap">
@@ -225,6 +273,67 @@ export function ProfileScreen({
           )}
         </div>
       </div>
+
+      {/* Showcase / Audition Video Section (Always visible if uploaded OR if own profile) */}
+      {(participant.videoUrl || (isOwnProfile && onUpdateVideo)) && (
+        <div className="px-4 mt-5">
+          <div className="flex items-center justify-center gap-2.5 mb-3 flex-wrap">
+            <span className="px-6 py-1 rounded-full gold-outline-btn text-[14px] font-bold text-[#fce597] font-serif inline-flex items-center gap-1.5">
+              <Film className="w-4 h-4 text-[#f5cf6e]" />
+              Runway / Talent Video
+            </span>
+            {isOwnProfile && onUpdateVideo && (
+              <button
+                type="button"
+                onClick={() => videoUploadRef.current?.click()}
+                disabled={videoBusy}
+                className="gold-btn rounded-full px-3.5 py-1.5 text-[11.5px] font-extrabold inline-flex items-center gap-1.5 cursor-pointer active:scale-95 disabled:opacity-60"
+              >
+                <Upload className="w-3.5 h-3.5" />
+                {videoBusy ? 'Loading...' : participant.videoUrl ? 'Replace Video' : 'Upload Video'}
+              </button>
+            )}
+          </div>
+
+          {participant.videoUrl ? (
+            <div className="gold-card rounded-2xl p-3 flex flex-col items-center gap-2">
+              <video
+                src={participant.videoUrl}
+                controls
+                playsInline
+                className="w-full max-w-[260px] aspect-[9/16] rounded-xl bg-black border border-[#f5cf6e]/65 object-cover"
+              />
+              <div className="flex items-center justify-between gap-2 w-full max-w-[260px]">
+                <span className="text-[11px] text-[#e7d4a2] truncate">
+                  {participant.videoName || 'Uploaded Video Reel'}
+                </span>
+                {isOwnProfile && onUpdateVideo && (
+                  <button
+                    type="button"
+                    onClick={() => void onUpdateVideo(participant.id, null)}
+                    className="rounded-full border border-red-500/50 bg-red-950/40 px-2.5 py-1 text-[10.5px] text-red-200 inline-flex items-center gap-1 cursor-pointer shrink-0"
+                  >
+                    <Trash2 className="w-3 h-3" />
+                    Remove
+                  </button>
+                )}
+              </div>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => videoUploadRef.current?.click()}
+              className="w-full gold-card rounded-2xl py-6 px-4 border-dashed border-[#f5cf6e]/60 flex flex-col items-center justify-center gap-2 cursor-pointer hover:border-[#fff0ba]"
+            >
+              <Video className="w-7 h-7 text-[#f5cf6e]" />
+              <span className="text-[12.5px] font-bold text-white">
+                Add Your 9:16 Runway or Audition Video
+              </span>
+              <span className="text-[11px] text-[#e7d4a2]">MP4 / MOV / WEBM · Max 60 MB</span>
+            </button>
+          )}
+        </div>
+      )}
 
       {/* Portfolio Gallery (Supports 3-4 Photos + Own Profile Photo Adder) */}
       <div className="px-4 mt-5 pb-4">

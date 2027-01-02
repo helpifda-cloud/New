@@ -25,6 +25,90 @@ export type ProfileFrameId =
   | 'classic-gold'
   | 'custom-png';
 
+export type CertificateNameFontId =
+  | 'great-vibes'
+  | 'alex-brush'
+  | 'pinyon-script'
+  | 'playfair-italic'
+  | 'cormorant-italic'
+  | 'cinzel-bold';
+
+export interface CertificateNameFontOption {
+  id: CertificateNameFontId;
+  label: string;
+  tag: string;
+  fontFamily: string;
+  fontStyle: 'normal' | 'italic';
+  fontWeight: number;
+  fontSizePx: number;
+  letterSpacing: string;
+  uppercase?: boolean;
+}
+
+export const CERTIFICATE_NAME_FONTS: CertificateNameFontOption[] = [
+  {
+    id: 'great-vibes',
+    label: 'Great Vibes',
+    tag: 'Royal Script',
+    fontFamily: "'Great Vibes', cursive",
+    fontStyle: 'normal',
+    fontWeight: 400,
+    fontSizePx: 48,
+    letterSpacing: '0.01em',
+  },
+  {
+    id: 'alex-brush',
+    label: 'Alex Brush',
+    tag: 'Signature Brush',
+    fontFamily: "'Alex Brush', cursive",
+    fontStyle: 'normal',
+    fontWeight: 400,
+    fontSizePx: 46,
+    letterSpacing: '0.01em',
+  },
+  {
+    id: 'pinyon-script',
+    label: 'Pinyon Script',
+    tag: 'Palace Cursive',
+    fontFamily: "'Pinyon Script', cursive",
+    fontStyle: 'normal',
+    fontWeight: 400,
+    fontSizePx: 48,
+    letterSpacing: '0.02em',
+  },
+  {
+    id: 'playfair-italic',
+    label: 'Playfair Italic',
+    tag: 'Editorial Serif',
+    fontFamily: "'Playfair Display', Georgia, serif",
+    fontStyle: 'italic',
+    fontWeight: 700,
+    fontSizePx: 34,
+    letterSpacing: '0.01em',
+  },
+  {
+    id: 'cormorant-italic',
+    label: 'Cormorant',
+    tag: 'Couture Serif',
+    fontFamily: "'Cormorant Garamond', Georgia, serif",
+    fontStyle: 'italic',
+    fontWeight: 700,
+    fontSizePx: 40,
+    letterSpacing: '0.02em',
+  },
+  {
+    id: 'cinzel-bold',
+    label: 'Cinzel Royal',
+    tag: 'Classic Caps',
+    fontFamily: "'Cinzel', Georgia, serif",
+    fontStyle: 'normal',
+    fontWeight: 700,
+    fontSizePx: 29,
+    letterSpacing: '0.06em',
+    uppercase: true,
+  },
+];
+
 export interface CertificateSettings {
   autoIssueOnRegister: boolean;
   organizerRole: string;
@@ -33,6 +117,7 @@ export interface CertificateSettings {
   directorRole: string;
   directorSignText: string;
   directorSignImage: string | null;
+  nameFontStyle?: CertificateNameFontId;
 }
 
 export const DEFAULT_CERTIFICATE_SETTINGS: CertificateSettings = {
@@ -43,6 +128,7 @@ export const DEFAULT_CERTIFICATE_SETTINGS: CertificateSettings = {
   directorRole: 'Event Director',
   directorSignText: 'A. Arora',
   directorSignImage: null,
+  nameFontStyle: 'great-vibes',
 };
 
 export const DEFAULT_REGISTRATION_FEES: Record<string, number> = {
@@ -82,6 +168,10 @@ export interface Participant {
   certificatePhoto?: string;
   certificateLink?: string;
   registrationCategory?: string;
+  categoryDetails?: Record<string, string>;
+  videoUrl?: string;
+  videoBlobKey?: string;
+  videoName?: string;
   feePaid?: number;
   paymentMethod?: string;
   registeredAt?: string;
@@ -123,6 +213,10 @@ export interface VideoItem {
   date: string;
   views: string;
   description: string;
+  videoUrl?: string;
+  videoBlobKey?: string;
+  isUploaded?: boolean;
+  uploadedBy?: string;
 }
 
 export interface AwardCategory {
